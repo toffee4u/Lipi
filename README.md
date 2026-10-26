@@ -4,6 +4,8 @@ Dynamic stroke, 2D math and hand-drawn diagram engine. Turns a plain-text docume
 hand-written notebook page rendered as vectors — with every glyph uniquely perturbed, so no two
 letters on the page are ever identical.
 
+**▶ Try it live:** [toffee4u.github.io/Lipi](https://toffee4u.github.io/Lipi/) — 100% offline, runs entirely in your browser. No account, no install, nothing leaves your device.
+
 ![Lipi Studio rendering a Digital Logic assignment](docs/screenshot.png)
 
 ## Features
