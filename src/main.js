@@ -4,6 +4,7 @@
 
 import { PRESETS } from './data/presets.js';
 import { initEvents } from './ui/events.js';
+import { applyStylePreset } from './ui/controls.js';
 import { initNotes } from './ui/notes.js';
 import { renderFullPage } from './render/page.js';
 
@@ -16,6 +17,7 @@ function bootLipi() {
     }
 
     initEvents();
+    applyStylePreset();
     initNotes().catch((err) => console.warn('[Lipi] notes library unavailable:', err.message));
 
     if (document.fonts && document.fonts.ready) {
