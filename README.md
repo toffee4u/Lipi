@@ -2,6 +2,8 @@
 
 **Write the idea. Forge the notes.**
 
+[![Release](https://img.shields.io/github/v/release/toffee4u/lipi-studio?color=4f46e5)](https://github.com/toffee4u/Lipi/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Lipi is a browser-native compiler for handwritten notebook pages. You write a
 compact, declarative document — prose, LaTeX-style mathematics, diagrams and 2D sketch
 scenes — and Lipi turns it into deterministic hand-drawn ink, lays it out across
@@ -14,7 +16,8 @@ in one package.
 [**▶ Try the live studio**](https://toffee4u.github.io/Lipi/) ·
 [**Authoring guide**](docs/notes-authoring.md) ·
 [**Agent skill**](skills/lipi-notes/SKILL.md) ·
-[**MCP setup**](#use-it-from-an-agent)
+[**MCP setup**](#use-it-from-an-agent) ·
+[**Changelog**](CHANGELOG.md)
 
 <p align="center">
   <img src="docs/showcase/hero-triptych.webp" alt="Three real Lipi notebook pages: organic chemistry, computer systems, and physics" width="100%">
