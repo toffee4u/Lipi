@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/toffee4u/Lipi/releases"><img src="https://img.shields.io/badge/release-v1.2.0-4f46e5" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://github.com/toffee4u/Lipi/stargazers"><img src="https://img.shields.io/badge/Star_on_GitHub-181717?logo=github&logoColor=white" alt="Star Lipi on GitHub"></a>
+  <a href="https://github.com/toffee4u/Lipi"><img src="https://img.shields.io/badge/Star_on_GitHub-181717?logo=github&logoColor=white" alt="Star Lipi on GitHub"></a>
 </p>
 
 Lipi is a browser-native compiler for handwritten notebook pages. You write a
@@ -26,7 +26,7 @@ in one package.
 [**MCP setup**](#use-it-from-an-agent) ·
 [**Changelog**](CHANGELOG.md)
 
-<p align="center"><sub>If Lipi is useful to you, <a href="https://github.com/toffee4u/Lipi/stargazers"><strong>give it a star</strong></a> — it helps more students find it.</sub></p>
+<p align="center"><sub>If Lipi is useful to you, <a href="https://github.com/toffee4u/Lipi"><strong>give it a star</strong></a> — it took a lot of work, and it helps more students find it.</sub></p>
 
 <p align="center">
   <img src="docs/showcase/hero-triptych.webp" alt="Three real Lipi notebook pages: organic chemistry, computer systems, and physics" width="100%">
