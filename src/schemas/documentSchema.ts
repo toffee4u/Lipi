@@ -123,7 +123,7 @@ export interface LipiDocument {
     showPageNumbers: boolean;
     alignBaselines: boolean;
   };
-  paperEffects: Record<string, string | number>;
+  paperEffects: Record<string, string | number | boolean>;
   corrections: {
     autoEnabled: boolean;
     frequency: number;

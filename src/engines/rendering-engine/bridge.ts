@@ -11,7 +11,7 @@ import { HI_DPI, INK_PROFILES } from '../../core/config.js';
 import { noise } from '../../core/noise.js';
 import { setHandSeed, setInkKey } from '../../core/state.js';
 import { drawHandwrittenWord } from '../../render/glyph.js';
-import { drawPaperBackground, drawColumnDividers, applyCameraLightingAndSpine } from '../../render/paper.js';
+import { drawPaperBackground, drawColumnDividers, drawSurfaceBorderFrame, applyCameraLightingAndSpine } from '../../render/paper.js';
 import { parseLatexToAST } from '../../render/math/parser.js';
 import { measureMathAST } from '../../render/math/measure.js';
 import { renderMathAST } from '../../render/math/renderer.js';
@@ -136,6 +136,7 @@ export interface RenderedPageResult {
   pageIndex: number;
   width: number;
   height: number;
+  framePad: number;
   canvas: HTMLCanvasElement;
 }
 
@@ -413,17 +414,31 @@ export function renderLipiDocument(
     return { left, right: left + colW, width: colW };
   };
 
+  const framePad = doc.paperEffects?.bgFrameEnabled
+    ? Math.max(14, Math.min(64, Number(doc.paperEffects.bgFrameSize ?? 28)))
+    : 0;
+  const frameType = String(doc.paperEffects?.bgFrameType || 'indian_bed');
+  const totalW = W + framePad * 2;
+  const totalH = H + framePad * 2;
+
   const surfaces: Array<{ canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; rc: ReturnType<typeof rough.canvas> }> = [];
   const createSurface = (pageIdx: number) => {
     const cv = opts.existingCanvases?.[pageIdx] || document.createElement('canvas');
-    if (cv.width !== W * dpr || cv.height !== H * dpr) {
-      cv.width = W * dpr;
-      cv.height = H * dpr;
+    if (cv.width !== totalW * dpr || cv.height !== totalH * dpr) {
+      cv.width = totalW * dpr;
+      cv.height = totalH * dpr;
     }
     const ctx = cv.getContext('2d')!;
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, totalW, totalH);
+    if (framePad > 0) {
+      drawSurfaceBorderFrame(ctx, totalW, totalH, framePad, frameType, doc.handwriting.seed + pageIdx * 1009);
+      ctx.translate(framePad, framePad);
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      ctx.clip();
+    }
     drawPaperBackground(ctx, W, H, lineSpacing, topMargin, marginLeft, renderOpts, pageIdx);
     drawColumnDividers(ctx, W, H, { cols, marginLeft, marginRight, colGap, marginTop: topMargin, marginBottom: H - bottomLimitY }, renderOpts, pageIdx);
     const rc = rough.canvas(cv);
@@ -737,7 +752,7 @@ export function renderLipiDocument(
   }
 
   return {
-    pages: surfaces.map((s, idx) => ({ pageIndex: idx, width: W, height: H, canvas: s.canvas })),
+    pages: surfaces.map((s, idx) => ({ pageIndex: idx, width: totalW, height: totalH, framePad, canvas: s.canvas })),
     pageCount: totalPages,
     glyphCount: charCounterRef.count - 1,
     wordCount,

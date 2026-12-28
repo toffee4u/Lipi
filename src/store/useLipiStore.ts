@@ -97,10 +97,9 @@ export function createInitialDocument(): LipiDocument {
       bleeding: 0.02,
     },
     paper: {
-      presetId: 'blank_a4',
+      presetId: 'real_notebook_white',
       sizeId: 'a4',
       orientation: 'portrait',
-      bgColor: '#ffffff',
       showPageNumbers: false,
       alignBaselines: true,
       headerText: '',

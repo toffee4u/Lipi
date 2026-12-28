@@ -13,9 +13,11 @@ import type { LipiDiagram } from '../../schemas/diagramSchema';
 
 export interface ExportOptions {
   format: 'pdf' | 'png' | 'jpg' | 'zip' | 'json' | 'svg';
+  zipImageFormat?: 'png' | 'jpg';
   dpi: 150 | 300 | 600;
   pageScope: 'all' | 'current' | 'selected';
   selectedPages?: number[];
+  pageNumber?: number; // 1-indexed page number for single-page filename clarity
   quality?: number; // JPEG 0.1-1.0
   title?: string;
   pageSizeId?: string;
@@ -142,38 +144,56 @@ export async function runExport(
   const dims = computeExportPixels(widthMm, heightMm, options.dpi || 300);
 
   if (options.format === 'pdf') {
+    // Preserve exact canvas aspect ratio (including optional Indian Bed / table border frame!)
+    const first = canvases[0];
+    const ratioH = first.height / Math.max(1, first.width);
+    const pdfWidthMm = widthMm;
+    const pdfHeightMm = Math.round(pdfWidthMm * ratioH * 10) / 10;
     const scaled = canvases.map((c) => {
-      const targetScale = Math.min(dims.widthPx, 4200);
-      const ratio = targetScale / Math.max(1, c.width);
-      return ratio > 1.05 ? scaleCanvasToDpi(c, Math.round(c.width * ratio), Math.round(c.height * ratio), '#ffffff') : c;
+      const targetW = Math.min(dims.widthPx, 4200);
+      const targetH = Math.round(targetW * (c.height / Math.max(1, c.width)));
+      const ratio = targetW / Math.max(1, c.width);
+      return ratio > 1.05 ? scaleCanvasToDpi(c, targetW, targetH, '#ffffff') : c;
     });
-    const pdfBytes = await exportPagesToPdfBlob(scaled, { title: options.title || doc?.title, widthMm, heightMm, dpi: options.dpi });
+    const pdfBytes = await exportPagesToPdfBlob(scaled, { title: options.title || doc?.title, widthMm: pdfWidthMm, heightMm: pdfHeightMm, dpi: options.dpi });
     const blob = new Blob([pdfBytes as BlobPart], { type: 'application/pdf' });
-    const filename = `${baseName}_${scaled.length}p.pdf`;
+    const filename =
+      scaled.length === 1 && options.pageScope === 'current' && options.pageNumber
+        ? `${baseName}_page-${options.pageNumber}.pdf`
+        : `${baseName}_${scaled.length}p.pdf`;
     triggerDownload(blob, filename);
     return { filename, bytes: blob.size };
   }
 
   if (options.format === 'png' || options.format === 'jpg') {
     const cv = canvases[0];
-    const scaled = scaleCanvasToDpi(cv, dims.widthPx, dims.heightPx, options.format === 'jpg' ? '#ffffff' : undefined);
+    const targetW = dims.widthPx;
+    const targetH = Math.round(targetW * (cv.height / Math.max(1, cv.width)));
+    const scaled = scaleCanvasToDpi(cv, targetW, targetH, options.format === 'jpg' ? '#ffffff' : undefined);
     const mime = options.format === 'jpg' ? 'image/jpeg' : 'image/png';
     const bytes = await canvasToUint8(scaled, mime, options.quality ?? 0.94);
     const blob = new Blob([bytes as BlobPart], { type: mime });
-    const filename = `${baseName}_${options.dpi}dpi.${options.format}`;
+    const pgTag = options.pageNumber ? `_page-${options.pageNumber}` : '';
+    const filename = `${baseName}${pgTag}_${options.dpi}dpi.${options.format}`;
     triggerDownload(blob, filename);
     return { filename, bytes: blob.size };
   }
 
   if (options.format === 'zip') {
+    // Strictly images ONLY in ZIP — PDF is always exported separately, never inside ZIP.
+    const imgFmt = options.zipImageFormat === 'jpg' ? 'jpg' : 'png';
+    const mime = imgFmt === 'jpg' ? 'image/jpeg' : 'image/png';
     const files: Record<string, Uint8Array> = {};
     for (let i = 0; i < canvases.length; i++) {
-      const scaled = scaleCanvasToDpi(canvases[i], dims.widthPx, dims.heightPx, '#ffffff');
-      files[`page-${String(i + 1).padStart(2, '0')}.png`] = await canvasToUint8(scaled, 'image/png');
+      const cv = canvases[i];
+      const targetW = dims.widthPx;
+      const targetH = Math.round(targetW * (cv.height / Math.max(1, cv.width)));
+      const scaled = scaleCanvasToDpi(cv, targetW, targetH, imgFmt === 'jpg' ? '#ffffff' : undefined);
+      files[`page-${String(i + 1).padStart(2, '0')}.${imgFmt}`] = await canvasToUint8(scaled, mime, options.quality ?? 0.94);
     }
     const zipped = zipSync(files, { level: 3 });
     const blob = new Blob([zipped as BlobPart], { type: 'application/zip' });
-    const filename = `${baseName}_${canvases.length}pages_${options.dpi}dpi.zip`;
+    const filename = `${baseName}_${canvases.length}pages_${imgFmt}_${options.dpi}dpi.zip`;
     triggerDownload(blob, filename);
     return { filename, bytes: blob.size };
   }

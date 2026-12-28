@@ -57,10 +57,29 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   });
   expect(matteAudit).toEqual([]);
 
-  // Open Paper Studio & switch paper + inspect screenshot
+  // Open Paper Studio -> verify surface border is OFF by default, test Indian Bed + Night Light + Study Table screenshots
   await page.getByRole('button', { name: 'Paper', exact: true }).click();
   await page.waitForTimeout(300);
+  const bgToggle = page.getByLabel('Enable background surface border');
+  await expect(bgToggle).not.toBeChecked();
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-paper-studio.png') });
+
+  // Enable Indian Bed border + Night Study lamp effect
+  await bgToggle.check();
+  await page.getByRole('button', { name: /Indian Bed/i }).click();
+  await page.getByRole('button', { name: 'Night Study', exact: true }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-indian-bed-night.png') });
+
+  // Switch to Study Table border + Camera Photo look
+  await page.getByRole('button', { name: /Study Table/i }).click();
+  await page.getByRole('button', { name: 'Camera Photo', exact: true }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-study-table.png') });
+
+  // Leave border off for subsequent workflow checks
+  await bgToggle.uncheck();
+  await page.waitForTimeout(300);
 
   // Open Diagrams panel -> verify B.Tech subjects + both Diagram & Sketch prompts + Visual Diagram Editor
   await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
@@ -96,8 +115,23 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   await page.getByRole('button', { name: 'Add Correction' }).click();
   await page.waitForTimeout(300);
 
-  // Open Export modal & test real PDF download
+  // Open Export modal -> verify all 4 modes, screenshot modal, test real ZIP (no PDF) + PDF downloads
   await page.getByRole('button', { name: 'Export document' }).click();
+  await page.waitForTimeout(250);
+  await expect(page.getByText('All Pages → PDF')).toBeVisible();
+  await expect(page.getByText('All Pages → Image ZIP')).toBeVisible();
+  await expect(page.getByText('Single Page → PDF')).toBeVisible();
+  await expect(page.getByText('Single Page → Image')).toBeVisible();
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-export-modal.png') });
+
+  const zipPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: /All Pages → Image ZIP/i }).click();
+  await page.getByRole('button', { name: /Export Images ZIP/i }).click();
+  const zipDownload = await zipPromise;
+  expect(zipDownload.suggestedFilename()).toMatch(/\.zip$/);
+
+  await page.getByRole('button', { name: 'Export document' }).click();
+  await page.getByRole('button', { name: /All Pages → PDF/i }).click();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export PDF' }).click();
   const pdfDownload = await downloadPromise;

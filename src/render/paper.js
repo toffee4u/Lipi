@@ -31,12 +31,162 @@ function getNoiseHash(n, seed = 4219) {
 }
 
 /**
+ * Draws an optional realistic surface border frame on ALL FOUR sides around the notebook page:
+ * - `indian_bed`: woven cotton bedsheet with muted Jaipuri terracotta/indigo/ochre block-print motifs
+ * - `study_table`: warm matte teak/sheesham study desk wood grain & plank seam
+ * - `laptop_table`: foldable dark-walnut matte laminate laptop desk surface
+ * Plus a soft multi-layer contact drop shadow directly beneath the resting notebook page.
+ */
+export function drawSurfaceBorderFrame(ctx, totalW, totalH, pad, frameType = 'indian_bed', pageSeed = 4219) {
+    const pageW = totalW - pad * 2;
+    const pageH = totalH - pad * 2;
+    ctx.save();
+
+    if (frameType === 'study_table') {
+        // Warm matte Indian teak study table
+        const bgGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
+        bgGrad.addColorStop(0, '#7c5538');
+        bgGrad.addColorStop(0.5, '#6d492f');
+        bgGrad.addColorStop(1, '#593a24');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // Organic wood grain planks running horizontally
+        for (let y = 0; y < totalH; y += 3) {
+            const wave = Math.sin(y * 0.08 + pageSeed * 0.01) * 4;
+            const tone = getNoiseHash(y * 1.7, pageSeed);
+            ctx.strokeStyle = tone > 0.5
+                ? `rgba(42, 24, 12, ${0.09 + (tone - 0.5) * 0.14})`
+                : `rgba(198, 152, 108, ${0.06 + (0.5 - tone) * 0.08})`;
+            ctx.lineWidth = 1.2 + tone * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.bezierCurveTo(totalW * 0.3, y + wave, totalW * 0.7, y - wave * 0.8, totalW, y + wave * 0.4);
+            ctx.stroke();
+        }
+        // Subtle plank joints
+        ctx.strokeStyle = 'rgba(30, 16, 8, 0.38)';
+        ctx.lineWidth = 1.2;
+        for (const seamY of [Math.round(totalH * 0.31), Math.round(totalH * 0.69)]) {
+            ctx.beginPath();
+            ctx.moveTo(0, seamY);
+            ctx.lineTo(totalW, seamY);
+            ctx.stroke();
+        }
+    } else if (frameType === 'laptop_table') {
+        // Modern foldable dark-walnut matte laptop desk surface
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
+        bgGrad.addColorStop(0, '#443e39');
+        bgGrad.addColorStop(0.5, '#3a3531');
+        bgGrad.addColorStop(1, '#2d2926');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // Tight fine laminate grain running vertically
+        for (let x = 0; x < totalW; x += 3) {
+            const t = getNoiseHash(x * 2.3, pageSeed + 17);
+            ctx.strokeStyle = t > 0.5
+                ? `rgba(22, 18, 15, ${0.12 + (t - 0.5) * 0.14})`
+                : `rgba(142, 128, 114, ${0.05 + (0.5 - t) * 0.07})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + (t - 0.5) * 5, totalH);
+            ctx.stroke();
+        }
+        // Subtle chamfered outer table bevel edge
+        ctx.strokeStyle = 'rgba(210, 198, 184, 0.12)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(3, 3, totalW - 6, totalH - 6);
+    } else {
+        // Default: `indian_bed` — woven cotton bedsheet with muted Jaipuri block-print floral motifs
+        ctx.fillStyle = '#ddd0c2';
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // Soft cotton bedsheet fabric creases / fold shadows
+        const clothGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
+        clothGrad.addColorStop(0, 'rgba(255, 248, 240, 0.22)');
+        clothGrad.addColorStop(0.32, 'rgba(116, 92, 76, 0.12)');
+        clothGrad.addColorStop(0.68, 'rgba(255, 248, 240, 0.14)');
+        clothGrad.addColorStop(1, 'rgba(92, 70, 58, 0.20)');
+        ctx.fillStyle = clothGrad;
+        ctx.fillRect(0, 0, totalW, totalH);
+
+        // Cross-hatch woven cotton thread texture
+        ctx.strokeStyle = 'rgba(104, 82, 68, 0.075)';
+        ctx.lineWidth = 0.7;
+        for (let x = 0; x < totalW; x += 5) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, totalH);
+            ctx.stroke();
+        }
+        for (let y = 0; y < totalH; y += 5) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(totalW, y);
+            ctx.stroke();
+        }
+
+        // Repeating muted Jaipuri block-print floral/diamond motifs around the frame
+        const cell = 34;
+        for (let cy = cell * 0.5; cy < totalH + cell; cy += cell) {
+            const rowShift = Math.floor(cy / cell) % 2 === 0 ? 0 : cell * 0.5;
+            for (let cx = cell * 0.5 - rowShift; cx < totalW + cell; cx += cell) {
+                // Skip motifs deeply hidden underneath the page center for faster crisp rendering
+                if (cx > pad + 18 && cx < pad + pageW - 18 && cy > pad + 18 && cy < pad + pageH - 18) continue;
+
+                // Outer indigo diamond stem
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.fillStyle = 'rgba(56, 76, 108, 0.42)';
+                ctx.beginPath();
+                ctx.moveTo(0, -10);
+                ctx.lineTo(9, 0);
+                ctx.lineTo(0, 10);
+                ctx.lineTo(-9, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                // 4 terracotta / brick-rose floral petals
+                ctx.fillStyle = 'rgba(156, 74, 72, 0.54)';
+                for (let k = 0; k < 4; k++) {
+                    const ang = (k * Math.PI) / 2 + Math.PI / 4;
+                    ctx.beginPath();
+                    ctx.ellipse(Math.cos(ang) * 5.2, Math.sin(ang) * 5.2, 3.6, 2.2, ang, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Warm ochre center dot
+                ctx.fillStyle = 'rgba(186, 146, 78, 0.72)';
+                ctx.beginPath();
+                ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+    }
+
+    // Soft ambient contact drop shadow right under the resting sheet
+    ctx.save();
+    ctx.shadowColor = 'rgba(16, 14, 12, 0.42)';
+    ctx.shadowBlur = Math.max(8, Math.min(22, pad * 0.72));
+    ctx.shadowOffsetX = 3;
+    ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#ebe8e0';
+    ctx.fillRect(pad, pad, pageW, pageH);
+    ctx.restore();
+
+    ctx.restore();
+}
+
+/**
  * Draws a physical paper substrate, ruling pattern, margins, header/footer boxes,
  * and optional custom background image for `pageIndex`.
  */
 export function drawPaperBackground(ctx, width, height, lineSpacing, topMargin, leftMargin, opts = {}, pageIndex = 0) {
     const pageSeed = pageSeedFor(opts, pageIndex);
-    const preset = getPaperPreset(opts.paperStyle || 'ruled_margin');
+    const preset = getPaperPreset(opts.paperStyle || 'real_notebook_white');
     const customPaper = opts.paperCustom || {};
     const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
 
@@ -76,19 +226,28 @@ export function drawPaperBackground(ctx, width, height, lineSpacing, topMargin, 
         ctx.restore();
     }
 
-    // Surface fiber grain & recycled flecks
-    const grainAmt = Math.max(opts.paperGrain ?? 0, effects.grain ?? 0);
+    // Surface fiber grain & recycled flecks (enhanced subtly for realNotebook presets)
+    const grainAmt = Math.max(opts.paperGrain ?? 0, effects.grain ?? 0, preset.realNotebook ? 0.24 : 0);
     if (grainAmt > 0.04 || preset.heavyGrain || preset.fiberFlecks) {
         ctx.save();
         const effGrain = preset.heavyGrain ? Math.max(0.55, grainAmt) : grainAmt;
-        const count = Math.round(280 + effGrain * 520);
-        ctx.globalAlpha = Math.min(0.14, effGrain * 0.075);
-        ctx.fillStyle = preset.vintageTone ? '#5c4932' : '#475569';
+        const count = Math.round(320 + effGrain * 620);
+        ctx.globalAlpha = Math.min(0.14, effGrain * 0.08);
+        ctx.fillStyle = preset.vintageTone ? '#5c4932' : '#4a4740';
         for (let i = 0; i < count; i++) {
             const rx = getNoiseHash(i * 19.1, pageSeed) * width;
             const ry = getNoiseHash(i * 37.7, pageSeed) * height;
-            const rw = 1 + getNoiseHash(i * 7.3, pageSeed) * 2.4;
+            const rw = 1 + getNoiseHash(i * 7.3, pageSeed) * 2.5;
             ctx.fillRect(rx, ry, rw, 1);
+        }
+        if (preset.realNotebook) {
+            ctx.globalAlpha = 0.032;
+            ctx.fillStyle = '#9c927e';
+            for (let i = 0; i < 220; i++) {
+                const fx = getNoiseHash(i * 43.1, pageSeed + 41) * width;
+                const fy = getNoiseHash(i * 29.3, pageSeed + 41) * height;
+                ctx.fillRect(fx, fy, 3 + getNoiseHash(i, pageSeed) * 4, 0.7);
+            }
         }
         if (preset.fiberFlecks) {
             ctx.globalAlpha = 0.22;
@@ -586,6 +745,106 @@ export function applyCameraLightingAndSpine(ctx, width, height, opts = {}, pageI
         ctx.fillRect(0, 0, width, height);
     }
 
+    // Minor fold effect (subtle corner/edge handling micro-creases, realistic notebook turned pages)
+    if (effects.minorFold > 0.04) {
+        const mf = Math.min(1, effects.minorFold);
+        ctx.save();
+        const creases = [
+            [width * 0.02, height * 0.24, width * 0.36, height * 0.16],
+            [width * 0.68, height * 0.04, width * 0.98, height * 0.22],
+            [width * 0.0, height * 0.72, width * 0.28, height * 0.86],
+            [width * 0.74, height * 0.78, width * 1.0, height * 0.64],
+            [width * 0.12, height * 0.49, width * 0.88, height * 0.51],
+        ];
+        creases.forEach(([x1, y1, x2, y2], idx) => {
+            const jy = (getNoiseHash(idx * 17.1, pageSeed + 5) - 0.5) * 26;
+            const mx = (x1 + x2) / 2;
+            const my = (y1 + y2) / 2 + jy;
+            ctx.strokeStyle = `rgba(36, 32, 26, ${mf * 0.13})`;
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.quadraticCurveTo(mx, my, x2, y2);
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(255, 255, 250, ${mf * 0.22})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1 - 1.5);
+            ctx.quadraticCurveTo(mx, my - 1.5, x2, y2 - 1.5);
+            ctx.stroke();
+        });
+        ctx.restore();
+    }
+
+    // Subtle directional hand / phone camera shadow sweeping softly across a corner/edge
+    if (effects.shadowEffect > 0.04) {
+        const sh = Math.min(1, effects.shadowEffect);
+        ctx.save();
+        const dirGrad = ctx.createLinearGradient(width * 0.15, height * 0.98, width * 0.85, height * 0.28);
+        dirGrad.addColorStop(0, `rgba(22, 24, 34, ${sh * 0.26})`);
+        dirGrad.addColorStop(0.32, `rgba(26, 28, 36, ${sh * 0.12})`);
+        dirGrad.addColorStop(0.65, 'rgba(0, 0, 0, 0)');
+        dirGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = dirGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Soft curved phone-edge occlusion silhouette at bottom-left/side
+        const handGrad = ctx.createRadialGradient(
+            width * 0.12, height * 0.94, width * 0.04,
+            width * 0.24, height * 0.88, width * 0.56
+        );
+        handGrad.addColorStop(0, `rgba(18, 20, 28, ${sh * 0.20})`);
+        handGrad.addColorStop(0.6, `rgba(24, 24, 30, ${sh * 0.06})`);
+        handGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = handGrad;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+    }
+
+    // Real camera-capture warmth, subtle optical lens vignette & micro-edge roll-off
+    const camAmt = Math.max(effects.cameraCapture ?? 0, 0);
+    if (camAmt > 0.04) {
+        ctx.save();
+        const lens = ctx.createRadialGradient(
+            width * 0.46, height * 0.36, Math.min(width, height) * 0.22,
+            width * 0.5, height * 0.5, Math.max(width, height) * 0.78
+        );
+        lens.addColorStop(0, `rgba(255, 252, 244, ${camAmt * 0.06})`);
+        lens.addColorStop(0.55, `rgba(218, 210, 194, ${camAmt * 0.06})`);
+        lens.addColorStop(1, `rgba(48, 44, 38, ${camAmt * 0.22})`);
+        ctx.fillStyle = lens;
+        ctx.fillRect(0, 0, width, height);
+
+        // Delicate physical paper border definition
+        ctx.strokeStyle = `rgba(60, 52, 44, ${camAmt * 0.18})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+        ctx.restore();
+    }
+
+    // Night light effect: warm tungsten amber desk lamp from upper corner + dim cool evening falloff
+    if (effects.nightLight > 0.04) {
+        const nl = Math.min(1, effects.nightLight);
+        ctx.save();
+        // Warm amber desk lamp cone from top-right
+        const lamp = ctx.createRadialGradient(
+            width * 0.84, height * 0.12, width * 0.06,
+            width * 0.72, height * 0.28, Math.max(width, height) * 0.88
+        );
+        lamp.addColorStop(0, `rgba(255, 210, 128, ${nl * 0.36})`);
+        lamp.addColorStop(0.45, `rgba(232, 174, 88, ${nl * 0.20})`);
+        lamp.addColorStop(0.82, `rgba(38, 36, 56, ${nl * 0.34})`);
+        lamp.addColorStop(1, `rgba(18, 18, 32, ${nl * 0.52})`);
+        ctx.fillStyle = lamp;
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle global amber multiply wash so white paper reads like night-time study photo
+        ctx.fillStyle = `rgba(255, 194, 108, ${nl * 0.10})`;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+    }
+
     if (effects.scannerLook > 0.04) {
         ctx.save();
         ctx.fillStyle = `rgba(255, 255, 255, ${effects.scannerLook * 0.12})`;
@@ -597,4 +856,4 @@ export function applyCameraLightingAndSpine(ctx, width, height, opts = {}, pageI
     }
 }
 
-export default { drawPaperBackground, drawColumnDividers, applyCameraLightingAndSpine };
+export default { drawSurfaceBorderFrame, drawPaperBackground, drawColumnDividers, applyCameraLightingAndSpine };

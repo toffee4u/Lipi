@@ -93,7 +93,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
   const wellRef = useRef<HTMLDivElement>(null);
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const customPaperImgRef = useRef<HTMLImageElement | null>(null);
-  const [pageDims, setPageDims] = useState<{ w: number; h: number }>({ w: 820, h: 1100 });
+  const [pageDims, setPageDims] = useState<{ w: number; h: number; pad: number }>({ w: 820, h: 1100, pad: 0 });
   const [thumbs, setThumbs] = useState<string[]>([]);
   const [fontReadyTick, setFontReadyTick] = useState(0);
 
@@ -179,7 +179,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
       const active = out.pages[Math.min(activePageIndex, out.pages.length - 1)];
       if (active) {
-        setPageDims({ w: active.width, h: active.height });
+        setPageDims({ w: active.width, h: active.height, pad: active.framePad || 0 });
         // Mount active canvas into the page frame
         const existing = container.querySelector('canvas');
         if (existing !== active.canvas) {
@@ -217,8 +217,8 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
     const scaleX = pageDims.w / Math.max(1, rect.width);
     const scaleY = pageDims.h / Math.max(1, rect.height);
     return {
-      x: (clientX - rect.left) * scaleX,
-      y: (clientY - rect.top) * scaleY,
+      x: (clientX - rect.left) * scaleX - pageDims.pad,
+      y: (clientY - rect.top) * scaleY - pageDims.pad,
     };
   };
 
@@ -633,8 +633,8 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
           {/* Interactive overlay layer for positioned objects */}
           {pageObjects.map((obj) => {
             const isSel = selectedObjectIds.includes(obj.id);
-            const leftPct = (obj.x / pageDims.w) * 100;
-            const topPct = (obj.y / pageDims.h) * 100;
+            const leftPct = ((obj.x + pageDims.pad) / pageDims.w) * 100;
+            const topPct = ((obj.y + pageDims.pad) / pageDims.h) * 100;
             const wPct = (Math.abs(obj.width) / pageDims.w) * 100;
             const hPct = (Math.abs(obj.height) / pageDims.h) * 100;
             return (
@@ -696,16 +696,16 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
           {/* Alignment Guides */}
           {guideLines.x !== null && (
-            <div style={{ position: 'absolute', left: `${(guideLines.x / pageDims.w) * 100}%`, top: 0, bottom: 0, width: 1, background: 'var(--litchi)', pointerEvents: 'none' }} />
+            <div style={{ position: 'absolute', left: `${((guideLines.x + pageDims.pad) / pageDims.w) * 100}%`, top: 0, bottom: 0, width: 1, background: 'var(--litchi)', pointerEvents: 'none' }} />
           )}
           {guideLines.y !== null && (
-            <div style={{ position: 'absolute', top: `${(guideLines.y / pageDims.h) * 100}%`, left: 0, right: 0, height: 1, background: 'var(--litchi)', pointerEvents: 'none' }} />
+            <div style={{ position: 'absolute', top: `${((guideLines.y + pageDims.pad) / pageDims.h) * 100}%`, left: 0, right: 0, height: 1, background: 'var(--litchi)', pointerEvents: 'none' }} />
           )}
 
           {/* Live freehand stroke preview */}
           {liveStroke.length > 1 && (
             <svg
-              viewBox={`0 0 ${pageDims.w} ${pageDims.h}`}
+              viewBox={`${-pageDims.pad} ${-pageDims.pad} ${pageDims.w} ${pageDims.h}`}
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
             >
               <polyline

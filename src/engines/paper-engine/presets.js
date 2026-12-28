@@ -1,5 +1,5 @@
 /**
- * Lipi Advanced Paper Studio — 30+ Customizable Paper Presets & Physical Dimensions
+ * Lipi Advanced Paper Studio — 34+ Customizable Paper Presets, Surface Frames & Physical Dimensions
  * Pure ES module (no DOM required) shared by renderer, UI, tests, and exports.
  */
 
@@ -18,6 +18,16 @@ export const PHYSICAL_PAGE_SIZES = {
 };
 
 /**
+ * Optional border surfaces rendered on all four sides around the notebook page.
+ * Disabled by default (`bgFrameEnabled: false`).
+ */
+export const BACKGROUND_FRAME_PRESETS = [
+  { id: 'indian_bed', name: 'Indian Bed', desc: 'Woven cotton bedsheet with subtle block-print border', swatch: '#d8c9bc' },
+  { id: 'study_table', name: 'Study Table', desc: 'Warm matte teak wood study desk border', swatch: '#7a5438' },
+  { id: 'laptop_table', name: 'Laptop Table', desc: 'Foldable dark-walnut desk surface border', swatch: '#403a35' },
+];
+
+/**
  * Computes exact pixel dimensions for an export given physical mm and DPI.
  */
 export function computeExportPixels(widthMm, heightMm, dpi = 300) {
@@ -34,11 +44,16 @@ export function computeExportPixels(widthMm, heightMm, dpi = 300) {
 }
 
 /**
- * 30+ meaningful, distinct physical paper presets.
+ * 34+ meaningful, distinct physical paper presets.
  * Preserves legacy Lipi keys: `ruled_margin`, `engineering_grid`, `cornell`, `blank_a4`.
+ * Default preset is `real_notebook_white` (natural camera-captured blank white notebook page).
  */
 export const PAPER_PRESETS = [
-  { id: 'blank_a4', name: 'Plain White', category: 'plain', bg: '#ffffff', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false },
+  { id: 'real_notebook_white', name: 'Real Notebook White', category: 'plain', bg: '#f8f6f0', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false, realNotebook: true },
+  { id: 'real_bright_copy', name: 'Bright A4 Camera Sheet', category: 'plain', bg: '#f9f9f6', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false, realNotebook: true },
+  { id: 'real_cotton_white', name: 'Cotton Notebook White', category: 'plain', bg: '#f4f1e8', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false, realNotebook: true, heavyGrain: true },
+  { id: 'real_sheet_shadowed', name: 'Desk Photo Blank White', category: 'plain', bg: '#f6f4ed', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false, realNotebook: true },
+  { id: 'blank_a4', name: 'Pure Flat White', category: 'plain', bg: '#ffffff', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false },
   { id: 'warm_white', name: 'Warm White', category: 'plain', bg: '#fcfaf2', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false },
   { id: 'cream_paper', name: 'Cream Paper', category: 'plain', bg: '#f7f1e1', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 82, marginBottom: 52, lineWidth: 0, holes: false, header: false },
   { id: 'standard_ruled', name: 'Standard Ruled', category: 'ruled', bg: '#fcfaf2', lineColor: 'rgba(116, 169, 216, 0.54)', marginColor: 'transparent', pattern: 'ruled', lineSpacing: 34, gridSpacing: 20, marginLeft: 72, marginRight: 42, marginTop: 86, marginBottom: 50, lineWidth: 1.05, holes: false, header: true },
@@ -74,27 +89,35 @@ export const PAPER_PRESETS = [
 export const PAPER_PRESET_MAP = Object.fromEntries(PAPER_PRESETS.map((p) => [p.id, p]));
 
 export const DEFAULT_PAPER_EFFECTS = {
-  mode: 'clean', // 'clean' (printable) | 'realistic' (physical presentation)
+  mode: 'realistic', // 'clean' (printable) | 'realistic' (camera-captured notebook page)
   horizontalFold: 0,
   verticalFold: 0,
   diagonalCrease: 0,
+  minorFold: 0.18,
   foldedCorner: 0,
   dogEar: 0,
-  wrinkles: 0,
-  grain: 0,
-  surfaceTexture: 0,
-  edgeShadow: 0,
-  pageCurvature: 0,
+  wrinkles: 0.08,
+  grain: 0.22,
+  surfaceTexture: 0.14,
+  edgeShadow: 0.26,
+  shadowEffect: 0.22,
+  nightLight: 0,
+  cameraCapture: 0.28,
+  pageCurvature: 0.10,
   notebookBinding: 0,
   spiralBinding: 0,
   punchedHoles: 0,
   tornEdge: 0,
   discoloration: 0,
-  illuminationVar: 0,
+  illuminationVar: 0.18,
   scannerLook: 0,
   cameraPerspective: 0,
+  // Optional surface frame around all 4 edges (disabled by default)
+  bgFrameEnabled: false,
+  bgFrameType: 'indian_bed', // 'indian_bed' | 'study_table' | 'laptop_table'
+  bgFrameSize: 28,
 };
 
 export function getPaperPreset(id) {
-  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.ruled_margin;
+  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.real_notebook_white;
 }

@@ -3,7 +3,13 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { INK_PROFILES, HUMANIZATION_PRESETS, resolveAllographArchetype } from '../../src/core/config.js';
 import { NoiseEngine } from '../../src/core/noise.js';
-import { PAPER_PRESETS, PHYSICAL_PAGE_SIZES, computeExportPixels } from '../../src/engines/paper-engine/presets.js';
+import {
+  BACKGROUND_FRAME_PRESETS,
+  DEFAULT_PAPER_EFFECTS,
+  PAPER_PRESETS,
+  PHYSICAL_PAGE_SIZES,
+  computeExportPixels,
+} from '../../src/engines/paper-engine/presets.js';
 import { CORRECTION_STYLES, selectAutoCorrectionStyle } from '../../src/engines/correction-engine/index.js';
 import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../src/schemas/diagramSchema';
 import { SAMPLE_FULL_DOCUMENT_JSON, validateDocumentJson } from '../../src/schemas/documentSchema';
@@ -130,10 +136,18 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
 });
 
 describe('Lipi Paper Studio & Export Dimensions', () => {
-  it('provides at least 30 distinct paper presets', () => {
-    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(30);
+  it('provides at least 30 distinct paper presets, real notebook whites, and disabled-by-default surface frames', () => {
+    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(34);
     const ids = new Set(PAPER_PRESETS.map((p) => p.id));
     expect(ids.size).toBe(PAPER_PRESETS.length);
+    expect(ids.has('real_notebook_white')).toBe(true);
+    expect(ids.has('real_bright_copy')).toBe(true);
+    expect(ids.has('real_cotton_white')).toBe(true);
+    expect(BACKGROUND_FRAME_PRESETS.map((b) => b.id)).toEqual(['indian_bed', 'study_table', 'laptop_table']);
+    expect(DEFAULT_PAPER_EFFECTS.bgFrameEnabled).toBe(false);
+    expect(DEFAULT_PAPER_EFFECTS.minorFold).toBeGreaterThan(0);
+    expect(DEFAULT_PAPER_EFFECTS.shadowEffect).toBeGreaterThan(0);
+    expect(DEFAULT_PAPER_EFFECTS.cameraCapture).toBeGreaterThan(0);
   });
 
   it('computes accurate physical pixels for A4 at 150, 300, and 600 DPI', () => {

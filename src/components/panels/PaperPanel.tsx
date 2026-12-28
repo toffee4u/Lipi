@@ -1,7 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { Upload, Save } from 'lucide-react';
 import { useLipiStore } from '../../store/useLipiStore';
-import { PAPER_PRESETS, PHYSICAL_PAGE_SIZES } from '../../engines/paper-engine/presets.js';
+import {
+  BACKGROUND_FRAME_PRESETS,
+  DEFAULT_PAPER_EFFECTS,
+  PAPER_PRESETS,
+  PHYSICAL_PAGE_SIZES,
+} from '../../engines/paper-engine/presets.js';
 
 function paperPreviewBackground(p: (typeof PAPER_PRESETS)[number]): React.CSSProperties {
   const base: React.CSSProperties = { backgroundColor: p.bg };
@@ -20,10 +25,14 @@ function paperPreviewBackground(p: (typeof PAPER_PRESETS)[number]): React.CSSPro
 }
 
 const PHYSICAL_EFFECT_SLIDERS = [
+  { key: 'minorFold', label: 'Minor fold effect' },
   { key: 'horizontalFold', label: 'Horizontal fold' },
   { key: 'verticalFold', label: 'Vertical fold' },
   { key: 'diagonalCrease', label: 'Diagonal crease' },
   { key: 'foldedCorner', label: 'Folded corner / dog-ear' },
+  { key: 'shadowEffect', label: 'Shadow effect' },
+  { key: 'nightLight', label: 'Night light effect' },
+  { key: 'cameraCapture', label: 'Camera capture look' },
   { key: 'wrinkles', label: 'Subtle wrinkles' },
   { key: 'grain', label: 'Paper grain' },
   { key: 'surfaceTexture', label: 'Surface texture' },
@@ -226,13 +235,165 @@ export const PaperPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* Physical Paper Realism Layer */}
+      {/* Optional Background Surface Frame (Disabled by default) */}
       <div className="section-group">
         <div className="field-row">
+          <p className="section-group-title">Background Surface Border</p>
+          <span className="badge" style={{ fontSize: 9.5 }}>
+            {doc.paperEffects.bgFrameEnabled ? 'On' : 'Off'}
+          </span>
+        </div>
+
+        <label className="field-row" style={{ cursor: 'pointer', gap: 8 }}>
+          <span className="field-label">Enable surface border (all 4 sides)</span>
+          <input
+            type="checkbox"
+            aria-label="Enable background surface border"
+            checked={Boolean(doc.paperEffects.bgFrameEnabled)}
+            onChange={(e) =>
+              updateDoc((d) => ({
+                ...d,
+                paperEffects: {
+                  ...d.paperEffects,
+                  bgFrameEnabled: e.target.checked,
+                  bgFrameType: d.paperEffects.bgFrameType || 'indian_bed',
+                  bgFrameSize: d.paperEffects.bgFrameSize ?? 28,
+                },
+              }))
+            }
+          />
+        </label>
+
+        {Boolean(doc.paperEffects.bgFrameEnabled) && (
+          <>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              {BACKGROUND_FRAME_PRESETS.map((bg) => {
+                const active = (doc.paperEffects.bgFrameType || 'indian_bed') === bg.id;
+                return (
+                  <button
+                    key={bg.id}
+                    type="button"
+                    className={`list-card ${active ? 'active' : ''}`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 9, padding: '7px 9px' }}
+                    onClick={() =>
+                      updateDoc((d) => ({
+                        ...d,
+                        paperEffects: { ...d.paperEffects, bgFrameType: bg.id },
+                      }))
+                    }
+                  >
+                    <span
+                      style={{
+                        width: 24,
+                        height: 24,
+                        borderRadius: 4,
+                        background: bg.swatch,
+                        border: '1px solid var(--border)',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                      <strong style={{ fontSize: 11.5 }}>{bg.name}</strong>
+                      <span style={{ fontSize: 10, color: 'var(--text-muted)' }}>{bg.desc}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="field">
+              <div className="field-row">
+                <span className="field-label">Border size</span>
+                <span className="field-value">{Number(doc.paperEffects.bgFrameSize ?? 28)} px</span>
+              </div>
+              <input
+                type="range"
+                min={14}
+                max={64}
+                step={2}
+                value={Number(doc.paperEffects.bgFrameSize ?? 28)}
+                onChange={(e) =>
+                  updateDoc(
+                    (d) => ({
+                      ...d,
+                      paperEffects: { ...d.paperEffects, bgFrameSize: Number(e.target.value) },
+                    }),
+                    { coalesce: true }
+                  )
+                }
+              />
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Physical Paper Realism Layer */}
+      <div className="section-group">
+        <div className="field-row" style={{ flexWrap: 'wrap', gap: 6 }}>
           <p className="section-group-title">Physical Paper Effects</p>
           <div className="chip-grid">
-            <button type="button" className={`chip ${doc.paperEffects.mode === 'clean' ? 'active' : ''}`} onClick={() => updateDoc((d) => ({ ...d, paperEffects: { ...d.paperEffects, mode: 'clean' } }))}>Clean</button>
-            <button type="button" className={`chip ${doc.paperEffects.mode === 'realistic' ? 'active' : ''}`} onClick={() => updateDoc((d) => ({ ...d, paperEffects: { ...d.paperEffects, mode: 'realistic' } }))}>Realistic</button>
+            <button
+              type="button"
+              className={`chip ${doc.paperEffects.mode === 'clean' ? 'active' : ''}`}
+              onClick={() =>
+                updateDoc((d) => ({
+                  ...d,
+                  paperEffects: {
+                    ...d.paperEffects,
+                    mode: 'clean',
+                    minorFold: 0,
+                    shadowEffect: 0,
+                    nightLight: 0,
+                    cameraCapture: 0,
+                    wrinkles: 0,
+                    grain: 0,
+                    surfaceTexture: 0,
+                    edgeShadow: 0,
+                    pageCurvature: 0,
+                    illuminationVar: 0,
+                  },
+                }))
+              }
+            >
+              Clean
+            </button>
+            <button
+              type="button"
+              className={`chip ${doc.paperEffects.mode === 'realistic' && Number(doc.paperEffects.nightLight || 0) === 0 ? 'active' : ''}`}
+              onClick={() =>
+                updateDoc((d) => ({
+                  ...d,
+                  paperEffects: {
+                    ...DEFAULT_PAPER_EFFECTS,
+                    bgFrameEnabled: d.paperEffects.bgFrameEnabled,
+                    bgFrameType: d.paperEffects.bgFrameType,
+                    bgFrameSize: d.paperEffects.bgFrameSize,
+                    mode: 'realistic',
+                  },
+                }))
+              }
+            >
+              Camera Photo
+            </button>
+            <button
+              type="button"
+              className="chip"
+              onClick={() =>
+                updateDoc((d) => ({
+                  ...d,
+                  paperEffects: {
+                    ...d.paperEffects,
+                    mode: 'realistic',
+                    nightLight: 0.56,
+                    shadowEffect: 0.34,
+                    minorFold: 0.22,
+                    cameraCapture: 0.32,
+                  },
+                }))
+              }
+            >
+              Night Study
+            </button>
           </div>
         </div>
 
