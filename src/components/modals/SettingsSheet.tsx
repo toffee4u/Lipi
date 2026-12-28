@@ -98,7 +98,7 @@ export const SettingsSheet: React.FC = () => {
                 ))}
               </div>
               <p className="lipi-settings-hint">
-                Strict matte stationery palette — zero neon, zero glow, zero glassmorphism.
+                Refined stationery palette with subtle frosted-glass controls — zero neon, zero text glow.
               </p>
             </div>
           </div>

@@ -43,19 +43,20 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   const overflowDesktop = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflowDesktop).toBe(false);
 
-  // Verify matte design (no backdrop-filter or gradients on topbar/sidebar/buttons)
-  const matteAudit = await page.evaluate(() => {
+  // Verify subtle frosted glass styling with zero text-shadow gimmicks
+  const glassAudit = await page.evaluate(() => {
+    const primaryBtn = document.querySelector('.btn-primary');
     const els = Array.from(document.querySelectorAll('.lipi-topbar, .lipi-sidebar, .lipi-card, .btn-primary, .lipi-right-panel'));
     const violations: string[] = [];
     for (const el of els) {
       const cs = getComputedStyle(el);
-      if (cs.backdropFilter && cs.backdropFilter !== 'none') violations.push(`backdrop-filter on ${el.className}`);
-      if (cs.backgroundImage && cs.backgroundImage.includes('gradient')) violations.push(`gradient on ${el.className}`);
       if (cs.textShadow && cs.textShadow !== 'none') violations.push(`text-shadow on ${el.className}`);
     }
-    return violations;
+    const hasGlassButton = primaryBtn ? getComputedStyle(primaryBtn).backgroundImage.includes('gradient') : false;
+    return { violations, hasGlassButton };
   });
-  expect(matteAudit).toEqual([]);
+  expect(glassAudit.violations).toEqual([]);
+  expect(glassAudit.hasGlassButton).toBe(true);
 
   // Open Paper Studio -> verify surface border is OFF by default, test Indian Bed + Night Light + Study Table screenshots
   await page.getByRole('button', { name: 'Paper', exact: true }).click();

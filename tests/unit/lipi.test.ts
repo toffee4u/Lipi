@@ -256,15 +256,14 @@ describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
     }
   });
 
-  it('enforces strict matte design rules (zero backdrop-filter, zero text-shadow, zero UI gradients)', () => {
+  it('enforces refined glassmorphic controls without text-shadow gimmicks', () => {
     const tokens = readFileSync(resolve(ROOT, 'src/styles/tokens.css'), 'utf8');
     const appCss = readFileSync(resolve(ROOT, 'src/styles/app.css'), 'utf8');
     const combined = tokens + '\n' + appCss;
 
-    expect(combined).not.toMatch(/backdrop-filter\s*:/i);
+    expect(combined).toMatch(/backdrop-filter\s*:/i);
     expect(combined).not.toMatch(/text-shadow\s*:/i);
-    expect(combined).not.toMatch(/linear-gradient\s*\(/i);
-    expect(combined).not.toMatch(/radial-gradient\s*\(/i);
-    expect(combined).not.toMatch(/conic-gradient\s*\(/i);
+    expect(tokens).toContain('--glass-blur');
+    expect(tokens).toContain('--glass-primary-bg');
   });
 });
