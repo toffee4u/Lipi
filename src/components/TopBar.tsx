@@ -1,6 +1,15 @@
 import React from 'react';
 import {
-  Search, Undo2, Redo2, Eye, Download, Settings, Sun, Moon, Monitor, PanelLeft,
+  Search,
+  Undo2,
+  Redo2,
+  Eye,
+  Download,
+  SlidersHorizontal,
+  Sun,
+  Moon,
+  Monitor,
+  PanelLeft,
 } from 'lucide-react';
 import { useLipiStore } from '../store/useLipiStore';
 
@@ -23,8 +32,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
     setSidebarMode,
     setCommandPaletteOpen,
     setActiveModal,
-    setActiveNav,
-    setRightPanelOpen,
+    setSettingsOpen,
     setEditMode,
     editMode,
     setMobileSheet,
@@ -44,7 +52,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
 
   return (
     <header className="lipi-topbar" role="banner">
-      {/* Subtle flat botanical line-art accent — zero glow, zero gradient */}
+      {/* Subtle flat botanical line-art accent on desktop — zero glow, zero gradient */}
       <svg className="lipi-botanical-vine" viewBox="0 0 180 52" fill="none" aria-hidden="true">
         <path d="M-4 38 C32 28, 62 12, 108 18 C134 21, 152 12, 176 8" stroke="var(--botanical-line)" strokeWidth="1.2" strokeLinecap="round" />
         <path d="M44 24 C40 14, 48 6, 56 12 C54 19, 48 23, 44 24 Z" stroke="var(--botanical-line)" strokeWidth="1.1" fill="none" />
@@ -52,6 +60,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         <path d="M132 16 C138 25, 148 28, 152 20 C146 16, 138 15, 132 16 Z" stroke="var(--botanical-line)" strokeWidth="1.1" fill="none" />
       </svg>
 
+      {/* Brand + compact workspace chip */}
       <div className="lipi-brand">
         <button
           type="button"
@@ -65,9 +74,22 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         <img src="/icons/lipi-mark.svg" alt="Lipi" className="lipi-brand-logo" />
         <span className="lipi-wordmark">Lipi</span>
         <span className="badge hide-mobile" style={{ fontSize: '10px', marginLeft: 2 }}>Studio</span>
+
+        {/* Compact mobile workspace pill (tap to open projects/pages sheet) */}
+        <button
+          type="button"
+          className="lipi-mobile-project-chip show-mobile"
+          onClick={() => setMobileSheet('projects')}
+          title={doc.title}
+          aria-label={`Project: ${doc.title}. Tap to manage projects.`}
+        >
+          <span className={`lipi-save-dot ${saveStatus === 'unsaved' ? 'unsaved' : saveStatus === 'error' ? 'error' : ''}`} />
+          <span className="lipi-mobile-project-name">{doc.title || 'Untitled'}</span>
+        </button>
       </div>
 
-      <div className="lipi-doc-title-wrap">
+      {/* Desktop document title & save pill */}
+      <div className="lipi-doc-title-wrap hide-mobile">
         <input
           type="text"
           className="lipi-doc-title-input"
@@ -78,16 +100,16 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         />
         <button
           type="button"
-          className="lipi-save-pill btn-ghost"
+          className="lipi-save-pill"
           onClick={onSaveNow}
           title="Click to save locally (Ctrl+S)"
-          style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '2px 4px' }}
         >
           <span className={`lipi-save-dot ${saveStatus === 'unsaved' ? 'unsaved' : saveStatus === 'error' ? 'error' : ''}`} />
           <span>{saveStatus === 'saved' ? 'Saved' : saveStatus === 'saving' ? 'Saving…' : saveStatus === 'error' ? 'Error' : 'Unsaved'}</span>
         </button>
       </div>
 
+      {/* Right actions: Desktop full suite, Mobile ONE refined Kimi-style Settings button */}
       <div className="lipi-topbar-actions">
         <button
           type="button"
@@ -134,18 +156,18 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
 
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-primary hide-mobile"
           onClick={() => setActiveModal('export')}
           aria-label="Export document"
           title="Export PDF, PNG, JPG, ZIP, SVG, or JSON"
         >
           <Download size={14} />
-          <span className="hide-mobile">Export</span>
+          <span>Export</span>
         </button>
 
         <button
           type="button"
-          className="btn btn-icon"
+          className="btn btn-icon hide-mobile"
           onClick={cycleTheme}
           aria-label={`Theme: ${theme}. Click to switch.`}
           title={`Theme: ${theme}`}
@@ -153,21 +175,15 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
           <ThemeIcon size={15} />
         </button>
 
+        {/* Refined Kimi-inspired top-right Settings button (mobile & desktop) */}
         <button
           type="button"
-          className="btn btn-icon"
-          onClick={() => {
-            if (window.innerWidth < 1024) {
-              setMobileSheet('settings');
-            } else {
-              setActiveNav('settings');
-              setRightPanelOpen(true);
-            }
-          }}
+          className="lipi-settings-trigger"
+          onClick={() => setSettingsOpen(true)}
           aria-label="Open settings"
           title="Settings"
         >
-          <Settings size={15} />
+          <SlidersHorizontal size={17} strokeWidth={1.85} />
         </button>
       </div>
     </header>

@@ -7,11 +7,13 @@ import { SourceEditor } from './components/SourceEditor';
 import { PreviewCanvas } from './components/PreviewCanvas';
 import { RightPanel } from './components/RightPanel';
 import { MobileBottomNav, MobileStylesHub, MobileSheet } from './components/MobileShell';
+import { MobileInsertHub } from './components/MobileInsertHub';
 import { CommandPalette } from './components/modals/CommandPalette';
 import { ExportModal } from './components/modals/ExportModal';
 import { AiGuideModal } from './components/modals/AiGuideModal';
 import { JsonDiagramModal } from './components/modals/JsonDiagramModal';
 import { DiagramEditorModal } from './components/modals/DiagramEditorModal';
+import { SettingsSheet } from './components/modals/SettingsSheet';
 import { UtilityModals } from './components/modals/UtilityModals';
 import {
   saveProject,
@@ -60,6 +62,7 @@ export const App: React.FC = () => {
     undo,
     redo,
     setCommandPaletteOpen,
+    setSettingsOpen,
     copySelected,
     pasteClipboard,
     duplicateSelectedObjects,
@@ -165,6 +168,7 @@ export const App: React.FC = () => {
       }
       if (e.key === 'Escape') {
         setCommandPaletteOpen(false);
+        setSettingsOpen(false);
         setActiveModal(null);
         selectObjects([]);
         return;
@@ -201,7 +205,7 @@ export const App: React.FC = () => {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [
-    handleSaveNow, setCommandPaletteOpen, setActiveModal, selectObjects,
+    handleSaveNow, setCommandPaletteOpen, setSettingsOpen, setActiveModal, selectObjects,
     undo, redo, copySelected, pasteClipboard, duplicateSelectedObjects,
     deleteSelectedObjects, selectedObjectIds, nudgeSelected,
   ]);
@@ -285,8 +289,9 @@ export const App: React.FC = () => {
           <div className="lipi-panes" ref={panesRef}>
             {isMobile ? (
               <>
-                {mobileTab === 'edit' && <SourceEditor onGeneratePreview={triggerRender} />}
-                {mobileTab === 'styles' && <MobileStylesHub />}
+                {mobileTab === 'write' && <SourceEditor onGeneratePreview={triggerRender} />}
+                {mobileTab === 'style' && <MobileStylesHub />}
+                {mobileTab === 'insert' && <MobileInsertHub />}
                 {mobileTab === 'preview' && <PreviewCanvas canvasesRef={canvasesRef} />}
               </>
             ) : (
@@ -349,6 +354,7 @@ export const App: React.FC = () => {
       <AiGuideModal />
       <JsonDiagramModal />
       <DiagramEditorModal />
+      <SettingsSheet />
       <UtilityModals canvasesRef={canvasesRef} />
 
       {toast && (

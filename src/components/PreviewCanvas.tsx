@@ -469,6 +469,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
   };
 
   const [containerW, setContainerW] = useState<number>(680);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState<boolean>(false);
   useEffect(() => {
     const el = wellRef.current;
     if (!el) return;
@@ -479,19 +480,20 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
   }, []);
 
   const pageObjects = doc.objects.filter((o) => o.pageIndex === activePageIndex && o.visible);
-  const autoFitBase = Math.max(220, Math.min(containerW - 28, editMode === 'split' ? 560 : 720));
+  const autoFitBase = Math.max(220, Math.min(containerW - 24, editMode === 'split' ? 560 : 720));
   const displayWidthPx = Math.max(220, Math.round(autoFitBase * zoom));
 
   return (
     <section className="lipi-card" style={style} aria-label="Handwriting preview and visual canvas">
       <div className="lipi-card-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           <h2 className="lipi-card-title">{editMode === 'canvas' ? 'Visual Canvas' : 'Live Preview'}</h2>
-          <span className="badge">{glyphCount} glyphs</span>
+          <span className="badge hide-mobile">{glyphCount} glyphs</span>
           <span className="badge hide-mobile">{renderElapsedMs} ms</span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+        {/* Desktop controls */}
+        <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`btn btn-sm ${inspectVariance ? 'active' : ''}`}
@@ -499,7 +501,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
             title="Inspect per-character allograph variance & seed overlay"
           >
             <ScanEye size={13} />
-            <span className="hide-mobile">Inspect</span>
+            <span>Inspect</span>
           </button>
           <button
             type="button"
@@ -508,7 +510,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
             title="Toggle page thumbnails"
           >
             <Layers size={13} />
-            <span className="hide-mobile">Pages</span>
+            <span>Pages</span>
           </button>
           <button
             type="button"
@@ -537,7 +539,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
           </button>
           <button
             type="button"
-            className="btn btn-icon btn-sm hide-mobile"
+            className="btn btn-icon btn-sm"
             onClick={fitPage}
             title="Fit whole page"
             aria-label="Fit whole page"
@@ -545,10 +547,34 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
             <Maximize size={13} />
           </button>
         </div>
+
+        {/* Clean Mobile Preview Actions (progressive disclosure!) */}
+        <div className="show-mobile lipi-inline-row-md">
+          <button
+            type="button"
+            className={`btn btn-sm ${mobileToolsOpen ? 'active' : ''}`}
+            onClick={() => setMobileToolsOpen((v) => !v)}
+            aria-expanded={mobileToolsOpen}
+          >
+            <PenTool size={13} />
+            <span>Tools</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => setActiveModal('export')}
+          >
+            <span>Export</span>
+          </button>
+        </div>
       </div>
 
-      {/* Freehand & Object Editing Toolbar */}
-      <div className="lipi-editor-toolbar" role="toolbar" aria-label="Canvas drawing tools">
+      {/* Freehand & Object Editing Toolbar (always visible on desktop; toggled via Tools on mobile) */}
+      <div
+        className={`lipi-editor-toolbar lipi-canvas-toolbar ${mobileToolsOpen ? 'mobile-open' : ''}`}
+        role="toolbar"
+        aria-label="Canvas drawing tools"
+      >
         {TOOLS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}

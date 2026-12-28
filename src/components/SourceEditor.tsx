@@ -97,7 +97,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
         showToast(`Imported "${res.filename}"${res.warnings.length ? ` — ${res.warnings[0]}` : ''}`, res.warnings.length ? 'warning' : 'success');
       } else if (res.kind === 'document-json') {
         replaceDocument({ ...doc, ...res.document, schemaVersion: 1, type: 'lipi-document' } as typeof doc);
-        showToast(`Loaded Lipi document "${res.filename}"`, 'success');
+        showToast(`Loaded document "${res.filename}"`, 'success');
       } else if (res.kind === 'diagram-json') {
         addObject({
           type: 'diagram',
@@ -149,197 +149,270 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
   };
 
   return (
-    <section
-      className="lipi-card"
-      style={
-        expanded
-          ? { position: 'fixed', inset: 12, zIndex: 70, flex: 1 }
-          : style
-      }
-      aria-label="Source text editor"
+    <div
+      className={`lipi-write-shell ${expanded ? 'expanded' : ''}`}
+      style={expanded ? { position: 'fixed', inset: 10, zIndex: 70 } : style}
     >
-      <div className="lipi-card-header">
-        <h2 className="lipi-card-title">Your writing</h2>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".txt,.md,.markdown,.sf,.json,.svg,.png,.jpg,.jpeg,.webp,.docx,.pdf"
-            onChange={handleImport}
-            style={{ display: 'none' }}
-          />
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => fileRef.current?.click()}
-            title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
-          >
-            <FileUp size={13} />
-            <span>Import document</span>
-          </button>
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => setActiveModal('find')}
-            title="Find and replace"
-          >
-            <Search size={13} />
-            <span>Editing tools</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="lipi-editor-toolbar" role="toolbar" aria-label="Text formatting and insertion">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n# Heading\n')} title="Insert heading">
-          <Heading size={13} />
-          <span className="hide-mobile">Heading</span>
-        </button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret(' ~~wrong~~ ')} title="Insert hand scratch-out">
-          <Strikethrough size={13} />
-          <span className="hide-mobile">Scratch-out</span>
-        </button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n---PAGE---\n')} title="Insert manual page break">
-          <SplitSquareHorizontal size={13} />
-          <span className="hide-mobile">Page break</span>
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={() => setExpanded((v) => !v)}
-          style={{ marginLeft: 'auto' }}
-          title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-          aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-        >
-          {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-        </button>
-      </div>
-
-      <textarea
-        ref={textareaRef}
-        id="lipiSourceEditor"
-        className="lipi-textarea"
-        value={doc.source}
-        onChange={(e) => setSource(e.target.value)}
-        placeholder="Type or paste your notes here…"
-        spellCheck
-        aria-label="Document source text"
+      <input
+        ref={fileRef}
+        type="file"
+        accept=".txt,.md,.markdown,.sf,.json,.svg,.png,.jpg,.jpeg,.webp,.docx,.pdf"
+        onChange={handleImport}
+        style={{ display: 'none' }}
       />
 
-      {stats.unsupported.length > 0 && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '5px 12px',
-            background: 'var(--warning-bg)',
-            color: 'var(--warning)',
-            borderTop: '1px solid var(--border-subtle)',
-            fontSize: 11,
-          }}
-        >
-          <AlertTriangle size={12} />
-          <span>Fallback glyph notice: {stats.unsupported.slice(0, 8).join(' ')}</span>
-        </div>
-      )}
-
-      {showSymbolSuggest && (
-        <div className="lipi-symbol-bar" role="status" aria-live="polite">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <Sigma size={12} />
-            <span>
-              Symbols detected ({stats.symbols.slice(0, 5).join(' ')}): pair 1 handwriting font + 1 symbol font
-            </span>
+      {/* Main Editor Card */}
+      <section className="lipi-card lipi-editor-card" aria-label="Source text editor">
+        {/* Header — calm and uncluttered on both mobile and desktop */}
+        <div className="lipi-card-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+            <h2 className="lipi-card-title">Your writing</h2>
+            <span className="lipi-editor-count-pill show-mobile">{stats.words}w</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-            {doc.handwriting.useSymbolPairing === false && (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                style={{ height: 24, fontSize: 10.5 }}
-                onClick={() => {
-                  setSymbolPairing(true, 'GFS Neohellenic Math');
-                  showToast('Paired GFS Neohellenic Math (✓ SYMBOL)', 'success');
-                }}
-              >
-                Pair + GFS Math
-              </button>
-            )}
+
+          <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <button
               type="button"
               className="btn btn-sm"
-              style={{ height: 24, fontSize: 10.5 }}
-              onClick={async () => {
-                await ensureFontLoaded('Kalam');
-                selectFont('Kalam', false, '300');
-                showToast('Switched to Kalam Light (✓ MATH)', 'success');
-              }}
+              onClick={() => fileRef.current?.click()}
+              title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
             >
-              Kalam Light ✓ MATH
+              <FileUp size={13} />
+              <span>Import document</span>
             </button>
             <button
               type="button"
               className="btn btn-sm"
-              style={{ height: 24, fontSize: 10.5 }}
-              onClick={async () => {
-                await ensureFontLoaded('Mathilde');
-                selectFont('Mathilde', true, '400');
-                showToast('Switched to Mathilde (✓ MATH)', 'success');
-              }}
+              onClick={() => setActiveModal('find')}
+              title="Find and replace"
             >
-              Mathilde
+              <Search size={13} />
+              <span>Editing tools</span>
+            </button>
+          </div>
+
+          {/* Compact Mobile Header Utilities */}
+          <div className="show-mobile lipi-inline-row-sm">
+            <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
+              <Undo2 size={15} />
+            </button>
+            <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
+              <Redo2 size={15} />
             </button>
             <button
               type="button"
-              className="btn btn-ghost btn-icon"
-              style={{ width: 22, height: 22 }}
-              aria-label="Dismiss symbol suggestion"
-              onClick={() => setSymDismissed(true)}
+              className="btn btn-ghost btn-icon btn-sm"
+              onClick={() => setExpanded((v) => !v)}
+              aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
             >
-              <X size={12} />
+              {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
           </div>
         </div>
-      )}
 
-      <div className="lipi-editor-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span>{stats.chars} chars · {stats.words} words</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
-            <Undo2 size={13} /> Undo
+        {/* Desktop formatting toolbar (hidden on mobile where quick pill row sits below) */}
+        <div className="lipi-editor-toolbar hide-mobile" role="toolbar" aria-label="Text formatting and insertion">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n# Heading\n')} title="Insert heading">
+            <Heading size={13} />
+            <span>Heading</span>
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
-            <Redo2 size={13} /> Redo
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret(' ~~wrong~~ ')} title="Insert hand scratch-out">
+            <Strikethrough size={13} />
+            <span>Scratch-out</span>
           </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <button type="button" className="btn btn-sm" onClick={() => openPanel('packages')}>
-            <Package size={13} />
-            <span>Packages</span>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n---PAGE---\n')} title="Insert manual page break">
+            <SplitSquareHorizontal size={13} />
+            <span>Page break</span>
           </button>
           <button
             type="button"
-            className="btn btn-sm"
-            onClick={() => setActiveModal('aiguide')}
-            data-action="downloadSkill"
+            className="btn btn-ghost btn-sm"
+            onClick={() => setExpanded((v) => !v)}
+            style={{ marginLeft: 'auto' }}
+            title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
+            aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
           >
-            <Sparkles size={13} />
-            <span>AI Guide</span>
+            {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           </button>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={() => {
-              onGeneratePreview();
-              if (window.innerWidth < 1024) setMobileTab('preview');
+        </div>
+
+        <textarea
+          ref={textareaRef}
+          id="lipiSourceEditor"
+          className="lipi-textarea"
+          value={doc.source}
+          onChange={(e) => setSource(e.target.value)}
+          placeholder="Type or paste your notes here…"
+          spellCheck
+          aria-label="Document source text"
+        />
+
+        {stats.unsupported.length > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '6px 14px',
+              background: 'var(--warning-bg)',
+              color: 'var(--warning)',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: 11,
             }}
           >
-            <Play size={12} />
-            <span>Generate Preview</span>
+            <AlertTriangle size={12} />
+            <span>Fallback glyph notice: {stats.unsupported.slice(0, 8).join(' ')}</span>
+          </div>
+        )}
+
+        {showSymbolSuggest && (
+          <div className="lipi-symbol-bar" role="status" aria-live="polite">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <Sigma size={12} />
+              <span>
+                Symbols detected ({stats.symbols.slice(0, 5).join(' ')}): pair 1 handwriting font + 1 symbol font
+              </span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+              {doc.handwriting.useSymbolPairing === false && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  style={{ height: 24, fontSize: 10.5 }}
+                  onClick={() => {
+                    setSymbolPairing(true, 'GFS Neohellenic Math');
+                    showToast('Paired GFS Neohellenic Math (✓ SYMBOL)', 'success');
+                  }}
+                >
+                  Pair + GFS Math
+                </button>
+              )}
+              <button
+                type="button"
+                className="btn btn-sm"
+                style={{ height: 24, fontSize: 10.5 }}
+                onClick={async () => {
+                  await ensureFontLoaded('Kalam');
+                  selectFont('Kalam', false, '300');
+                  showToast('Switched to Kalam Light (✓ MATH)', 'success');
+                }}
+              >
+                Kalam Light ✓ MATH
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                style={{ height: 24, fontSize: 10.5 }}
+                onClick={async () => {
+                  await ensureFontLoaded('Mathilde');
+                  selectFont('Mathilde', true, '400');
+                  showToast('Switched to Mathilde (✓ MATH)', 'success');
+                }}
+              >
+                Mathilde
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-icon"
+                style={{ width: 22, height: 22 }}
+                aria-label="Dismiss symbol suggestion"
+                onClick={() => setSymDismissed(true)}
+              >
+                <X size={12} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Desktop Footer */}
+        <div className="lipi-editor-footer hide-mobile">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span>{stats.chars} chars · {stats.words} words</span>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
+              <Undo2 size={13} /> Undo
+            </button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
+              <Redo2 size={13} /> Redo
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-sm" onClick={() => openPanel('packages')}>
+              <Package size={13} />
+              <span>Packages</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setActiveModal('aiguide')}
+              data-action="downloadSkill"
+            >
+              <Sparkles size={13} />
+              <span>AI Guide</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={onGeneratePreview}
+            >
+              <Play size={12} />
+              <span>Generate Preview</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile-only clean stacked controls outside the editor card */}
+      <div className="lipi-mobile-write-controls show-mobile">
+        {/* Quick scrollable pill actions */}
+        <div className="lipi-mobile-chip-strip" role="toolbar" aria-label="Quick writing actions">
+          <button type="button" className="lipi-action-pill" onClick={() => fileRef.current?.click()}>
+            <FileUp size={13} />
+            <span>Import</span>
+          </button>
+          <button type="button" className="lipi-action-pill" onClick={() => setActiveModal('find')}>
+            <Search size={13} />
+            <span>Find</span>
+          </button>
+          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret('\n# Heading\n')}>
+            <Heading size={13} />
+            <span>Heading</span>
+          </button>
+          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret(' ~~wrong~~ ')}>
+            <Strikethrough size={13} />
+            <span>Scratch-out</span>
+          </button>
+          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret('\n---PAGE---\n')}>
+            <SplitSquareHorizontal size={13} />
+            <span>Page break</span>
           </button>
         </div>
+
+        {/* Quiet 2-column support tools */}
+        <div className="lipi-mobile-support-row">
+          <button type="button" className="lipi-support-btn" onClick={() => openPanel('packages')}>
+            <Package size={14} />
+            <span>Packages</span>
+          </button>
+          <button type="button" className="lipi-support-btn" onClick={() => setActiveModal('aiguide')}>
+            <Sparkles size={14} />
+            <span>AI Guide</span>
+          </button>
+        </div>
+
+        {/* Kimi-inspired Full-Width Matte Lavender Primary CTA */}
+        <button
+          type="button"
+          className="lipi-mobile-cta"
+          onClick={() => {
+            onGeneratePreview();
+            setMobileTab('preview');
+          }}
+        >
+          <Play size={15} fill="currentColor" strokeWidth={1.8} />
+          <span>Generate Preview</span>
+        </button>
       </div>
-    </section>
+    </div>
   );
 };

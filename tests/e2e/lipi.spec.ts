@@ -165,6 +165,14 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   await page.waitForTimeout(300);
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-symbol-pairing.png') });
 
+  // Desktop Settings modal check & screenshot
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(250);
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-settings.png') });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+
   // Verify zero console/page errors
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });
@@ -180,16 +188,36 @@ test('responsive viewport sweep (320px to 1920px) with zero horizontal overflow'
     expect(hasOverflow, `Horizontal overflow detected at ${w}px`).toBe(false);
   }
 
-  // Mobile 360px screenshots (Edit, Styles, Preview)
+  // Mobile 360px screenshots — redesigned 4-button bottom nav (Write, Style, Insert, Preview) + Settings sheet
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(450);
+  await expect(page.getByRole('button', { name: 'Write', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Style', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Insert', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Preview', exact: true })).toBeVisible();
   await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-edit.png') });
 
-  await page.getByRole('button', { name: 'Styles', exact: true }).click();
+  await page.getByRole('button', { name: 'Style', exact: true }).click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-styles.png') });
+
+  await page.getByRole('button', { name: 'Insert', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-insert.png') });
 
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   await page.waitForTimeout(700);
   await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-preview.png') });
+
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-settings.png') });
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: 'Close settings' }).click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Write', exact: true }).click();
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-390-light-write.png') });
 });

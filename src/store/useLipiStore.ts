@@ -26,7 +26,7 @@ export type NavSection =
   | 'settings';
 
 export type EditMode = 'source' | 'split' | 'canvas';
-export type MobileTab = 'edit' | 'styles' | 'preview';
+export type MobileTab = 'write' | 'style' | 'insert' | 'preview';
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type CanvasTool =
   | 'select'
@@ -153,6 +153,7 @@ interface LipiState {
   splitRatio: number;
   mobileSheet: NavSection | 'export' | 'aiguide' | 'layers' | 'find' | 'corrections' | null;
   commandPaletteOpen: boolean;
+  settingsOpen: boolean;
   activeModal: null | 'export' | 'aiguide' | 'find' | 'jsonDiagram' | 'diagramEditor' | 'corrections' | 'newProject' | 'fullscreenPreview' | 'shortcuts';
   editingDiagramObjectId: string | null;
   editingDiagramDraft: LipiDiagram | null;
@@ -198,6 +199,7 @@ interface LipiState {
   setSplitRatio: (ratio: number) => void;
   setMobileSheet: (sheet: LipiState['mobileSheet']) => void;
   setCommandPaletteOpen: (open: boolean) => void;
+  setSettingsOpen: (open: boolean) => void;
   setActiveModal: (modal: LipiState['activeModal']) => void;
   setEditingDiagram: (objectId: string | null, draft?: LipiDiagram | null) => void;
   showToast: (message: string, tone?: 'info' | 'success' | 'warning' | 'error') => void;
@@ -290,12 +292,13 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   resolvedTheme: initialResolved,
   activeNav: 'workspace',
   editMode: 'split',
-  mobileTab: 'edit',
+  mobileTab: 'write',
   sidebarMode: 'expanded',
   rightPanelOpen: true,
   splitRatio: 0.44,
   mobileSheet: null,
   commandPaletteOpen: false,
+  settingsOpen: false,
   activeModal: null,
   editingDiagramObjectId: null,
   editingDiagramDraft: null,
@@ -345,6 +348,7 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   setSplitRatio: (splitRatio) => set({ splitRatio: Math.max(0.24, Math.min(0.76, splitRatio)) }),
   setMobileSheet: (mobileSheet) => set({ mobileSheet }),
   setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
+  setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
   setActiveModal: (activeModal) => set({ activeModal }),
   setEditingDiagram: (editingDiagramObjectId, editingDiagramDraft = null) => set({ editingDiagramObjectId, editingDiagramDraft }),
   showToast: (message, tone = 'info') => set({ toast: { message, tone } }),
