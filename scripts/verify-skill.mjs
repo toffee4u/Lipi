@@ -13,9 +13,9 @@ const controls = readFileSync(resolve(root, 'src/ui/controls.js'), 'utf8');
 
 console.log('Running Lipi agent skill verification...');
 
-assert.match(skill, /^---\nname: lipi-notes/m, 'SKILL.md must start with frontmatter');
-assert.match(skill, /^version:\s*\d+\.\d+\.\d+$/m, 'SKILL.md must declare a version');
-assert.match(skill, /^updated:\s*\d{4}-\d{2}-\d{2}$/m, 'SKILL.md must declare an updated date');
+assert.match(skill, /^---\r?\nname: lipi-notes/m, 'SKILL.md must start with frontmatter');
+assert.match(skill, /^version:\s*\d+\.\d+\.\d+\r?$/m, 'SKILL.md must declare a version');
+assert.match(skill, /^updated:\s*\d{4}-\d{2}-\d{2}\r?$/m, 'SKILL.md must declare an updated date');
 assert.ok(!/\/home\/[A-Za-z0-9_.-]+\//.test(skill), 'SKILL.md must not contain machine-specific absolute paths');
 
 const sections = [
@@ -44,8 +44,11 @@ for (const feature of features) {
   assert.ok(docs.includes(feature.replace(/`/g, '')), `docs/notes-authoring.md must document ${feature.replace(/`/g, '')}`);
 }
 
-assert.ok(index.includes('data-action="downloadSkill"'), 'Studio must expose the AI Skill download button');
-assert.ok(controls.includes('export async function downloadSkill'), 'controls.js must implement downloadSkill');
-assert.ok(controls.includes('skills/lipi-notes/SKILL.md'), 'downloadSkill must fetch the canonical skill path');
+const sourceEditor = readFileSync(resolve(root, 'src/components/SourceEditor.tsx'), 'utf8');
+const aiGuideModal = readFileSync(resolve(root, 'src/components/modals/AiGuideModal.tsx'), 'utf8');
+
+assert.ok(index.includes('data-action="downloadSkill"') || sourceEditor.includes('data-action="downloadSkill"'), 'Studio must expose the AI Skill download button');
+assert.ok(controls.includes('export async function downloadSkill') || aiGuideModal.includes('handleDownloadSkill'), 'Studio must implement skill download');
+assert.ok(controls.includes('skills/lipi-notes/SKILL.md') || aiGuideModal.includes('skills/lipi-notes/SKILL.md'), 'downloadSkill must fetch the canonical skill path');
 
 console.log(`PASS: ${skillPath} is complete (${skill.length} bytes), matches docs, and is downloadable.`);

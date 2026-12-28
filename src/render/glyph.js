@@ -18,6 +18,7 @@ import {
     HI_DPI,
     INK_PROFILES,
     ALLOGRAPH_ARCHETYPES,
+    resolveAllographArchetype,
     CHAR_CURVATURE_COMPLEXITY
 } from '../core/config.js';
 import * as stateMod from '../core/state.js';
@@ -92,7 +93,17 @@ function getNoiseEngine(seed = 4219) {
 function resolveInkAndState(opts = {}) {
     const st = getStateObject();
     const inkKey = opts.inkKey || st.inkKey || st.currentInkKey || 'ballpoint_blue';
-    const ink = opts.ink || INK_PROFILES[inkKey] || INK_PROFILES.ballpoint_blue;
+    const baseInk = opts.ink || INK_PROFILES[inkKey] || INK_PROFILES.ballpoint_blue;
+    const ink = {
+        ...baseInk,
+        color: opts.customInkColor || baseInk.color,
+        secondary: opts.customInkColor || baseInk.secondary,
+        alpha: Number.isFinite(opts.inkOpacity) ? opts.inkOpacity : baseInk.alpha,
+        widthScale: (baseInk.widthScale || 1.0) * (Number.isFinite(opts.strokeThickness) ? opts.strokeThickness : 1.0),
+        grain: Number.isFinite(opts.inkGrain) ? opts.inkGrain : (baseInk.grain ?? 0.2),
+        feathering: Number.isFinite(opts.inkFeathering) ? opts.inkFeathering : (baseInk.feathering ?? 0.04),
+        bleeding: Number.isFinite(opts.inkBleeding) ? opts.inkBleeding : (baseInk.bleeding ?? 0.02)
+    };
     const handSeed = opts.handSeed || st.handSeed || st.globalHandSeed || 4219;
     const inspect = opts.inspectVariance !== undefined
         ? Boolean(opts.inspectVariance)
@@ -104,8 +115,8 @@ function resolveInkAndState(opts = {}) {
  * Selects one of 4 structural allograph variants (`0..3`) for character `ch` at `charIndex`.
  * Enforces anti-repetition: if `ch === lastRenderedChar`, forces a different structural variant!
  */
-export function selectAllographVariant(ch, charIndex, fontFamily, handSeed, noise) {
-    const arch = ALLOGRAPH_ARCHETYPES[fontFamily] || ALLOGRAPH_ARCHETYPES['Caveat'];
+export function selectAllographVariant(ch, charIndex, fontFamily, handSeed, noise, sameFontOnly = false) {
+    const arch = resolveAllographArchetype(fontFamily, sameFontOnly);
     const h = noise.hash(charIndex * 37.3 + ch.charCodeAt(0) * 17.1 + handSeed);
 
     // Weighted selection: A0 (38%), A1 (30%), A2 (18%), A3 (14%)
@@ -226,11 +237,37 @@ function getBaseGlyphSprite(ch, fontSpec, fontSize, ink, pressureTier) {
     tCtx.fillStyle = ink.color;
     tCtx.strokeStyle = ink.secondary || ink.color;
 
+    // Subtle fountain-pen / marker feathering halo on the glyph sprite
+    if ((ink.feathering || 0) > 0.08 && !ink.isHighlighter) {
+        tCtx.save();
+        tCtx.globalAlpha = Math.min(0.28, (ink.feathering || 0) * 0.52);
+        tCtx.lineWidth = Math.max(0.9, (ink.feathering || 0) * 2.8);
+        tCtx.strokeText(ch, pad, baseLineOffset);
+        tCtx.restore();
+    }
+
     const strokeW = Math.max(0.15, (pressureTier * 0.14) * (ink.widthScale || 1.0));
     tCtx.lineWidth = strokeW;
     tCtx.fillText(ch, pad, baseLineOffset);
-    if (pressureTier >= 2) {
+    if (pressureTier >= 2 || (ink.widthScale || 1.0) > 1.25) {
         tCtx.strokeText(ch, pad, baseLineOffset);
+    }
+
+    // Pencil graphite grain speckling masked inside glyph strokes
+    if ((ink.grain || 0) > 0.25 && !ink.isHighlighter) {
+        tCtx.save();
+        tCtx.globalCompositeOperation = 'destination-out';
+        tCtx.fillStyle = '#000';
+        const dots = Math.round((ink.grain || 0) * 26);
+        for (let i = 0; i < dots; i++) {
+            const hx = Math.sin(i * 19.3 + ch.charCodeAt(0) * 7.1) * 43758.5453;
+            const hy = Math.sin(i * 41.7 + ch.charCodeAt(0) * 13.7) * 43758.5453;
+            const gx = pad + ((hx - Math.floor(hx)) * charW);
+            const gy = (baseLineOffset - qSize * 0.72) + ((hy - Math.floor(hy)) * qSize * 0.92);
+            tCtx.globalAlpha = Math.min(0.45, (ink.grain || 0) * 0.55);
+            tCtx.fillRect(gx, gy, 1.1, 1.1);
+        }
+        tCtx.restore();
     }
     tCtx.restore();
 
@@ -579,9 +616,9 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
     }
 
     // 3. Select Structural Allograph Variant (`A0`..`A3`) with adjacent-duplicate suppression
-    const allograph = selectAllographVariant(ch, charIndex, baseFontFamily, handSeed, noise);
+    const allograph = selectAllographVariant(ch, charIndex, baseFontFamily, handSeed, noise, Boolean(opts.sameFontAllographs));
     const effectiveFontSize = fontSize * allograph.fontScale;
-    const fontSpec = `${allograph.fontWeight} ${effectiveFontSize}px "${allograph.fontName}"`;
+    const fontSpec = `${allograph.fontWeight} ${effectiveFontSize}px "${allograph.fontName}", "Kalam", "Caveat", cursive, sans-serif`;
 
     // 4. Deterministic Per-Instance Perturbation Seeds (Warp Seed, Scale Matrix, Slant Delta)
     const h1 = noise.hash(charIndex * 13.7 + handSeed);
@@ -589,18 +626,27 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
     const h3 = noise.hash(charIndex * 53.1 + handSeed);
     const h4 = noise.hash(charIndex * 97.7 + handSeed);
 
-    const scaleX = 1.0 + (h1 - 0.5) * 0.16 * warpAmt;
-    const scaleY = 1.0 + (h2 - 0.5) * 0.18 * warpAmt;
+    const impScale = Number.isFinite(opts.imperfectionIntensity) ? (0.45 + opts.imperfectionIntensity * 0.95) : 1.0;
+    const sizeAmt = Number.isFinite(opts.charSizeVar) ? opts.charSizeVar : warpAmt;
+    const rotAmt = Number.isFinite(opts.letterRotation) ? opts.letterRotation : warpAmt;
+    const slantVarAmt = Number.isFinite(opts.slantVar) ? opts.slantVar : warpAmt;
+    const opacityVarAmt = Number.isFinite(opts.opacityVar) ? opts.opacityVar : 0.22;
+    const charSpacingAdd = Number.isFinite(opts.charSpacing) ? opts.charSpacing : 0;
+
+    const scaleX = 1.0 + (h1 - 0.5) * 0.16 * sizeAmt * impScale;
+    const scaleY = 1.0 + (h2 - 0.5) * 0.18 * sizeAmt * impScale;
     const slantRad = ((opts.slantAngle ?? -4) * Math.PI) / 180;
-    const dTheta = ((h3 - 0.5) * 0.18 * warpAmt) + slantRad;
-    const dyBounce = (h4 - 0.5) * 3.1 * warpAmt + allograph.baselineShift;
+    const dTheta = ((h3 - 0.5) * 0.18 * slantVarAmt * impScale) + slantRad;
+    const rotRad = (h2 - 0.5) * 0.085 * rotAmt * impScale;
+    const dyBounce = (h4 - 0.5) * 3.1 * warpAmt * impScale + allograph.baselineShift;
+    const alphaJitter = 1.0 - Math.abs(h4 - 0.5) * 0.26 * opacityVarAmt;
 
     // Quantize pressure into 3 tiers for fast sprite cache lookup while preserving continuous alpha/transform
     const pressureTier = pressure < 0.82 ? 0 : (pressure < 0.98 ? 1 : 2);
     const sprite = getBaseGlyphSprite(ch, fontSpec, effectiveFontSize, ink, pressureTier);
     const { tile, charW, pad, boxW, boxH, baseLineOffset } = sprite;
 
-    const kernJitter = (h3 - 0.48) * 1.9 * warpAmt;
+    const kernJitter = (h3 - 0.48) * 1.9 * warpAmt + charSpacingAdd;
 
     if (!tile) {
         // DOM-less runtime: the HiDPI sprite atlas is unavailable, so stroke the glyph
@@ -623,8 +669,9 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
     if (warpAmt <= 0.05) {
         ctx.save();
         ctx.translate(x, y + dyBounce);
+        if (rotRad) ctx.rotate(rotRad);
         ctx.transform(scaleX, 0, Math.tan(dTheta), scaleY, 0, 0);
-        ctx.globalAlpha = Math.min(1, (ink.alpha || 0.94) * pressure);
+        ctx.globalAlpha = Math.min(1, (ink.alpha || 0.94) * pressure * alphaJitter);
         ctx.drawImage(
             tile,
             0, 0, boxW * HI_DPI, boxH * HI_DPI,
@@ -632,17 +679,19 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
         );
         ctx.restore();
     } else {
-        // 5-Slice Elastic Micro-Strip Warp on Cached 2x HiDPI Allograph Sprite
+        // 6-Slice Elastic Micro-Strip Warp on Cached 2x HiDPI Allograph Sprite
         // (Achieves <35ms/page render speed while deforming ascenders, bowls, and descenders independently)
         const slices = 6;
         const sliceH = boxH / slices;
         ctx.save();
         ctx.translate(x, y + dyBounce);
+        if (rotRad) ctx.rotate(rotRad);
         ctx.transform(scaleX, 0, Math.tan(dTheta), scaleY, 0, 0);
 
         // High pen velocity slightly reduces alpha (ballpoint starvation); low velocity deepens ink
-        const starvationFactor = velocity > 1.08 ? (1.0 - (velocity - 1.08) * (ink.starvation || 0.2)) : 1.0;
-        ctx.globalAlpha = Math.min(1, (ink.alpha || 0.94) * pressure * starvationFactor);
+        const speedBoost = Number.isFinite(opts.writingSpeed) ? (0.7 + opts.writingSpeed * 0.6) : 1.0;
+        const starvationFactor = (velocity * speedBoost) > 1.08 ? Math.max(0.76, 1.0 - ((velocity * speedBoost) - 1.08) * (ink.starvation || 0.2)) : 1.0;
+        ctx.globalAlpha = Math.min(1, (ink.alpha || 0.94) * pressure * starvationFactor * alphaJitter);
         ctx.imageSmoothingEnabled = true;
 
         const phase = h1 * Math.PI * 2 + allograph.variantId * 1.1;
@@ -712,13 +761,76 @@ export function drawHandwrittenWord(ctx, word, startX, startY, fontSize, charCou
     const str = String(word ?? '');
     if (!str) return 0;
 
-    let curX = startX;
     const counter = charCounterRef || { count: 1 };
     const { ink, handSeed, inspect } = resolveInkAndState(opts);
     const noise = getNoiseEngine(handSeed);
     const baselineDrift = opts.baselineDrift ?? 0.45;
     const enableLigatures = opts.enableLigatures !== undefined ? Boolean(opts.enableLigatures) : true;
-    const arch = ALLOGRAPH_ARCHETYPES[opts.fontFamily || 'Caveat'] || ALLOGRAPH_ARCHETYPES['Caveat'];
+    const arch = resolveAllographArchetype(opts.fontFamily || 'Caveat', Boolean(opts.sameFontAllographs));
+    const wordRotAmt = Number.isFinite(opts.wordRotation) ? opts.wordRotation : 0.22;
+    const wSeed = counter.count;
+    const wordRotRad = (noise.hash(wSeed * 17.7 + handSeed) - 0.5) * 0.048 * wordRotAmt;
+    const wordDy = noise.noise1D(wSeed * 0.13) * 2.2 * baselineDrift;
+
+    // Optional Highlighter background wash when writing with a highlighter instrument
+    if (ink.isHighlighter && !isStruck) {
+        const ctx2d = getScratchCtx();
+        const estW = ctx2d ? (() => { ctx2d.font = `400 ${fontSize}px "${opts.fontFamily || 'Caveat'}"`; return Math.max(12, ctx2d.measureText(str).width); })() : str.length * fontSize * 0.46;
+        ctx.save();
+        ctx.fillStyle = ink.color;
+        ctx.globalAlpha = Math.min(0.42, ink.alpha || 0.36);
+        ctx.fillRect(startX - 3, startY - fontSize * 0.62, estW + 6, fontSize * 0.82);
+        ctx.restore();
+    }
+
+    // Connected cursive preservation mode: render whole word as a shaped run with gentle word-level transforms
+    if (opts.preserveCursive && hasDom() && !/[^\x20-\x7E\u00A0-\u024F.,!?'"()-]/.test(str)) {
+        const fontSpec = `400 ${fontSize}px "${opts.fontFamily || 'Caveat'}"`;
+        const c2 = getScratchCtx();
+        let wordW = str.length * fontSize * 0.46;
+        if (c2) {
+            c2.font = fontSpec;
+            wordW = Math.max(6, c2.measureText(str).width);
+        }
+        const slantRad = ((opts.slantAngle ?? -4) * Math.PI) / 180;
+        const opacityJitter = 1.0 - Math.abs(noise.hash(wSeed * 31.1 + handSeed) - 0.5) * 0.2 * (opts.opacityVar ?? 0.2);
+
+        ctx.save();
+        ctx.translate(startX, startY + wordDy);
+        if (wordRotRad) ctx.rotate(wordRotRad);
+        ctx.transform(1, 0, Math.tan(slantRad), 1, 0, 0);
+        ctx.font = fontSpec;
+        ctx.fillStyle = ink.isHighlighter ? '#2c2930' : ink.color;
+        ctx.globalAlpha = Math.min(1, (ink.isHighlighter ? 0.92 : (ink.alpha || 0.94)) * opacityJitter);
+        ctx.fillText(str, 0, 0);
+        if ((ink.widthScale || 1.0) > 1.15 && !ink.isHighlighter) {
+            ctx.strokeStyle = ink.color;
+            ctx.lineWidth = Math.max(0.25, (ink.widthScale - 1.0) * 1.1);
+            ctx.strokeText(str, 0, 0);
+        }
+        ctx.restore();
+
+        counter.count += str.length;
+        if (isStruck) {
+            ctx.save();
+            ctx.strokeStyle = ink.color;
+            ctx.lineWidth = Math.max(1.3, fontSize * 0.055);
+            ctx.beginPath();
+            ctx.moveTo(startX - 2, startY - fontSize * 0.26);
+            ctx.lineTo(startX + wordW + 3, startY - fontSize * 0.24);
+            ctx.stroke();
+            ctx.restore();
+        }
+        return wordW;
+    }
+
+    let curX = startX;
+    ctx.save();
+    if (wordRotRad && !inspect) {
+        ctx.translate(startX, startY + wordDy);
+        ctx.rotate(wordRotRad);
+        ctx.translate(-startX, -(startY + wordDy));
+    }
 
     // Letters that naturally emit a baseline/midline exit ligature stroke in cursive handwriting
     const exitLigatureChars = 'acehiklmnorstuvwxz';
@@ -788,6 +900,7 @@ export function drawHandwrittenWord(ctx, word, startX, startY, fontSize, charCou
 
         curX += adv;
     }
+    ctx.restore();
 
     // Realistic multi-pass human pen scribble-out for `~~mistake~~` syntax
     if (isStruck) {

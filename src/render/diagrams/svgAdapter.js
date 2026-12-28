@@ -190,6 +190,26 @@ export function renderSvgDiagram(ctx, rc, params, startX, startY, availWidth, ch
 
     const parser = new DOMParser();
     const doc = parser.parseFromString(rawSvg, 'image/svg+xml');
+    // Strict SVG security sanitization: strip script, foreignObject, event handlers, and external links
+    const dangerousTags = ['script', 'foreignobject', 'iframe', 'object', 'embed', 'animate', 'set'];
+    for (const dt of dangerousTags) {
+        for (const el of Array.from(doc.querySelectorAll(dt))) {
+            el.remove();
+        }
+    }
+    for (const el of Array.from(doc.querySelectorAll('*'))) {
+        for (const attr of Array.from(el.attributes)) {
+            const name = attr.name.toLowerCase();
+            const val = String(attr.value || '').trim().toLowerCase();
+            if (name.startsWith('on') || val.startsWith('javascript:') || val.startsWith('data:text/html')) {
+                el.removeAttribute(attr.name);
+            }
+            if ((name === 'href' || name === 'xlink:href') && /^https?:|^\/\//.test(val)) {
+                el.removeAttribute(attr.name);
+            }
+        }
+    }
+
     const svgEl = doc.querySelector('svg');
     if (!svgEl) return 42;
 

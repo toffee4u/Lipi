@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Lipi Design System — Strict Matte Tokens (Zero Neon, Zero Glow, Zero Glass)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Core Surfaces — Soft Charcoal Matte */
+  --bg-app: #242329;
+  --bg-secondary: #2B2A30;
+  --bg-surface: #323137;
+  --bg-elevated: #3A383F;
+  --bg-input: #29282D;
+  --bg-canvas-well: #1E1D22;
+  --border: #4A4850;
+  --border-subtle: #3D3B43;
+  --border-strong: #5E5B65;
+
+  /* Brand & Accents — Restrained Pastel Lavender + Litchi Pink */
+  --primary: #C5B5E8;
+  --primary-hover: #B6A5DA;
+  --primary-pressed: #A895D0;
+  --primary-ink: #242329;
+  --litchi: #DCA0B0;
+  --litchi-muted: #B67D8D;
+  --botanical: #8CA88E;
+  --botanical-line: #49464F;
+
+  /* Typography Ink */
+  --text-primary: #F2EFE8;
+  --text-secondary: #C1BDC6;
+  --text-muted: #9C98A2;
+  --selection-bg: #454051;
+  --selection-text: #F2EFE8;
+
+  /* Semantic Status */
+  --success: #91B39B;
+  --success-bg: #2A352D;
+  --warning: #D4B47D;
+  --warning-bg: #363026;
+  --error: #D88D8D;
+  --error-bg: #3A2A2B;
+
+  /* Focus ring — accessible, matte solid outline, no glow */
+  --focus-ring: #C5B5E8;
+
+  /* Subtle flat elevation for overlays/paper sheets ONLY (never luminous glow) */
+  --sheet-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --overlay-scrim: rgba(20, 19, 24, 0.72);
+  --modal-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="light"] {
+  /* Core Surfaces — Warm Stationery Ivory & Parchment */
+  --bg-app: #F5F3EF;
+  --bg-secondary: #EEEBE6;
+  --bg-surface: #FCFAF7;
+  --bg-elevated: #FFFFFF;
+  --bg-input: #F8F6F2;
+  --bg-canvas-well: #E8E4DD;
+  --border: #DDD8D2;
+  --border-subtle: #E6E2DC;
+  --border-strong: #C6C0B8;
+
+  /* Brand & Accents */
+  --primary: #D4C8EB;
+  --primary-hover: #C7B8E3;
+  --primary-pressed: #BAABD8;
+  --primary-ink: #2B2632;
+  --litchi: #DCA4B2;
+  --litchi-muted: #AD6D7E;
+  --botanical: #6D8C70;
+  --botanical-line: #D4CFC8;
+
+  /* Typography Ink */
+  --text-primary: #302D34;
+  --text-secondary: #615D67;
+  --text-muted: #77717D;
+  --selection-bg: #E8E0F3;
+  --selection-text: #302D34;
+
+  /* Semantic Status */
+  --success: #4E7A5A;
+  --success-bg: #E8F0EA;
+  --warning: #8C6E36;
+  --warning-bg: #F5EFE2;
+  --error: #A64C4C;
+  --error-bg: #F5E6E6;
+
+  --focus-ring: #7C69A8;
+  --sheet-shadow: 0 4px 16px rgba(48, 45, 52, 0.14);
+  --overlay-scrim: rgba(48, 45, 52, 0.48);
+  --modal-shadow: 0 10px 28px rgba(48, 45, 52, 0.18);
+}
+
+/* Shared Geometry & Typography Tokens */
+:root {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --topbar-h: 52px;
+  --statusbar-h: 34px;
+  --bottomnav-h: 58px;
+  --transition-fast: 140ms ease;
+  --transition-med: 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-med: 0ms;
+  }
+}

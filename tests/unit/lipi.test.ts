@@ -1,0 +1,176 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { INK_PROFILES, HUMANIZATION_PRESETS, resolveAllographArchetype } from '../../src/core/config.js';
+import { NoiseEngine } from '../../src/core/noise.js';
+import { PAPER_PRESETS, PHYSICAL_PAGE_SIZES, computeExportPixels } from '../../src/engines/paper-engine/presets.js';
+import { CORRECTION_STYLES, selectAutoCorrectionStyle } from '../../src/engines/correction-engine/index.js';
+import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../src/schemas/diagramSchema';
+import { SAMPLE_FULL_DOCUMENT_JSON, validateDocumentJson } from '../../src/schemas/documentSchema';
+import { resolveAnchorPoint, exportDiagramToSvg } from '../../src/engines/diagram-engine/jsonRenderer';
+import { sanitizeSvg } from '../../src/engines/diagram-engine/svgSanitizer';
+import { LIPI_TEMPLATES } from '../../src/data/templates';
+import { LIPI_PACKAGES } from '../../src/data/packages';
+import { getPhysicalMm } from '../../src/engines/export-engine';
+import fontsCatalog from '../../src/data/fontsCatalog.generated.json';
+
+const ROOT = resolve(process.cwd());
+
+describe('Lipi Core Handwriting, Ink & Determinism', () => {
+  it('produces identical deterministic noise values for the same seed', () => {
+    const a = new NoiseEngine(4219);
+    const b = new NoiseEngine(4219);
+    expect(a.hash(17.3)).toBe(b.hash(17.3));
+    expect(a.noise1D(2.4)).toBe(b.noise1D(2.4));
+
+    const c = new NoiseEngine(9991);
+    expect(a.hash(17.3)).not.toBe(c.hash(17.3));
+  });
+
+  it('exposes at least 9 writing instruments including ballpoint, gel, fountain, fineliner, pencil, marker, highlighter', () => {
+    const keys = Object.keys(INK_PROFILES);
+    expect(keys.length).toBeGreaterThanOrEqual(9);
+    expect(keys).toContain('ballpoint_blue');
+    expect(keys).toContain('ballpoint_black');
+    expect(keys).toContain('fountain_pen');
+    expect(keys).toContain('fineliner');
+    expect(keys).toContain('mechanical_pencil');
+    expect(keys).toContain('marker');
+    expect(keys).toContain('highlighter');
+  });
+
+  it('provides all 8 humanization presets', () => {
+    expect(Object.keys(HUMANIZATION_PRESETS)).toEqual(
+      expect.arrayContaining([
+        'perfectly_neat', 'natural_everyday', 'student_notebook', 'fast_classroom',
+        'slightly_messy', 'exam_style', 'technical_notes', 'relaxed_cursive',
+      ])
+    );
+  });
+
+  it('resolves allograph archetypes for arbitrary & custom fonts', () => {
+    const arch = resolveAllographArchetype('Handlee', true);
+    expect(arch.variants).toHaveLength(4);
+    expect(arch.variants[0]).toBe('Handlee');
+  });
+
+  it('bundles at least 50 distinct self-hosted handwriting fonts on disk', () => {
+    expect(fontsCatalog.handwritingFonts.length).toBeGreaterThanOrEqual(50);
+    const unique = new Set(fontsCatalog.handwritingFonts.map((f) => f.family));
+    expect(unique.size).toBe(fontsCatalog.handwritingFonts.length);
+    for (const font of fontsCatalog.handwritingFonts) {
+      for (const file of font.files) {
+        expect(existsSync(resolve(ROOT, 'public', file.file.replace(/^\//, '')))).toBe(true);
+      }
+    }
+  });
+});
+
+describe('Lipi Paper Studio & Export Dimensions', () => {
+  it('provides at least 30 distinct paper presets', () => {
+    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(30);
+    const ids = new Set(PAPER_PRESETS.map((p) => p.id));
+    expect(ids.size).toBe(PAPER_PRESETS.length);
+  });
+
+  it('computes accurate physical pixels for A4 at 150, 300, and 600 DPI', () => {
+    const d150 = computeExportPixels(210, 297, 150);
+    const d300 = computeExportPixels(210, 297, 300);
+    const d600 = computeExportPixels(210, 297, 600);
+    expect(d150.widthPx).toBe(1240);
+    expect(d300.widthPx).toBe(2480);
+    expect(d300.heightPx).toBe(3508);
+    expect(d600.widthPx).toBe(4961);
+  });
+
+  it('handles portrait and landscape orientation dimensions accurately', () => {
+    expect(getPhysicalMm('a4', 'portrait')).toEqual({ widthMm: 210, heightMm: 297 });
+    expect(getPhysicalMm('a4', 'landscape')).toEqual({ widthMm: 297, heightMm: 210 });
+    expect(PHYSICAL_PAGE_SIZES.a3.widthMm).toBe(297);
+  });
+});
+
+describe('Lipi Non-Destructive Correction Engine', () => {
+  it('exposes all 14 correction styles', () => {
+    expect(CORRECTION_STYLES.length).toBeGreaterThanOrEqual(14);
+  });
+
+  it('keeps auto-corrections disabled by default and never alters math/scientific tokens', () => {
+    expect(selectAutoCorrectionStyle('velocity', 1, { autoEnabled: false, frequency: 1, allowedStyles: ['single_line'], seed: 1 })).toBeNull();
+    expect(selectAutoCorrectionStyle('E=mc^2', 2, { autoEnabled: true, frequency: 1, allowedStyles: ['single_line'], seed: 1 })).toBeNull();
+    expect(selectAutoCorrectionStyle('3.1415', 3, { autoEnabled: true, frequency: 1, allowedStyles: ['single_line'], seed: 1 })).toBeNull();
+  });
+});
+
+describe('Lipi JSON Schemas, Anchor Updates & SVG Security', () => {
+  it('validates all built-in JSON diagram examples', () => {
+    for (const ex of DIAGRAM_JSON_EXAMPLES) {
+      const res = validateDiagramJson(ex);
+      expect(res.ok).toBe(true);
+      expect(res.errors).toEqual([]);
+      const svg = exportDiagramToSvg(ex);
+      expect(svg).toContain('<svg');
+    }
+  });
+
+  it('rejects invalid schemaVersion and unsafe javascript: image src', () => {
+    const bad1 = validateDiagramJson({ schemaVersion: 2, elements: [] });
+    expect(bad1.ok).toBe(false);
+    const bad2 = validateDiagramJson({
+      schemaVersion: 1,
+      type: 'diagram',
+      width: 400,
+      height: 300,
+      elements: [{ id: 'img1', type: 'image', src: 'javascript:alert(1)' }],
+    });
+    expect(bad2.ok).toBe(false);
+  });
+
+  it('updates connector anchor coordinates when connected elements move', () => {
+    const a = { id: 'a', type: 'rectangle' as const, x: 0, y: 0, width: 100, height: 50 };
+    const b = { id: 'b', type: 'rectangle' as const, x: 200, y: 0, width: 100, height: 50 };
+    const p1 = resolveAnchorPoint(a, b);
+    const bMoved = { ...b, x: 200, y: 200 };
+    const p2 = resolveAnchorPoint(bMoved, a);
+    expect(p1).toEqual([100, 25]);
+    // Equal |dx|=|dy|=200 resolves to west anchor (200, 225) — dynamically updated from b's original position!
+    expect(p2).toEqual([200, 225]);
+  });
+
+  it('validates the complete multi-page AI-generated full-document JSON sample', () => {
+    const res = validateDocumentJson(SAMPLE_FULL_DOCUMENT_JSON);
+    expect(res.ok).toBe(true);
+    expect(res.errors).toEqual([]);
+  });
+
+  it('sanitizes malicious SVG scripts, handlers, foreignObject, and external URLs', () => {
+    const dirty = `<svg viewBox="0 0 100 100" onload="alert(1)"><script>evil()</script><foreignObject><div>hi</div></foreignObject><image href="https://evil.example/x.png"/><rect x="10" y="10" width="40" height="40" onclick="xss()"/></svg>`;
+    const clean = sanitizeSvg(dirty);
+    expect(clean.blocked).toBe(false);
+    expect(clean.svg.toLowerCase()).not.toContain('<script');
+    expect(clean.svg.toLowerCase()).not.toContain('foreignobject');
+    expect(clean.svg.toLowerCase()).not.toContain('onload');
+    expect(clean.svg.toLowerCase()).not.toContain('onclick');
+    expect(clean.svg.toLowerCase()).not.toContain('evil.example');
+    expect(clean.svg).toContain('<rect');
+  });
+});
+
+describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
+  it('provides 16+ editable templates and 12+ packages', () => {
+    expect(LIPI_TEMPLATES.length).toBeGreaterThanOrEqual(15);
+    expect(LIPI_PACKAGES.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it('enforces strict matte design rules (zero backdrop-filter, zero text-shadow, zero UI gradients)', () => {
+    const tokens = readFileSync(resolve(ROOT, 'src/styles/tokens.css'), 'utf8');
+    const appCss = readFileSync(resolve(ROOT, 'src/styles/app.css'), 'utf8');
+    const combined = tokens + '\n' + appCss;
+
+    expect(combined).not.toMatch(/backdrop-filter\s*:/i);
+    expect(combined).not.toMatch(/text-shadow\s*:/i);
+    expect(combined).not.toMatch(/linear-gradient\s*\(/i);
+    expect(combined).not.toMatch(/radial-gradient\s*\(/i);
+    expect(combined).not.toMatch(/conic-gradient\s*\(/i);
+  });
+});

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="Lipi — Make Digital Feel Human.">
+  <g transform="translate(4, 2) scale(0.94)">
+    <path d="M31 15 C31 10, 35 7, 39 5" fill="none" stroke="#6E5A54" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M31 14 C23 11, 14 13, 10 21 C18 23, 26 21, 31 14 Z" fill="#7D9B80" stroke="#4D6650" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M34 11 C40 6, 48 6, 53 12 C47 16, 40 16, 34 11 Z" fill="#91B093" stroke="#4D6650" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="42" cy="39" r="14.5" fill="#FFFFFF" stroke="#8C626E" stroke-width="1.4"/>
+    <path d="M30 43 C32 52, 45 56, 53.5 47 C55.5 43, 56 38, 55.2 35 C53 41, 47 46, 39 46 C35 46, 32 45, 30 43 Z" fill="#C98294" stroke="#8C5261" stroke-width="1.1"/>
+    <ellipse cx="43.5" cy="37.5" rx="5" ry="5.8" transform="rotate(-18 43.5 37.5)" fill="#4D393F"/>
+    <path d="M25 22 C15 22, 9 30, 9 39 C9 49.5, 16.5 56, 25 56 C33.5 56, 40 49.5, 40 39 C40 30, 34 22, 25 22 Z" fill="#DCA4B2" stroke="#8C5261" stroke-width="1.4"/>
+    <path d="M12.5 45 C15 51.5, 20 55, 25.5 55 C32.5 55, 38.5 49, 39 39.5 C36 45.5, 29 50, 21 49 C17.5 48.5, 14.5 47, 12.5 45 Z" fill="#C58193"/>
+    <ellipse cx="19.5" cy="31" rx="4.8" ry="3" transform="rotate(-32 19.5 31)" fill="#E9BCC8"/>
+    <g fill="#9F5F70" opacity="0.72">
+      <circle cx="22.5" cy="29" r="1.1"/><circle cx="30" cy="29.5" r="1.1"/>
+      <circle cx="16.5" cy="35" r="1.1"/><circle cx="24" cy="35.5" r="1.1"/><circle cx="32" cy="35.5" r="1.1"/>
+      <circle cx="19" cy="41.5" r="1.1"/><circle cx="27" cy="41.5" r="1.1"/><circle cx="34.5" cy="41.5" r="1"/>
+      <circle cx="15.5" cy="46.5" r="1.1"/><circle cx="23" cy="47.5" r="1.1"/><circle cx="30.5" cy="47" r="1.1"/>
+    </g>
+  </g>
+  <text x="72" y="37" font-family="Lora, Georgia, serif" font-size="30" font-weight="600" letter-spacing="0.01em" fill="#302D34">Lipi</text>
+  <text x="73" y="51" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.09em" fill="#615D67">MAKE DIGITAL FEEL HUMAN</text>
+</svg>

@@ -1,0 +1,108 @@
+import { test, expect } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const SHOT_DIR = resolve(process.cwd(), 'tests/visual/screenshots');
+mkdirSync(SHOT_DIR, { recursive: true });
+
+test('desktop complete workflow, themes, JSON diagram, corrections, save/reload & export', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
+  await page.waitForTimeout(900);
+
+  // Desktop Dark Theme Screenshot
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-dark.png'), fullPage: false });
+
+  // Verify no horizontal overflow
+  const overflowDesktop = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  expect(overflowDesktop).toBe(false);
+
+  // Verify matte design (no backdrop-filter or gradients on topbar/sidebar/buttons)
+  const matteAudit = await page.evaluate(() => {
+    const els = Array.from(document.querySelectorAll('.lipi-topbar, .lipi-sidebar, .lipi-card, .btn-primary, .lipi-right-panel'));
+    const violations: string[] = [];
+    for (const el of els) {
+      const cs = getComputedStyle(el);
+      if (cs.backdropFilter && cs.backdropFilter !== 'none') violations.push(`backdrop-filter on ${el.className}`);
+      if (cs.backgroundImage && cs.backgroundImage.includes('gradient')) violations.push(`gradient on ${el.className}`);
+      if (cs.textShadow && cs.textShadow !== 'none') violations.push(`text-shadow on ${el.className}`);
+    }
+    return violations;
+  });
+  expect(matteAudit).toEqual([]);
+
+  // Open Paper Studio & switch paper + inspect screenshot
+  await page.getByRole('button', { name: 'Paper', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-paper-studio.png') });
+
+  // Open JSON Diagram Editor, select PN Junction, insert onto canvas
+  await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
+  await page.getByRole('button', { name: 'JSON Editor' }).click();
+  await page.waitForTimeout(350);
+  await page.getByLabel('Load diagram example').selectOption('pn-junction');
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-json-diagram.png') });
+  await page.getByRole('button', { name: 'Insert to Canvas' }).click();
+  await page.waitForTimeout(450);
+
+  // Switch to Visual Canvas mode and capture screenshot showing PN junction overlay
+  await page.getByRole('tab', { name: 'Visual Canvas' }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-visual-canvas.png') });
+
+  // Add manual correction via Humanization panel
+  await page.getByRole('button', { name: 'Humanization', exact: true }).click();
+  await page.getByPlaceholder('Exact word in document (e.g. uniform)').fill('uniformly');
+  await page.getByRole('button', { name: 'Add Correction' }).click();
+  await page.waitForTimeout(300);
+
+  // Open Export modal & test real PDF download
+  await page.getByRole('button', { name: 'Export document' }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export PDF' }).click();
+  const pdfDownload = await downloadPromise;
+  expect(pdfDownload.suggestedFilename()).toMatch(/\.pdf$/);
+
+  // Switch to Light Theme and screenshot
+  await page.getByRole('button', { name: /Theme:/i }).click();
+  await page.getByRole('tab', { name: 'Split' }).click();
+  await page.getByRole('button', { name: 'Handwriting', exact: true }).click();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-light.png') });
+
+  // Verify zero console/page errors
+  expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
+});
+
+test('responsive viewport sweep (320px to 1920px) with zero horizontal overflow', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#root', { timeout: 15000 });
+
+  for (const w of [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width: w, height: w < 768 ? 800 : 900 });
+    await page.waitForTimeout(200);
+    const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(hasOverflow, `Horizontal overflow detected at ${w}px`).toBe(false);
+  }
+
+  // Mobile 360px screenshots (Edit, Styles, Preview)
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-edit.png') });
+
+  await page.getByRole('button', { name: 'Styles', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-styles.png') });
+
+  await page.getByRole('button', { name: 'Preview', exact: true }).click();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-360-preview.png') });
+});
