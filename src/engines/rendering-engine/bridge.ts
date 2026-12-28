@@ -12,12 +12,24 @@ import { noise } from '../../core/noise.js';
 import { setHandSeed, setInkKey } from '../../core/state.js';
 import { drawHandwrittenWord } from '../../render/glyph.js';
 import {
+  drawEnvironmentalBackdrop,
   drawPaperBackground,
   drawColumnDividers,
-  drawSurfaceBorderFrame,
-  applyCameraLightingAndSpine,
+  applyLocalNotebookSurfaceEffects,
+  applySharedSceneLighting,
   applyCameraPostProcess,
 } from '../../render/paper.js';
+import {
+  A4_CONSTANTS,
+  applyCombinedSurfaceDeformation,
+  computeNotebookQuad,
+  computeWritableClipPolygon,
+  drawNotebookGeometryShadows,
+  drawProjectedQuadImage,
+  drawStackedPagesAndCover,
+  getBgMaterial,
+  resolveCornerKey,
+} from '../paper-engine/a4Pipeline';
 import { parseLatexToAST } from '../../render/math/parser.js';
 import { measureMathAST } from '../../render/math/measure.js';
 import { renderMathAST } from '../../render/math/renderer.js';
@@ -144,6 +156,8 @@ export interface RenderedPageResult {
   height: number;
   framePad: number;
   canvas: HTMLCanvasElement;
+  notebookQuad?: ReturnType<typeof computeNotebookQuad>;
+  writableRect?: { left: number; top: number; right: number; bottom: number };
 }
 
 export interface RenderDocumentOutput {
@@ -314,6 +328,8 @@ export function renderLipiDocument(
     customPaperImage?: HTMLImageElement | null;
     customBgImage?: HTMLImageElement | null;
     compareRawPaper?: boolean;
+    cleanPrintable?: boolean;
+    exportDpi?: number; // overrides HI_DPI for exact 300/600 DPI A4 exports
     forceRealisticEffects?: boolean;
     renderObjects?: boolean;
   } = {}
@@ -342,7 +358,22 @@ export function renderLipiDocument(
   const W = preset.width;
   const H = preset.height;
   const cols = Math.max(1, Number(preset.cols) || 1);
-  const dpr = opts.performanceMode ? 1 : HI_DPI;
+  // Support exact physical DPI scale for 300/600 DPI A4 exports (2480×3508 / 4961×7016)
+  const isA4Portrait = (basePresetId === 'a4' || basePresetId === 'a4-2col') && W < H;
+  let dpr = opts.performanceMode ? 1 : HI_DPI;
+  let outPxW = Math.round(W * dpr);
+  let outPxH = Math.round(H * dpr);
+  if (opts.exportDpi && opts.exportDpi >= 150) {
+    if (isA4Portrait) {
+      outPxW = Math.round((A4_CONSTANTS.WIDTH_MM / 25.4) * opts.exportDpi);
+      outPxH = Math.round((A4_CONSTANTS.HEIGHT_MM / 25.4) * opts.exportDpi);
+      dpr = outPxW / W;
+    } else {
+      dpr = opts.exportDpi / 96;
+      outPxW = Math.round(W * dpr);
+      outPxH = Math.round(H * dpr);
+    }
+  }
   const lineSpacing = doc.paper.lineSpacing || paperPreset.lineSpacing || 34;
   const topMargin = doc.paper.marginTop ?? paperPreset.marginTop ?? preset.marginTop;
   const bottomLimitY = H - (doc.paper.marginBottom ?? paperPreset.marginBottom ?? preset.marginBottom);
@@ -410,6 +441,8 @@ export function renderLipiDocument(
     customPaperImage: opts.customPaperImage || null,
     customBgImage: opts.customBgImage || null,
     compareRawPaper: Boolean(opts.compareRawPaper),
+    cleanPrintable: Boolean(opts.cleanPrintable),
+    transparentEdges: Boolean(doc.paperEffects?.bgFrameEnabled && !opts.cleanPrintable && !opts.compareRawPaper),
     _forceRealistic: Boolean(opts.forceRealisticEffects),
   };
 
@@ -424,51 +457,70 @@ export function renderLipiDocument(
     return { left, right: left + colW, width: colW };
   };
 
-  const framePad = !opts.compareRawPaper && doc.paperEffects?.bgFrameEnabled
-    ? Math.max(14, Math.min(84, Number(doc.paperEffects.bgFrameSize ?? 32)))
-    : 0;
+  // MANDATORY A4: Output canvas dimensions STAY IDENTICAL whether background is ON or OFF!
+  const modeB = Boolean(doc.paperEffects?.bgFrameEnabled && !opts.cleanPrintable && !opts.compareRawPaper);
   const frameType = String(doc.paperEffects?.bgFrameType || 'indian_bed');
-  const totalW = W + framePad * 2;
-  const totalH = H + framePad * 2;
+  const bgMaterial = getBgMaterial(frameType);
+  const totalW = W;
+  const totalH = H;
+  const framePad = 0;
 
   const surfaces: Array<{
-    baseCanvas: HTMLCanvasElement;
-    baseCtx: CanvasRenderingContext2D;
-    canvas: HTMLCanvasElement;
-    ctx: CanvasRenderingContext2D;
+    outCanvas: HTMLCanvasElement;
+    outCtx: CanvasRenderingContext2D;
+    notebookCanvas: HTMLCanvasElement;
+    notebookCtx: CanvasRenderingContext2D;
+    canvas: HTMLCanvasElement; // inkCanvas
+    ctx: CanvasRenderingContext2D; // inkCtx
     rc: ReturnType<typeof rough.canvas>;
+    quad: ReturnType<typeof computeNotebookQuad>;
   }> = [];
 
   const createSurface = (pageIdx: number) => {
-    const baseCanvas = opts.existingCanvases?.[pageIdx] || document.createElement('canvas');
-    if (baseCanvas.width !== totalW * dpr || baseCanvas.height !== totalH * dpr) {
-      baseCanvas.width = totalW * dpr;
-      baseCanvas.height = totalH * dpr;
+    const outCanvas = opts.existingCanvases?.[pageIdx] || document.createElement('canvas');
+    if (outCanvas.width !== outPxW || outCanvas.height !== outPxH) {
+      outCanvas.width = outPxW;
+      outCanvas.height = outPxH;
     }
-    const baseCtx = baseCanvas.getContext('2d')!;
-    baseCtx.save();
-    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    baseCtx.clearRect(0, 0, totalW, totalH);
-    if (framePad > 0) {
-      drawSurfaceBorderFrame(baseCtx, totalW, totalH, framePad, frameType, doc.handwriting.seed + pageIdx * 1009, renderOpts);
-      baseCtx.translate(framePad, framePad);
-      baseCtx.beginPath();
-      baseCtx.rect(0, 0, W, H);
-      baseCtx.clip();
-    }
-    drawPaperBackground(baseCtx, W, H, lineSpacing, topMargin, marginLeft, renderOpts, pageIdx);
-    drawColumnDividers(baseCtx, W, H, { cols, marginLeft, marginRight, colGap, marginTop: topMargin, marginBottom: H - bottomLimitY });
+    const outCtx = outCanvas.getContext('2d')!;
 
-    // Separate transparent ink layer composited physically onto paper fibers with multiply absorption
+    // Separate high-res A4 notebook canvas (paper + ruling + strictly clipped ink + folds)
+    const notebookCanvas = document.createElement('canvas');
+    notebookCanvas.width = outPxW;
+    notebookCanvas.height = outPxH;
+    const notebookCtx = notebookCanvas.getContext('2d')!;
+    notebookCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    notebookCtx.clearRect(0, 0, W, H);
+    drawPaperBackground(notebookCtx, W, H, lineSpacing, topMargin, marginLeft, renderOpts, pageIdx);
+    drawColumnDividers(notebookCtx, W, H, { cols, marginLeft, marginRight, colGap, marginTop: topMargin, marginBottom: H - bottomLimitY });
+
+    // Separate transparent ink layer (enables multiply fiber absorption + real previous-page bleed-through)
     const inkCanvas = document.createElement('canvas');
-    inkCanvas.width = W * dpr;
-    inkCanvas.height = H * dpr;
+    inkCanvas.width = outPxW;
+    inkCanvas.height = outPxH;
     const ctx = inkCanvas.getContext('2d')!;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
+    // Compute safe transformed quad inside A4 frame (all 4 corners strictly visible!)
+    const eff = doc.paperEffects || {};
+    const pageSeed = Number(eff.placementSeed ?? doc.handwriting.seed) + (eff.lockSceneAcrossPages ? 0 : pageIdx * 1009);
+    const quad = computeNotebookQuad(W, H, {
+      bgFrameEnabled: modeB,
+      cleanPrintable: Boolean(opts.cleanPrintable),
+      bgVisibility: Number(eff.bgVisibility ?? 0.03),
+      notebookScale: Number(eff.notebookScale ?? 0) > 0 ? Number(eff.notebookScale) : undefined,
+      rotationDeg: Number(eff.rotationDeg ?? 0),
+      offsetX: Number(eff.offsetX ?? 0),
+      offsetY: Number(eff.offsetY ?? 0),
+      perspective: Number(eff.cameraPerspective ?? 0.03),
+      randomizationIntensity: Number(eff.randomizationIntensity ?? 0.65),
+      placementLocked: Boolean(eff.placementLocked),
+      placementSeed: pageSeed,
+    });
+
     const rc = rough.canvas(inkCanvas);
-    const s = { baseCanvas, baseCtx, canvas: inkCanvas, ctx, rc };
+    const s = { outCanvas, outCtx, notebookCanvas, notebookCtx, canvas: inkCanvas, ctx, rc, quad };
     surfaces.push(s);
     return s;
   };
@@ -756,16 +808,17 @@ export function renderLipiDocument(
     createSurface(surfaces.length);
   }
 
-  // Composite ink layer onto photorealistic paper substrate with physical fiber absorption,
-  // faint reverse-side bleed-through, pen-pressure impressions, shadows, lighting & camera effects.
+  // Execute strict 12-layer A4 compositing pipeline per page
   const totalPages = surfaces.length;
   const eff = doc.paperEffects || {};
-  const bleedOn = Boolean(eff.inkBleedThroughOn && Number(eff.inkBleedThrough || 0) > 0.01);
-  const pressOn = eff.penPressureImpressionsOn !== false && Number(eff.penPressureImpressions || 0) > 0.01;
+  const bleedOn = Boolean(!opts.cleanPrintable && eff.inkBleedThroughOn && Number(eff.inkBleedThrough || 0) > 0.01);
+  const pressOn = Boolean(!opts.cleanPrintable && eff.penPressureImpressionsOn !== false && Number(eff.penPressureImpressions || 0) > 0.01);
   const absorbOn = eff.inkAbsorptionOn !== false;
 
   for (let idx = 0; idx < totalPages; idx++) {
     const s = surfaces[idx];
+    const pageSeed = doc.handwriting.seed + idx * 1009;
+
     if (opts.renderObjects !== false && doc.objects?.length) {
       const pageObjs = doc.objects
         .filter((o) => o.pageIndex === idx)
@@ -779,44 +832,115 @@ export function renderLipiDocument(
       drawHandwrittenWord(s.ctx, `Pg. ${idx + 1}/${totalPages}`, W - 118, 52, 17, { count: 9000 + idx * 37 }, renderOpts, false);
     }
 
-    // 1. Optional faint mirrored reverse-side ink bleed-through
-    if (bleedOn) {
-      s.baseCtx.save();
-      s.baseCtx.globalAlpha = Math.min(0.085, Number(eff.inkBleedThrough) * 0.09);
-      s.baseCtx.translate(W, 0);
-      s.baseCtx.scale(-1, 1);
-      s.baseCtx.drawImage(s.canvas, 0, 0, W, H);
-      s.baseCtx.restore();
+    // Layer 07 — STRICT WRITABLE-AREA CLIPPING MASK (margins + binding + folded-corner safe area!)
+    const foldOn = Boolean(!opts.cleanPrintable && !opts.compareRawPaper && eff.cornerFoldOn !== false && Number(eff.foldedCorner ?? 0) > 0.04);
+    const foldSize = foldOn ? Math.round(18 + Number(eff.foldedCorner ?? 0.08) * 42) : 0;
+    const cornerKey = resolveCornerKey(eff.cornerFoldPosition as string | undefined, pageSeed);
+    const clipPoly = computeWritableClipPolygon(
+      W,
+      H,
+      {
+        left: Math.max(12, Math.min(marginLeft * 0.42, 48)),
+        top: Math.max(16, Math.min(topMargin * 0.36, 40)),
+        right: Math.max(12, Math.min(marginRight * 0.55, 28)),
+        bottom: Math.max(14, Math.min((H - bottomLimitY) * 0.48, 30)),
+      },
+      foldOn ? { corner: cornerKey, size: foldSize } : null
+    );
+
+    // Layer 08 — Composite ink onto paper canvas inside strict clip mask + real previous-page bleed-through
+    s.notebookCtx.save();
+    s.notebookCtx.beginPath();
+    clipPoly.forEach((pt, i) => (i === 0 ? s.notebookCtx.moveTo(pt.x, pt.y) : s.notebookCtx.lineTo(pt.x, pt.y)));
+    s.notebookCtx.closePath();
+    s.notebookCtx.clip();
+
+    // Faint reverse-side bleed-through using ACTUAL previous page content (disabled by default!)
+    if (bleedOn && idx > 0) {
+      const prevInk = surfaces[idx - 1].canvas;
+      s.notebookCtx.save();
+      s.notebookCtx.globalAlpha = Math.min(0.08, Number(eff.inkBleedThrough) * 0.09);
+      s.notebookCtx.translate(W, 0);
+      s.notebookCtx.scale(-1, 1);
+      s.notebookCtx.drawImage(prevInk, 0, 0, W, H);
+      s.notebookCtx.restore();
     }
 
-    // 2. Optional ultra-subtle pen-pressure paper groove highlight/shadow offset
+    // Subtle pen-pressure paper groove offset
     if (pressOn) {
-      s.baseCtx.save();
-      s.baseCtx.globalAlpha = Math.min(0.16, Number(eff.penPressureImpressions) * 0.28);
-      s.baseCtx.drawImage(s.canvas, 0.7, 0.9, W, H);
-      s.baseCtx.restore();
+      s.notebookCtx.save();
+      s.notebookCtx.globalAlpha = Math.min(0.14, Number(eff.penPressureImpressions) * 0.24);
+      s.notebookCtx.drawImage(s.canvas, 0.7, 0.9, W, H);
+      s.notebookCtx.restore();
     }
 
-    // 3. Composite handwriting + equations + diagrams physically onto paper fibers
-    s.baseCtx.save();
-    if (absorbOn) {
-      s.baseCtx.globalCompositeOperation = 'multiply';
+    // Physical fiber absorption
+    s.notebookCtx.save();
+    if (absorbOn && !opts.compareRawPaper) {
+      s.notebookCtx.globalCompositeOperation = 'multiply';
     }
-    s.baseCtx.drawImage(s.canvas, 0, 0, W, H);
-    s.baseCtx.restore();
+    s.notebookCtx.drawImage(s.canvas, 0, 0, W, H);
+    s.notebookCtx.restore();
+    s.notebookCtx.restore();
 
-    // 4. Physical paper effects, shadows & lighting
-    applyCameraLightingAndSpine(s.baseCtx, W, H, renderOpts, idx);
-    s.baseCtx.restore();
+    // Layer 09 — Combined surface deformation (gentle bending when floating on a surface; Mode A stays flush corner-to-corner)
+    if (modeB && !opts.cleanPrintable && !opts.compareRawPaper) {
+      applyCombinedSurfaceDeformation(s.notebookCanvas, eff, bgMaterial, pageSeed);
+    }
 
-    // 5. Optional smartphone camera post-processing (subtle tilt, sensor noise, vignette)
-    if (!opts.compareRawPaper && eff.cameraEnabled !== false) {
-      applyCameraPostProcess(s.baseCanvas, eff, doc.handwriting.seed + idx * 1009);
+    // Layer 10 — Local folds, wrinkles, edge curl, edge wear & transparent triangular corner cutout
+    applyLocalNotebookSurfaceEffects(s.notebookCtx, W, H, renderOpts, idx);
+
+    // Final A4 output composition (EXACTLY outPxW × outPxH!)
+    s.outCtx.save();
+    s.outCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s.outCtx.clearRect(0, 0, W, H);
+
+    if (modeB) {
+      // Layer 01 & 02 — Environmental background fills full A4 canvas
+      drawEnvironmentalBackdrop(s.outCtx, W, H, frameType, pageSeed, renderOpts);
+      // Layer 03 — Geometry-derived dynamic shadows from transformed notebook quad
+      drawNotebookGeometryShadows(s.outCtx, s.quad.corners, W, H, eff, bgMaterial);
+      // Layer 04 — Paper thickness stacked edges & optional cloth cover rim
+      drawStackedPagesAndCover(
+        s.outCtx,
+        s.quad.corners,
+        eff.paperThicknessOn !== false ? Number(eff.paperThickness ?? 0.20) : 0,
+        Boolean(eff.showNotebookCover),
+        s.quad.scale
+      );
+      // Layer 11 — Shared perspective/rotation projection of combined notebook canvas
+      drawProjectedQuadImage(s.outCtx, s.notebookCanvas, s.quad.corners, 64);
+    } else {
+      // Mode A (Default) — Full 100% A4 notebook paper coverage
+      s.outCtx.drawImage(s.notebookCanvas, 0, 0, W, H);
+    }
+
+    // Layer 12A — Shared scene lighting across notebook & background
+    applySharedSceneLighting(s.outCtx, W, H, renderOpts);
+    s.outCtx.restore();
+
+    // Layer 12B — Real Camera Mode post-processing (preserves exact A4 output dimensions!)
+    if (!opts.cleanPrintable && !opts.compareRawPaper && eff.cameraEnabled !== false) {
+      applyCameraPostProcess(s.outCanvas, eff, pageSeed);
     }
   }
 
   return {
-    pages: surfaces.map((s, idx) => ({ pageIndex: idx, width: totalW, height: totalH, framePad, canvas: s.baseCanvas })),
+    pages: surfaces.map((s, idx) => ({
+      pageIndex: idx,
+      width: totalW,
+      height: totalH,
+      framePad,
+      canvas: s.outCanvas,
+      notebookQuad: s.quad,
+      writableRect: {
+        left: Math.max(12, Math.min(marginLeft * 0.42, 48)),
+        top: Math.max(16, Math.min(topMargin * 0.36, 40)),
+        right: W - Math.max(12, Math.min(marginRight * 0.55, 28)),
+        bottom: H - Math.max(14, Math.min((H - bottomLimitY) * 0.48, 30)),
+      },
+    })),
     pageCount: totalPages,
     glyphCount: charCounterRef.count - 1,
     wordCount,

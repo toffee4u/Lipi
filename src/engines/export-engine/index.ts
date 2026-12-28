@@ -6,7 +6,9 @@
 
 import { PDFDocument } from 'pdf-lib';
 import { zipSync } from 'fflate';
-import { computeExportPixels, PHYSICAL_PAGE_SIZES } from '../paper-engine/presets.js';
+import { computeExportPixels, PHYSICAL_PAGE_SIZES, BACKGROUND_FRAME_PRESETS, getPaperPreset } from '../paper-engine/presets.js';
+import { ensureTextureLoaded } from '../paper-engine/textures';
+import { renderLipiDocument } from '../rendering-engine/bridge';
 import type { LipiDocument } from '../../schemas/documentSchema';
 import { exportDiagramToSvg } from '../diagram-engine/jsonRenderer';
 import type { LipiDiagram } from '../../schemas/diagramSchema';
@@ -14,6 +16,7 @@ import type { LipiDiagram } from '../../schemas/diagramSchema';
 export interface ExportOptions {
   format: 'pdf' | 'png' | 'jpg' | 'zip' | 'json' | 'svg';
   zipImageFormat?: 'png' | 'jpg';
+  pdfMode?: 'realistic' | 'printable';
   dpi: 150 | 300 | 600;
   pageScope: 'all' | 'current' | 'selected';
   selectedPages?: number[];
@@ -134,7 +137,7 @@ export async function runExport(
     return { filename, bytes: blob.size };
   }
 
-  if (!canvases.length) throw new Error('No rendered pages available to export.');
+  if (!canvases.length && !doc) throw new Error('No rendered pages available to export.');
   const { widthMm, heightMm } = getPhysicalMm(
     options.pageSizeId || doc?.paper.sizeId || 'a4',
     options.orientation || doc?.paper.orientation || 'portrait',
@@ -143,33 +146,57 @@ export async function runExport(
   );
   const dims = computeExportPixels(widthMm, heightMm, options.dpi || 300);
 
-  if (options.format === 'pdf') {
-    // Preserve exact canvas aspect ratio (including optional Indian Bed / table border frame!)
-    const first = canvases[0];
-    const ratioH = first.height / Math.max(1, first.width);
-    const pdfWidthMm = widthMm;
-    const pdfHeightMm = Math.round(pdfWidthMm * ratioH * 10) / 10;
-    const scaled = canvases.map((c) => {
-      const targetW = Math.min(dims.widthPx, 4200);
-      const targetH = Math.round(targetW * (c.height / Math.max(1, c.width)));
-      const ratio = targetW / Math.max(1, c.width);
-      return ratio > 1.05 ? scaleCanvasToDpi(c, targetW, targetH, '#ffffff') : c;
+  // When `doc` is available, re-render cleanly at true physical export DPI (2480×3508 / 4961×7016 for A4)
+  // so Clean Printable PDF strips background/camera distortion while Realistic Photo PDF matches preview exactly.
+  let exportCanvases = canvases;
+  const isCleanPrintable = options.format === 'pdf' && options.pdfMode === 'printable';
+  if (doc && typeof document !== 'undefined') {
+    const paperPreset = getPaperPreset(doc.paper.presetId) as { textureUrl?: string };
+    const bgPreset = BACKGROUND_FRAME_PRESETS.find((b) => b.id === doc.paperEffects?.bgFrameType);
+    await Promise.all([
+      paperPreset.textureUrl ? ensureTextureLoaded(paperPreset.textureUrl) : Promise.resolve(null),
+      !isCleanPrintable && doc.paperEffects?.bgFrameEnabled && bgPreset?.textureUrl
+        ? ensureTextureLoaded(bgPreset.textureUrl)
+        : Promise.resolve(null),
+    ]);
+    // Cap 600 DPI canvas inside Chromium memory limit (~4961×7016 for single/small docs, scale down safely if huge multi-page)
+    const effectiveDpi = options.dpi === 600 && (doc.pages?.length || 1) > 4 ? 300 : options.dpi;
+    const out = renderLipiDocument(doc, {
+      cleanPrintable: isCleanPrintable,
+      exportDpi: effectiveDpi,
+      renderObjects: true,
     });
-    const pdfBytes = await exportPagesToPdfBlob(scaled, { title: options.title || doc?.title, widthMm: pdfWidthMm, heightMm: pdfHeightMm, dpi: options.dpi });
+    const rendered = out.pages.map((p) => p.canvas);
+    exportCanvases =
+      options.pageScope === 'current' || options.format === 'png' || options.format === 'jpg'
+        ? [rendered[Math.min(Math.max(0, (options.pageNumber ?? 1) - 1), rendered.length - 1)]]
+        : rendered;
+  }
+
+  if (options.format === 'pdf') {
+    // MANDATORY A4: PDF page dimensions ALWAYS equal exact physical mm (210 × 297 mm for A4!)
+    const pdfBytes = await exportPagesToPdfBlob(exportCanvases, {
+      title: options.title || doc?.title,
+      widthMm,
+      heightMm,
+      dpi: options.dpi,
+    });
     const blob = new Blob([pdfBytes as BlobPart], { type: 'application/pdf' });
+    const modeTag = isCleanPrintable ? '_printable' : '';
     const filename =
-      scaled.length === 1 && options.pageScope === 'current' && options.pageNumber
-        ? `${baseName}_page-${options.pageNumber}.pdf`
-        : `${baseName}_${scaled.length}p.pdf`;
+      exportCanvases.length === 1 && options.pageScope === 'current' && options.pageNumber
+        ? `${baseName}${modeTag}_page-${options.pageNumber}.pdf`
+        : `${baseName}${modeTag}_${exportCanvases.length}p.pdf`;
     triggerDownload(blob, filename);
     return { filename, bytes: blob.size };
   }
 
   if (options.format === 'png' || options.format === 'jpg') {
-    const cv = canvases[0];
-    const targetW = dims.widthPx;
-    const targetH = Math.round(targetW * (cv.height / Math.max(1, cv.width)));
-    const scaled = scaleCanvasToDpi(cv, targetW, targetH, options.format === 'jpg' ? '#ffffff' : undefined);
+    const cv = exportCanvases[0];
+    const scaled =
+      cv.width === dims.widthPx && cv.height === dims.heightPx
+        ? cv
+        : scaleCanvasToDpi(cv, dims.widthPx, dims.heightPx, options.format === 'jpg' ? '#ffffff' : undefined);
     const mime = options.format === 'jpg' ? 'image/jpeg' : 'image/png';
     const bytes = await canvasToUint8(scaled, mime, options.quality ?? 0.94);
     const blob = new Blob([bytes as BlobPart], { type: mime });
@@ -184,16 +211,17 @@ export async function runExport(
     const imgFmt = options.zipImageFormat === 'jpg' ? 'jpg' : 'png';
     const mime = imgFmt === 'jpg' ? 'image/jpeg' : 'image/png';
     const files: Record<string, Uint8Array> = {};
-    for (let i = 0; i < canvases.length; i++) {
-      const cv = canvases[i];
-      const targetW = dims.widthPx;
-      const targetH = Math.round(targetW * (cv.height / Math.max(1, cv.width)));
-      const scaled = scaleCanvasToDpi(cv, targetW, targetH, imgFmt === 'jpg' ? '#ffffff' : undefined);
+    for (let i = 0; i < exportCanvases.length; i++) {
+      const cv = exportCanvases[i];
+      const scaled =
+        cv.width === dims.widthPx && cv.height === dims.heightPx
+          ? cv
+          : scaleCanvasToDpi(cv, dims.widthPx, dims.heightPx, imgFmt === 'jpg' ? '#ffffff' : undefined);
       files[`page-${String(i + 1).padStart(2, '0')}.${imgFmt}`] = await canvasToUint8(scaled, mime, options.quality ?? 0.94);
     }
     const zipped = zipSync(files, { level: 3 });
     const blob = new Blob([zipped as BlobPart], { type: 'application/zip' });
-    const filename = `${baseName}_${canvases.length}pages_${imgFmt}_${options.dpi}dpi.zip`;
+    const filename = `${baseName}_${exportCanvases.length}pages_${imgFmt}_${options.dpi}dpi.zip`;
     triggerDownload(blob, filename);
     return { filename, bytes: blob.size };
   }

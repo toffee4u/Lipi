@@ -11,6 +11,7 @@ interface ExportModalProps {
 export const ExportModal: React.FC<ExportModalProps> = ({ canvasesRef }) => {
   const { activeModal, setActiveModal, document: doc, activePageIndex, renderedPageCount, showToast } = useLipiStore();
   const [format, setFormat] = useState<'pdf' | 'png' | 'jpg' | 'zip' | 'json' | 'svg'>('pdf');
+  const [pdfMode, setPdfMode] = useState<'realistic' | 'printable'>('realistic');
   const [zipImageFormat, setZipImageFormat] = useState<'png' | 'jpg'>('png');
   const [dpi, setDpi] = useState<150 | 300 | 600>(300);
   const [pageScope, setPageScope] = useState<'all' | 'current'>('all');
@@ -50,6 +51,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ canvasesRef }) => {
         {
           format,
           zipImageFormat,
+          pdfMode,
           dpi,
           quality: jpgQ,
           pageScope: isSingle ? 'current' : 'all',
@@ -169,6 +171,34 @@ export const ExportModal: React.FC<ExportModalProps> = ({ canvasesRef }) => {
               <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>Add a JSON diagram object to enable SVG vector export.</span>
             )}
           </div>
+
+          {/* PDF Export Mode (Realistic Photo vs Clean Printable) */}
+          {format === 'pdf' && (
+            <div className="field">
+              <span className="field-label">PDF Output Mode (Always exact {dims.widthMm} × {dims.heightMm} mm)</span>
+              <div className="chip-grid">
+                <button
+                  type="button"
+                  className={`chip ${pdfMode === 'realistic' ? 'active' : ''}`}
+                  onClick={() => setPdfMode('realistic')}
+                >
+                  Realistic Photo PDF
+                </button>
+                <button
+                  type="button"
+                  className={`chip ${pdfMode === 'printable' ? 'active' : ''}`}
+                  onClick={() => setPdfMode('printable')}
+                >
+                  Clean Printable PDF
+                </button>
+              </div>
+              <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
+                {pdfMode === 'realistic'
+                  ? 'Includes background, placement, folds, shadows, lighting & camera effects inside exact A4.'
+                  : 'Full 100% A4 notebook paper with zero background or photographic distortion — ready to print.'}
+              </span>
+            </div>
+          )}
 
           {/* Image Format Selector (for ZIP and Single Image) */}
           {(format === 'zip' || format === 'png' || format === 'jpg') && (

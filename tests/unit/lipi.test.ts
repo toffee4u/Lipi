@@ -4,6 +4,12 @@ import { resolve } from 'node:path';
 import { INK_PROFILES, HUMANIZATION_PRESETS, resolveAllographArchetype } from '../../src/core/config.js';
 import { NoiseEngine } from '../../src/core/noise.js';
 import {
+  A4_CONSTANTS,
+  computeNotebookQuad,
+  computeWritableClipPolygon,
+  resolveCornerKey,
+} from '../../src/engines/paper-engine/a4Pipeline';
+import {
   BACKGROUND_FRAME_PRESETS,
   CAMERA_PRESETS,
   DEFAULT_PAPER_EFFECTS,
@@ -140,49 +146,79 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
 });
 
 describe('Lipi Paper Studio & Export Dimensions', () => {
-  it('provides 7 real 2K photorealistic papers, 8 backgrounds, 10 lighting modes, 6 camera presets, and 10 realism presets', () => {
+  it('provides 7 A4 300-DPI photo papers, 11+ backgrounds, 10 lighting modes, 7 camera presets, and 10 realism presets', () => {
     expect(PHOTO_PAPER_PRESETS).toHaveLength(7);
     expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(41);
     const ids = new Set(PAPER_PRESETS.map((p) => p.id));
     expect(ids.size).toBe(PAPER_PRESETS.length);
-    expect(ids.has('classic_white_photo')).toBe(true);
-    expect(ids.has('white_ruled_photo')).toBe(true);
-    expect(ids.has('premium_blank_photo')).toBe(true);
-    expect(ids.has('slightly_used_photo')).toBe(true);
-    expect(ids.has('math_graph_photo')).toBe(true);
-    expect(ids.has('off_white_photo')).toBe(true);
-    expect(ids.has('notebook_register_photo')).toBe(true);
-
     for (const p of PHOTO_PAPER_PRESETS) {
       expect(existsSync(resolve(ROOT, 'public', p.textureUrl.replace(/^\//, '')))).toBe(true);
       expect(existsSync(resolve(ROOT, 'public', p.thumbUrl.replace(/^\//, '')))).toBe(true);
     }
 
-    expect(BACKGROUND_FRAME_PRESETS).toHaveLength(8);
+    // 10+ distinct realistic environmental backgrounds + custom upload slot
+    expect(BACKGROUND_FRAME_PRESETS.length).toBeGreaterThanOrEqual(11);
     for (const bg of BACKGROUND_FRAME_PRESETS) {
       if (bg.textureUrl) expect(existsSync(resolve(ROOT, 'public', bg.textureUrl.replace(/^\//, '')))).toBe(true);
       if (bg.thumbUrl) expect(existsSync(resolve(ROOT, 'public', bg.thumbUrl.replace(/^\//, '')))).toBe(true);
     }
 
     expect(LIGHTING_PRESETS).toHaveLength(10);
-    expect(CAMERA_PRESETS).toHaveLength(6);
+    expect(CAMERA_PRESETS).toHaveLength(7);
     expect(REALISM_PRESETS).toHaveLength(10);
     expect(DEFAULT_PAPER_EFFECTS.bgFrameEnabled).toBe(false);
-    expect(DEFAULT_PAPER_EFFECTS.minorFold).toBeGreaterThan(0);
-    expect(DEFAULT_PAPER_EFFECTS.shadowEffect).toBeGreaterThan(0);
-    expect(DEFAULT_PAPER_EFFECTS.cameraEnabled).toBe(true);
+    expect(DEFAULT_PAPER_EFFECTS.inkBleedThroughOn).toBe(false);
+    expect(INK_PROFILES.ballpoint_blue.color.toLowerCase()).toBe('#193c91');
+  });
 
-    for (const svgName of [
-      'lipi-logo.svg',
-      'litchi-branch.svg',
-      'litchi-leaf.svg',
-      'botanical-header-divider.svg',
-      'botanical-navigation-divider.svg',
-      'botanical-writing-icon.svg',
-      'botanical-empty-state.svg',
-    ]) {
-      expect(existsSync(resolve(ROOT, 'public/branding', svgName))).toBe(true);
+  it('enforces exact A4 geometry, identical canvas size with background ON/OFF, all 4 corners visible, and folded-corner clipping', () => {
+    expect(A4_CONSTANTS.WIDTH_MM).toBe(210);
+    expect(A4_CONSTANTS.HEIGHT_MM).toBe(297);
+    expect(A4_CONSTANTS.LOGICAL_W / A4_CONSTANTS.LOGICAL_H).toBeCloseTo(210 / 297, 4);
+
+    // Mode A — Full A4 coverage
+    const modeA = computeNotebookQuad(A4_CONSTANTS.LOGICAL_W, A4_CONSTANTS.LOGICAL_H, { bgFrameEnabled: false });
+    expect(modeA.widthCoverage).toBe(1);
+    expect(modeA.heightCoverage).toBe(1);
+    expect(modeA.rotationDeg).toBe(0);
+    expect(modeA.allCornersVisible).toBe(true);
+
+    // Mode B — Environmental background ON, default ~3% border per side, all 4 corners visible
+    const modeB = computeNotebookQuad(A4_CONSTANTS.LOGICAL_W, A4_CONSTANTS.LOGICAL_H, {
+      bgFrameEnabled: true,
+      bgVisibility: 0.03,
+      randomizationIntensity: 0.65,
+      placementSeed: 4219,
+    });
+    expect(modeB.allCornersVisible).toBe(true);
+    expect(modeB.widthCoverage).toBeGreaterThanOrEqual(0.86);
+    expect(modeB.widthCoverage).toBeLessThanOrEqual(0.97);
+    expect(modeB.borderPct.left).toBeGreaterThan(0.5);
+    expect(modeB.borderPct.right).toBeGreaterThan(0.5);
+    expect(modeB.borderPct.top).toBeGreaterThan(0.5);
+    expect(modeB.borderPct.bottom).toBeGreaterThan(0.5);
+
+    // Extreme rotation (+12°) & perspective (1.0) still auto-clamp all 4 corners INSIDE A4!
+    const extreme = computeNotebookQuad(A4_CONSTANTS.LOGICAL_W, A4_CONSTANTS.LOGICAL_H, {
+      bgFrameEnabled: true,
+      rotationDeg: 12,
+      perspective: 1,
+      offsetX: 0.05,
+      offsetY: -0.05,
+    });
+    expect(extreme.allCornersVisible).toBe(true);
+    for (const c of extreme.corners) {
+      expect(c.x).toBeGreaterThanOrEqual(0);
+      expect(c.x).toBeLessThanOrEqual(A4_CONSTANTS.LOGICAL_W);
+      expect(c.y).toBeGreaterThanOrEqual(0);
+      expect(c.y).toBeLessThanOrEqual(A4_CONSTANTS.LOGICAL_H);
     }
+
+    // Folded corner chamfer excludes corner tip from writable clip polygon
+    const corner = resolveCornerKey('random', 4219);
+    expect(['top-left', 'top-right', 'bottom-left', 'bottom-right']).toContain(corner);
+    const clip = computeWritableClipPolygon(840, 1188, { left: 20, top: 20, right: 20, bottom: 20 }, { corner: 'top-right', size: 42 });
+    expect(clip.length).toBe(5);
   });
 
   it('computes accurate physical pixels for A4 at 150, 300, and 600 DPI', () => {

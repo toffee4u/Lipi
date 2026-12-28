@@ -6,8 +6,8 @@
  */
 
 export const HI_DPI = 2;
-export const LOGICAL_W = 820;
-export const LOGICAL_H = 1100;
+export const LOGICAL_W = 840;
+export const LOGICAL_H = 1188;
 
 export const LINE_SPACING = 34;
 export const TOP_MARGIN = 96;
@@ -24,8 +24,8 @@ export const INK_PROFILES = {
     ballpoint_blue: {
         name: 'Blue Ballpoint',
         instrument: 'ballpoint',
-        color: '#1b3b8c',
-        secondary: '#2952b3',
+        color: '#193c91',
+        secondary: '#2650b5',
         accent: '#a63636',
         alpha: 0.94,
         grain: 0.22,

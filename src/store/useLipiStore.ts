@@ -89,7 +89,7 @@ export function createInitialDocument(): LipiDocument {
     },
     ink: {
       profileKey: 'ballpoint_blue',
-      customColor: '#1b3b8c',
+      customColor: '#193c91',
       opacity: 0.94,
       thickness: 1.0,
       grain: 0.18,
@@ -320,7 +320,7 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   selectedObjectIds: [],
   clipboard: [],
   activeTool: 'select',
-  toolColor: '#1b3b8c',
+  toolColor: '#193c91',
   toolSize: 3,
   toolOpacity: 0.94,
   gridSnap: false,
