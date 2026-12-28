@@ -70,6 +70,9 @@ export function createInitialDocument(): LipiDocument {
     source: DEFAULT_SOURCE,
     handwriting: {
       fontFamily: 'Caveat',
+      fontWeight: '400',
+      symbolFontFamily: 'GFS Neohellenic Math',
+      useSymbolPairing: true,
       seed: 4219,
       presetId: 'natural_everyday',
       glyphWarp: 0.26,
@@ -230,7 +233,8 @@ interface LipiState {
   setSource: (source: string) => void;
   insertIntoSource: (snippet: string) => void;
   applyHumanizationPreset: (presetId: string) => void;
-  selectFont: (family: string, isCursive?: boolean) => void;
+  selectFont: (family: string, isCursive?: boolean, preferredWeight?: string) => void;
+  setSymbolPairing: (enabled: boolean, symbolFontFamily?: string) => void;
   selectInkProfile: (profileKey: string) => void;
   regenerateSeed: () => void;
   addManualCorrection: (corr: LipiCorrectionObject) => void;
@@ -444,13 +448,14 @@ export const useLipiStore = create<LipiState>((set, get) => ({
         writingSpeed: Number(p.writingSpeed ?? d.handwriting.writingSpeed),
         imperfectionIntensity: Number(p.imperfectionIntensity ?? d.handwriting.imperfectionIntensity),
         enableLigatures: Boolean(p.enableLigatures ?? d.handwriting.enableLigatures),
-        sameFontAllographs: Boolean(p.sameFontAllographs ?? d.handwriting.sameFontAllographs),
+        // Enforce single handwriting font rule: NEVER mix two handwriting fonts in one document.
+        sameFontAllographs: true,
         preserveCursive: Boolean(p.preserveCursive ?? d.handwriting.preserveCursive),
       },
     }));
   },
 
-  selectFont: (family, isCursive = false) => {
+  selectFont: (family, isCursive = false, preferredWeight) => {
     set((s) => {
       const recentFonts = [family, ...s.recentFonts.filter((f) => f !== family)].slice(0, 10);
       writeLocalPref('lipi-recent-fonts', recentFonts);
@@ -461,11 +466,23 @@ export const useLipiStore = create<LipiState>((set, get) => ({
       handwriting: {
         ...d.handwriting,
         fontFamily: family,
+        fontWeight: preferredWeight || '400',
         preserveCursive: isCursive,
+        // Strictly one handwriting font at a time (symbol font pairs separately for symbols only).
         sameFontAllographs: true,
       },
     }));
   },
+
+  setSymbolPairing: (enabled, symbolFontFamily) =>
+    get().updateDoc((d) => ({
+      ...d,
+      handwriting: {
+        ...d.handwriting,
+        useSymbolPairing: enabled,
+        symbolFontFamily: symbolFontFamily || d.handwriting.symbolFontFamily || 'GFS Neohellenic Math',
+      },
+    })),
 
   selectInkProfile: (profileKey) => {
     const prof = (INK_PROFILES as Record<string, typeof INK_PROFILES.ballpoint_blue>)[profileKey];

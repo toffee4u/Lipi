@@ -990,6 +990,33 @@ input[type="range"] {
 .badge-success { background: var(--success-bg); color: var(--success); border-color: var(--success); }
 .badge-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning); }
 .badge-error { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+.badge-trending { background: var(--selection-bg); color: var(--litchi); border-color: var(--litchi); }
+.badge-math { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+.badge-symbol { background: var(--selection-bg); color: var(--primary); border-color: var(--primary); }
+
+.lipi-symbol-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary);
+  background: var(--selection-bg);
+  font-size: 11px;
+  color: var(--text-primary);
+}
+.lipi-symbol-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  background: var(--selection-bg);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+}
 
 /* KaTeX preview overrides for matte readability */
 .lipi-katex-box {

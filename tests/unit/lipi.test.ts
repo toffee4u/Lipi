@@ -13,6 +13,10 @@ import { LIPI_TEMPLATES } from '../../src/data/templates';
 import { LIPI_PACKAGES } from '../../src/data/packages';
 import { BTECH_DIAGRAMS, BTECH_SUBJECTS, SKETCH_AI_PROMPT } from '../../src/data/btechDiagrams';
 import { getPhysicalMm } from '../../src/engines/export-engine';
+import {
+  getAllFonts,
+  detectSymbolsInText,
+} from '../../src/engines/handwriting-engine/provider';
 import fontsCatalog from '../../src/data/fontsCatalog.generated.json';
 
 const ROOT = resolve(process.cwd());
@@ -68,6 +72,54 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
         expect(existsSync(resolve(ROOT, 'public', file.file.replace(/^\//, '')))).toBe(true);
       }
     }
+  });
+
+  it('pins all 12 curated Trending/Math/Symbol fonts at the top in exact order and respects commercial licensing', () => {
+    const all = getAllFonts();
+    const top12 = all.slice(0, 12);
+    expect(top12.map((f) => f.label === 'Kalam Light' || f.label === 'Caveat Regular' ? f.label : f.family)).toEqual([
+      'Reenie Beanie',
+      'Kalam Light',
+      'Mathilde',
+      'Caveat Regular',
+      'Waiting for the Sunrise',
+      'Bad Script',
+      'Handlee',
+      'Shadows Into Light Two',
+      'Patrick Hand',
+      'Journaler',
+      'JM Handscript',
+      'GFS Neohellenic Math',
+    ]);
+
+    for (const f of top12) {
+      expect(f.trending).toBe(true);
+      if (f.externalOnly) {
+        expect(f.family).toBe('Journaler');
+        expect(f.files).toHaveLength(0);
+      } else {
+        for (const file of f.files) {
+          expect(existsSync(resolve(ROOT, 'public', file.file.replace(/^\//, '')))).toBe(true);
+        }
+      }
+    }
+
+    expect(top12.find((f) => f.label === 'Kalam Light')?.mathSupport).toBe(true);
+    expect(top12.find((f) => f.label === 'Kalam Light')?.preferredWeight).toBe('300');
+    expect(top12.find((f) => f.family === 'Mathilde')?.mathSupport).toBe(true);
+    expect(top12.find((f) => f.family === 'Journaler')?.mathSupport).toBe(true);
+    expect(top12.find((f) => f.family === 'JM Handscript')?.mathSupport).toBe(true);
+    expect(top12.find((f) => f.family === 'GFS Neohellenic Math')?.symbolSupport).toBe(true);
+  });
+
+  it('detects Unicode math/Greek and LaTeX symbols for font auto-suggestion', () => {
+    expect(detectSymbolsInText('Plain English sentence')).toEqual([]);
+    expect(detectSymbolsInText('Angle θ = π / 4 with ∫ f(x) dx')).toEqual(
+      expect.arrayContaining(['θ', 'π', '∫'])
+    );
+    expect(detectSymbolsInText('$$ \\alpha + \\sum_{i=1}^n \\Omega $$')).toEqual(
+      expect.arrayContaining(['α', '∑', 'Ω'])
+    );
   });
 });
 

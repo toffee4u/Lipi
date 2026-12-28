@@ -68,6 +68,9 @@ export interface LipiDocument {
   source: string;
   handwriting: {
     fontFamily: string;
+    fontWeight?: string;
+    symbolFontFamily?: string;
+    useSymbolPairing?: boolean;
     seed: number;
     presetId?: string;
     glyphWarp: number;

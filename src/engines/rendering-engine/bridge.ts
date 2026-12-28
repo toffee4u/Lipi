@@ -342,6 +342,9 @@ export function renderLipiDocument(
   const baseInk = (INK_PROFILES as Record<string, typeof INK_PROFILES.ballpoint_blue>)[doc.ink.profileKey] || INK_PROFILES.ballpoint_blue;
   const renderOpts = {
     fontFamily: doc.handwriting.fontFamily,
+    fontWeight: doc.handwriting.fontWeight || '400',
+    symbolFontFamily: doc.handwriting.symbolFontFamily || 'GFS Neohellenic Math',
+    useSymbolPairing: doc.handwriting.useSymbolPairing !== false,
     glyphWarp: doc.handwriting.glyphWarp,
     baselineDrift: doc.handwriting.baselineDrift,
     pressureVar: doc.handwriting.pressureVar,
@@ -359,7 +362,8 @@ export function renderLipiDocument(
     imperfectionIntensity: doc.handwriting.imperfectionIntensity,
     enableLigatures: doc.handwriting.enableLigatures,
     preserveCursive: doc.handwriting.preserveCursive,
-    sameFontAllographs: doc.handwriting.sameFontAllographs,
+    // Strictly one handwriting font per document (paired with one symbol font for symbols only).
+    sameFontAllographs: true,
     diagRoughness: 0.55,
     diagBowing: 0.58,
     singlePassStroke: true,

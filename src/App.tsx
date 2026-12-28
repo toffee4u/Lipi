@@ -268,7 +268,13 @@ export const App: React.FC = () => {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
-                Font: <strong style={{ color: 'var(--text-secondary)' }}>{doc.handwriting.fontFamily}</strong>
+                Font:{' '}
+                <strong style={{ color: 'var(--text-secondary)' }}>
+                  {doc.handwriting.fontFamily === 'Kalam' && doc.handwriting.fontWeight === '300'
+                    ? 'Kalam Light'
+                    : doc.handwriting.fontFamily}
+                  {doc.handwriting.useSymbolPairing !== false ? ' + GFS Math' : ''}
+                </strong>
               </span>
               <button type="button" className="btn btn-sm" onClick={triggerRender} title="Force refresh preview">
                 <RefreshCw size={12} /> Refresh

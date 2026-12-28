@@ -24,3 +24,8 @@
 @font-face { font-family: 'Edu AU VIC WA NT Hand'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/edu-au-vic-wa-nt-hand-600.woff2) format('woff2'); }
 @font-face { font-family: 'Handlee'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/handlee-400.woff2) format('woff2'); }
 @font-face { font-family: 'Indie Flower'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/indie-flower-400.woff2) format('woff2'); }
+
+/* Curated Math & Symbol OpenType Fonts (self-hosted) */
+@font-face { font-family: 'Mathilde'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/mathilde.otf) format('opentype'); }
+@font-face { font-family: 'JM Handscript'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/jm-handscript.otf) format('opentype'); }
+@font-face { font-family: 'GFS Neohellenic Math'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/gfs-neohellenic-math.otf) format('opentype'); }

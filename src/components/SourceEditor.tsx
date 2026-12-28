@@ -15,10 +15,16 @@ import {
   Sparkles,
   Play,
   AlertTriangle,
+  X,
 } from 'lucide-react';
 import { useLipiStore } from '../store/useLipiStore';
 import { importDocumentFile } from '../engines/import-engine';
-import { detectUnsupportedCharacters } from '../engines/handwriting-engine/provider';
+import {
+  detectSymbolsInText,
+  detectUnsupportedCharacters,
+  ensureFontLoaded,
+  findFontMeta,
+} from '../engines/handwriting-engine/provider';
 
 interface SourceEditorProps {
   onGeneratePreview: () => void;
@@ -29,6 +35,8 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
   const {
     document: doc,
     setSource,
+    selectFont,
+    setSymbolPairing,
     undo,
     redo,
     past,
@@ -46,14 +54,22 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
   const fileRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [expanded, setExpanded] = useState(false);
+  const [symDismissed, setSymDismissed] = useState(false);
 
   const stats = useMemo(() => {
     const text = doc.source || '';
     const chars = text.length;
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const unsupported = detectUnsupportedCharacters(text);
-    return { chars, words, unsupported };
+    const symbols = detectSymbolsInText(text);
+    return { chars, words, unsupported, symbols };
   }, [doc.source]);
+
+  const currentFontMeta = useMemo(() => findFontMeta(doc.handwriting.fontFamily), [doc.handwriting.fontFamily]);
+  const showSymbolSuggest =
+    !symDismissed &&
+    stats.symbols.length > 0 &&
+    (doc.handwriting.useSymbolPairing === false || !currentFontMeta?.mathSupport);
 
   const insertAtCaret = (snippet: string) => {
     const el = textareaRef.current;
@@ -233,6 +249,65 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
         >
           <AlertTriangle size={12} />
           <span>Fallback glyph notice: {stats.unsupported.slice(0, 8).join(' ')}</span>
+        </div>
+      )}
+
+      {showSymbolSuggest && (
+        <div className="lipi-symbol-bar" role="status" aria-live="polite">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <Sigma size={12} />
+            <span>
+              Symbols detected ({stats.symbols.slice(0, 5).join(' ')}): pair 1 handwriting font + 1 symbol font
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+            {doc.handwriting.useSymbolPairing === false && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                style={{ height: 24, fontSize: 10.5 }}
+                onClick={() => {
+                  setSymbolPairing(true, 'GFS Neohellenic Math');
+                  showToast('Paired GFS Neohellenic Math (✓ SYMBOL)', 'success');
+                }}
+              >
+                Pair + GFS Math
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ height: 24, fontSize: 10.5 }}
+              onClick={async () => {
+                await ensureFontLoaded('Kalam');
+                selectFont('Kalam', false, '300');
+                showToast('Switched to Kalam Light (✓ MATH)', 'success');
+              }}
+            >
+              Kalam Light ✓ MATH
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ height: 24, fontSize: 10.5 }}
+              onClick={async () => {
+                await ensureFontLoaded('Mathilde');
+                selectFont('Mathilde', true, '400');
+                showToast('Switched to Mathilde (✓ MATH)', 'success');
+              }}
+            >
+              Mathilde
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
+              style={{ width: 22, height: 22 }}
+              aria-label="Dismiss symbol suggestion"
+              onClick={() => setSymDismissed(true)}
+            >
+              <X size={12} />
+            </button>
+          </div>
         </div>
       )}
 

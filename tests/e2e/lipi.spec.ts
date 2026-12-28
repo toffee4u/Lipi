@@ -89,12 +89,33 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   const pdfDownload = await downloadPromise;
   expect(pdfDownload.suggestedFilename()).toMatch(/\.pdf$/);
 
-  // Switch to Light Theme and screenshot
+  // Switch to Light Theme, open Handwriting panel, verify Trending / ✓ MATH / ✓ SYMBOL badges & pairing card
   await page.getByRole('button', { name: /Theme:/i }).click();
   await page.getByRole('tab', { name: 'Split' }).click();
   await page.getByRole('button', { name: 'Handwriting', exact: true }).click();
   await page.waitForTimeout(700);
+  await expect(page.getByText('Font + Symbol Pairing')).toBeVisible();
+  await expect(page.getByText('Reenie Beanie', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Kalam Light', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Mathilde', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('JM Handscript', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('GFS Neohellenic Math', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('✓ MATH', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('✓ SYMBOL', { exact: true }).first()).toBeVisible();
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-light.png') });
+
+  // Switch to Kalam Light (✓ MATH) + verify Symbol Auto-Suggest & GFS Neohellenic Math rendering
+  await page.locator('#lipiSourceEditor').fill('# Symbol Test\n\nWave phase θ = π/4 with ∑ α_i + ∫ Ω dx ≤ ∞ ± 0.5\n\n$$ v^2 = u^2 + 2as, \\quad \\Delta E = h\\nu $$');
+  await page.waitForTimeout(700);
+  await expect(page.getByText(/Symbols detected/i).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Kalam Light ✓ MATH' }).first().click();
+  await page.waitForTimeout(800);
+  await page.getByRole('button', { name: '✓ Math', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-math-fonts.png') });
+  await page.getByRole('button', { name: '✓ Symbol', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-symbol-pairing.png') });
 
   // Verify zero console/page errors
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);

@@ -609,16 +609,28 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
         ch, charIndex, wordPosRatio, opts, ink, noise
     );
 
-    // 2. Check Procedural Cubic-Bézier Math Symbol Bank first
-    const procAdv = drawProceduralMathSymbol(ctx, ch, x, y, fontSize, charIndex, ink, pressure, warpAmt, noise);
-    if (procAdv > 0) {
-        return procAdv;
+    // 2. Detect math/Greek symbol pairing BEFORE procedural fallback so GFS Neohellenic Math
+    // renders real symbol glyphs cleanly when the user enables Font + Symbol pairing.
+    const isSymbolGlyph = /[\u0370-\u03FF\u2070-\u209F\u2100-\u214F\u2190-\u21FF\u2200-\u22FF\u2A00-\u2AFF°µ±×÷]/.test(ch);
+    const useSymFont = Boolean(opts.useSymbolPairing && opts.symbolFontFamily && isSymbolGlyph);
+
+    if (!useSymFont) {
+        const procAdv = drawProceduralMathSymbol(ctx, ch, x, y, fontSize, charIndex, ink, pressure, warpAmt, noise);
+        if (procAdv > 0) {
+            return procAdv;
+        }
     }
 
-    // 3. Select Structural Allograph Variant (`A0`..`A3`) with adjacent-duplicate suppression
-    const allograph = selectAllographVariant(ch, charIndex, baseFontFamily, handSeed, noise, Boolean(opts.sameFontAllographs));
-    const effectiveFontSize = fontSize * allograph.fontScale;
-    const fontSpec = `${allograph.fontWeight} ${effectiveFontSize}px "${allograph.fontName}", "Kalam", "Caveat", cursive, sans-serif`;
+    // 3. Select Structural Allograph Variant (`A0`..`A3`) — strictly ONE handwriting font,
+    // plus optional dedicated symbol font (e.g. GFS Neohellenic Math) for math/Greek symbols ONLY.
+    const allograph = selectAllographVariant(
+        ch, charIndex, baseFontFamily, handSeed, noise,
+        opts.sameFontAllographs !== false
+    );
+    const effectiveFontSize = fontSize * (useSymFont ? 0.96 : allograph.fontScale);
+    const chosenFamily = useSymFont ? opts.symbolFontFamily : allograph.fontName;
+    const chosenWeight = useSymFont ? '400' : (opts.fontWeight || allograph.fontWeight || '400');
+    const fontSpec = `${chosenWeight} ${effectiveFontSize}px "${chosenFamily}", "GFS Neohellenic Math", "Caveat", sans-serif`;
 
     // 4. Deterministic Per-Instance Perturbation Seeds (Warp Seed, Scale Matrix, Slant Delta)
     const h1 = noise.hash(charIndex * 13.7 + handSeed);
@@ -783,8 +795,10 @@ export function drawHandwrittenWord(ctx, word, startX, startY, fontSize, charCou
     }
 
     // Connected cursive preservation mode: render whole word as a shaped run with gentle word-level transforms
-    if (opts.preserveCursive && hasDom() && !/[^\x20-\x7E\u00A0-\u024F.,!?'"()-]/.test(str)) {
-        const fontSpec = `400 ${fontSize}px "${opts.fontFamily || 'Caveat'}"`;
+    // Skip shaped run when word contains math/Greek symbols AND symbol pairing is active so symbol font renders them cleanly!
+    const hasSymbolForPairing = Boolean(opts.useSymbolPairing && opts.symbolFontFamily && /[\u0370-\u03FF\u2070-\u209F\u2100-\u214F\u2190-\u21FF\u2200-\u22FF\u2A00-\u2AFF°µ±×÷]/.test(str));
+    if (opts.preserveCursive && hasDom() && !hasSymbolForPairing && !/[^\x20-\x7E\u00A0-\u024F.,!?'"()-]/.test(str)) {
+        const fontSpec = `${opts.fontWeight || '400'} ${fontSize}px "${opts.fontFamily || 'Caveat'}", "Caveat", sans-serif`;
         const c2 = getScratchCtx();
         let wordW = str.length * fontSize * 0.46;
         if (c2) {
