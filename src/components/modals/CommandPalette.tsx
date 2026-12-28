@@ -35,6 +35,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSaveNow }) => 
     () => [
       { id: 'save', label: 'Save Project Locally', hint: 'Ctrl+S', run: () => onSaveNow() },
       { id: 'export', label: 'Export PDF / PNG / JPG / ZIP / JSON', hint: 'Export', run: () => setActiveModal('export') },
+      { id: 'diag-editor', label: 'Open Visual Diagram Editor', hint: 'Diagrams', run: () => setActiveModal('diagramEditor') },
       { id: 'json-diag', label: 'Open JSON Diagram Editor', hint: 'Diagrams', run: () => setActiveModal('jsonDiagram') },
       { id: 'ai-guide', label: 'Import Diagrams via JSON', hint: 'JSON', run: () => setActiveModal('aiguide') },
       { id: 'find', label: 'Find and Replace in Document', hint: 'Editor', run: () => setActiveModal('find') },

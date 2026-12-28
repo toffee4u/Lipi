@@ -82,6 +82,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
     renderNonce,
     addPage,
     setActiveModal,
+    setEditingDiagram,
     setActiveNav,
     setRightPanelOpen,
   } = useLipiStore();
@@ -572,6 +573,18 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
         {selectedObjectIds.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginLeft: 'auto' }}>
+            {selectedObjectIds.length === 1 && doc.objects.find((o) => o.id === selectedObjectIds[0])?.type === 'diagram' && (
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                onClick={() => {
+                  setEditingDiagram(selectedObjectIds[0], null);
+                  setActiveModal('diagramEditor');
+                }}
+              >
+                Edit Diagram
+              </button>
+            )}
             <button type="button" className="btn btn-sm" onClick={duplicateSelectedObjects} title="Duplicate (Ctrl+D)">
               <Copy size={12} />
             </button>

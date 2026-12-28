@@ -5,7 +5,7 @@ import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../schemas/diagra
 import { renderDiagramToCanvas, exportDiagramToSvg } from '../../engines/diagram-engine/jsonRenderer';
 
 export const JsonDiagramModal: React.FC = () => {
-  const { activeModal, setActiveModal, addObject, activePageIndex, showToast } = useLipiStore();
+  const { activeModal, setActiveModal, document: doc, addObject, activePageIndex, showToast } = useLipiStore();
   const [jsonText, setJsonText] = useState(() => JSON.stringify(DIAGRAM_JSON_EXAMPLES[0], null, 2));
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -19,10 +19,14 @@ export const JsonDiagramModal: React.FC = () => {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
     ctx.setTransform(2, 0, 0, 2, 0, 0);
-    ctx.fillStyle = '#fcfaf2';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, validation.data.width, validation.data.height);
-    renderDiagramToCanvas(ctx, validation.data, 0, 0);
-  }, [activeModal, validation]);
+    renderDiagramToCanvas(ctx, validation.data, 0, 0, validation.data.width, validation.data.height, {
+      fontFamily: doc.handwriting.fontFamily,
+      strokeColor: doc.ink.customColor,
+      forceDocumentStyle: true,
+    });
+  }, [activeModal, validation, doc.handwriting.fontFamily, doc.ink.customColor]);
 
   if (activeModal !== 'jsonDiagram') return null;
 

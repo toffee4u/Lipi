@@ -11,6 +11,7 @@ import { resolveAnchorPoint, exportDiagramToSvg } from '../../src/engines/diagra
 import { sanitizeSvg } from '../../src/engines/diagram-engine/svgSanitizer';
 import { LIPI_TEMPLATES } from '../../src/data/templates';
 import { LIPI_PACKAGES } from '../../src/data/packages';
+import { BTECH_DIAGRAMS, BTECH_SUBJECTS, SKETCH_AI_PROMPT } from '../../src/data/btechDiagrams';
 import { getPhysicalMm } from '../../src/engines/export-engine';
 import fontsCatalog from '../../src/data/fontsCatalog.generated.json';
 
@@ -161,9 +162,18 @@ describe('Lipi JSON Schemas, Anchor Updates & SVG Security', () => {
 });
 
 describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
-  it('provides 16+ editable templates and 12+ packages', () => {
+  it('provides 16+ editable templates, 12+ packages, and validated B.Tech subject diagrams', () => {
     expect(LIPI_TEMPLATES.length).toBeGreaterThanOrEqual(15);
     expect(LIPI_PACKAGES.length).toBeGreaterThanOrEqual(12);
+    expect(BTECH_SUBJECTS.length).toBeGreaterThanOrEqual(10);
+    expect(BTECH_DIAGRAMS.length).toBeGreaterThanOrEqual(30);
+    expect(SKETCH_AI_PROMPT).toContain('[sketch:');
+    for (const entry of BTECH_DIAGRAMS) {
+      if (entry.kind === 'json' && entry.diagram) {
+        const v = validateDiagramJson(entry.diagram);
+        expect(v.ok, `${entry.id}: ${v.errors.join(', ')}`).toBe(true);
+      }
+    }
   });
 
   it('enforces strict matte design rules (zero backdrop-filter, zero text-shadow, zero UI gradients)', () => {

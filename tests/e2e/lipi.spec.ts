@@ -50,8 +50,19 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   await page.waitForTimeout(300);
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-paper-studio.png') });
 
-  // Open JSON Diagram Editor, select PN Junction, insert onto canvas
+  // Open Diagrams panel -> verify B.Tech subjects + Sketch Prompt + Visual Diagram Editor
   await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Preview prompt' }).click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-btech-diagrams.png') });
+  await page.getByRole('button', { name: 'Visual Editor' }).click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-diagram-editor.png') });
+  await page.getByRole('button', { name: 'Save to Page' }).click();
+  await page.waitForTimeout(300);
+
+  // Also test JSON Diagram Editor, select PN Junction, insert onto canvas
   await page.getByRole('button', { name: 'JSON Editor' }).click();
   await page.waitForTimeout(350);
   await page.getByLabel('Load diagram example').selectOption('pn-junction');

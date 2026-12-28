@@ -24,6 +24,8 @@ export const ElementsPanel: React.FC = () => {
     setToolSize,
     toolOpacity,
     setToolOpacity,
+    setEditingDiagram,
+    setActiveModal,
     showToast,
   } = useLipiStore();
 
@@ -109,6 +111,19 @@ export const ElementsPanel: React.FC = () => {
           </div>
 
           <input className="input" value={selected.name} onChange={(e) => updateObject(selected.id, { name: e.target.value }, true)} aria-label="Object name" />
+
+          {selected.type === 'diagram' && (
+            <button
+              type="button"
+              className="btn btn-sm btn-primary"
+              onClick={() => {
+                setEditingDiagram(selected.id, null);
+                setActiveModal('diagramEditor');
+              }}
+            >
+              Edit Diagram Elements
+            </button>
+          )}
 
           {(selected.type === 'text' || selected.type === 'heading') && (
             <textarea className="textarea-sm" rows={2} value={selected.content || ''} onChange={(e) => updateObject(selected.id, { content: e.target.value }, true)} aria-label="Object text content" />

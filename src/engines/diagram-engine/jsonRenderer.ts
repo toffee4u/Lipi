@@ -71,16 +71,18 @@ export function renderDiagramToCanvas(
   ox = 0,
   oy = 0,
   targetW?: number,
-  targetH?: number
+  targetH?: number,
+  userOverrides?: { fontFamily?: string; strokeColor?: string; roughness?: number; forceDocumentStyle?: boolean }
 ) {
   const scaleX = targetW ? targetW / Math.max(1, diagram.width) : 1;
   const scaleY = targetH ? targetH / Math.max(1, diagram.height) : 1;
   const style = diagram.style || {};
   const isHand = (style.renderMode || 'handwritten') === 'handwritten';
-  const baseColor = style.strokeColor || '#1b3b8c';
+  const useDoc = userOverrides?.forceDocumentStyle !== false && (style.fontFamily === undefined || userOverrides?.forceDocumentStyle === true || Boolean(userOverrides?.fontFamily));
+  const baseColor = (useDoc && userOverrides?.strokeColor) ? userOverrides.strokeColor : (style.strokeColor || '#1b3b8c');
   const baseWidth = style.strokeWidth || 1.8;
-  const baseRough = isHand ? (style.roughness ?? 0.65) : 0;
-  const baseFont = style.fontFamily || 'Kalam';
+  const baseRough = isHand ? (userOverrides?.roughness ?? style.roughness ?? 0.65) : 0;
+  const baseFont = (useDoc && userOverrides?.fontFamily) ? userOverrides.fontFamily : (style.fontFamily || 'Caveat');
   const baseFontSize = style.fontSize || 17;
   const baseSeed = style.seed ?? 12345;
 
@@ -103,7 +105,7 @@ export function renderDiagramToCanvas(
   const drawLabel = (text: string, tx: number, ty: number, fs = baseFontSize, color = baseColor) => {
     ctx.save();
     ctx.fillStyle = color;
-    ctx.font = `400 ${fs}px "${baseFont}", "Kalam", sans-serif`;
+    ctx.font = `400 ${fs}px "${baseFont}", "Caveat", "Kalam", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, tx, ty);
@@ -494,6 +496,65 @@ export function renderDiagramToCanvas(
         ctx.stroke();
         ctx.restore();
         if (el.label) drawLabel(el.label, cx, y - 14, Math.max(12, fs - 2), stroke);
+        break;
+      }
+
+      case 'logic_gate': {
+        const x = el.x ?? 100;
+        const y = el.y ?? 80;
+        const w = el.width ?? 76;
+        const h = el.height ?? 52;
+        const kind = el.gateKind || 'AND';
+        drawLine(x - 24, y + h * 0.3, x, y + h * 0.3);
+        if (kind !== 'NOT') drawLine(x - 24, y + h * 0.7, x, y + h * 0.7);
+        drawLine(x + w + (kind === 'NOT' || kind === 'NAND' || kind === 'NOR' ? 10 : 0), y + h / 2, x + w + 32, y + h / 2);
+        if (kind === 'NOT') {
+          rc.linearPath([[x, y], [x + w - 4, y + h / 2], [x, y + h], [x, y]], rOpts);
+          rc.circle(x + w + 2, y + h / 2, 10, rOpts);
+        } else if (kind === 'AND' || kind === 'NAND') {
+          rc.path(`M ${x} ${y} L ${x + w * 0.55} ${y} A ${w * 0.45} ${h / 2} 0 0 1 ${x + w * 0.55} ${y + h} L ${x} ${y + h} Z`, rOpts);
+          if (kind === 'NAND') rc.circle(x + w + 4, y + h / 2, 9, rOpts);
+        } else {
+          const d = `M ${x} ${y} Q ${x + w * 0.68} ${y} ${x + w} ${y + h / 2} Q ${x + w * 0.68} ${y + h} ${x} ${y + h} Q ${x + 14} ${y + h / 2} ${x} ${y}`;
+          rc.path(d, rOpts);
+          if (kind === 'XOR') rc.path(`M ${x - 8} ${y} Q ${x + 6} ${y + h / 2} ${x - 8} ${y + h}`, rOpts);
+          if (kind === 'NOR') rc.circle(x + w + 4, y + h / 2, 9, rOpts);
+        }
+        drawLabel(el.text || kind, x + w * 0.46, y + h / 2, Math.max(12, fs - 3), stroke);
+        break;
+      }
+
+      case 'npn':
+      case 'pnp': {
+        const cx = el.x ?? 180;
+        const cy = el.y ?? 120;
+        const r = el.radius ?? 30;
+        rc.circle(cx, cy, r * 2, rOpts);
+        // Base bar
+        drawLine(cx - 10, cy - 16, cx - 10, cy + 16);
+        // Base lead
+        drawLine(cx - r - 18, cy, cx - 10, cy);
+        // Collector lead
+        drawLine(cx - 10, cy - 8, cx + 16, cy - 22);
+        drawLine(cx + 16, cy - 22, cx + 16, cy - r - 16);
+        // Emitter lead with arrow
+        drawLine(cx - 10, cy + 8, cx + 16, cy + 22);
+        drawLine(cx + 16, cy + 22, cx + 16, cy + r + 16);
+        if (el.type === 'npn') drawArrowHead(ctx, cx - 10, cy + 8, cx + 15, cy + 21, stroke, 7);
+        else drawArrowHead(ctx, cx + 15, cy + 21, cx - 9, cy + 8, stroke, 7);
+        drawLabel(el.label || (el.type === 'npn' ? 'NPN' : 'PNP'), cx + r + 24, cy, Math.max(12, fs - 2), stroke);
+        break;
+      }
+
+      case 'dimension': {
+        const x1 = el.x ?? 40;
+        const y1 = el.y ?? 120;
+        const x2 = el.x2 ?? x1 + (el.width ?? 120);
+        const y2 = el.y2 ?? y1;
+        drawLine(x1, y1, x2, y2);
+        drawArrowHead(ctx, x2, y2, x1, y1, stroke, 7);
+        drawArrowHead(ctx, x1, y1, x2, y2, stroke, 7);
+        if (el.label) drawLabel(el.label, (x1 + x2) / 2, (y1 + y2) / 2 - 12, Math.max(12, fs - 2), stroke);
         break;
       }
 

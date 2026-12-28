@@ -18,9 +18,12 @@ import { extractDiagramLayoutDirectives } from '../spatialLayout.js';
 function resolveInkAndSeed(opts, charCounterRef) {
     const stateObj = stateMod.state || stateMod.default || stateMod;
     const inkKey = (opts && opts.inkKey) || (stateObj && stateObj.inkKey) || (stateObj && stateObj.currentInkKey) || 'ballpoint_blue';
-    const ink = (opts && opts.ink) || INK_PROFILES[inkKey] || INK_PROFILES.ballpoint_blue || {
+    const baseInk = (opts && opts.ink) || INK_PROFILES[inkKey] || INK_PROFILES.ballpoint_blue || {
         color: '#1b3b8c', secondary: '#2952b3', accent: '#b91c1c', alpha: 0.94, widthScale: 1.0
     };
+    const ink = (opts && opts.customInkColor)
+        ? { ...baseInk, color: opts.customInkColor, secondary: opts.customInkColor }
+        : baseInk;
     const handSeed = (stateObj && (stateObj.handSeed || stateObj.globalHandSeed)) || 4219;
     const count = (charCounterRef && charCounterRef.count) || 1;
     return { ink, seed: handSeed + count };

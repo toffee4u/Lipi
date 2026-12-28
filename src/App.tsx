@@ -11,6 +11,7 @@ import { CommandPalette } from './components/modals/CommandPalette';
 import { ExportModal } from './components/modals/ExportModal';
 import { AiGuideModal } from './components/modals/AiGuideModal';
 import { JsonDiagramModal } from './components/modals/JsonDiagramModal';
+import { DiagramEditorModal } from './components/modals/DiagramEditorModal';
 import { UtilityModals } from './components/modals/UtilityModals';
 import {
   saveProject,
@@ -341,6 +342,7 @@ export const App: React.FC = () => {
       <ExportModal canvasesRef={canvasesRef} />
       <AiGuideModal />
       <JsonDiagramModal />
+      <DiagramEditorModal />
       <UtilityModals canvasesRef={canvasesRef} />
 
       {toast && (

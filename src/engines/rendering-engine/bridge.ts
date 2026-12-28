@@ -236,7 +236,11 @@ export function renderLipiCanvasObject(
         ctx.fillStyle = paperBg;
         ctx.fillRect(obj.x, obj.y, obj.width, obj.height);
         ctx.restore();
-        renderDiagramToCanvas(ctx, obj.diagram, obj.x, obj.y, obj.width, obj.height);
+        renderDiagramToCanvas(ctx, obj.diagram, obj.x, obj.y, obj.width, obj.height, {
+          fontFamily: fallbackFont,
+          strokeColor: fallbackInk,
+          forceDocumentStyle: true,
+        });
       }
       break;
     }

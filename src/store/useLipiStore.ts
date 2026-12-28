@@ -9,6 +9,7 @@ import { HUMANIZATION_PRESETS, INK_PROFILES } from '../core/config.js';
 import { DEFAULT_PAPER_EFFECTS } from '../engines/paper-engine/presets.js';
 import { DEFAULT_CORRECTION_SETTINGS } from '../engines/correction-engine/index.js';
 import type { LipiDocument, LipiCanvasObject, LipiCorrectionObject } from '../schemas/documentSchema';
+import type { LipiDiagram } from '../schemas/diagramSchema';
 import { LIPI_PACKAGES } from '../data/packages';
 
 export type NavSection =
@@ -157,7 +158,9 @@ interface LipiState {
   splitRatio: number;
   mobileSheet: NavSection | 'export' | 'aiguide' | 'layers' | 'find' | 'corrections' | null;
   commandPaletteOpen: boolean;
-  activeModal: null | 'export' | 'aiguide' | 'find' | 'jsonDiagram' | 'corrections' | 'newProject' | 'fullscreenPreview' | 'shortcuts';
+  activeModal: null | 'export' | 'aiguide' | 'find' | 'jsonDiagram' | 'diagramEditor' | 'corrections' | 'newProject' | 'fullscreenPreview' | 'shortcuts';
+  editingDiagramObjectId: string | null;
+  editingDiagramDraft: LipiDiagram | null;
   toast: { message: string; tone: 'info' | 'success' | 'warning' | 'error' } | null;
 
   // Canvas & view
@@ -201,6 +204,7 @@ interface LipiState {
   setMobileSheet: (sheet: LipiState['mobileSheet']) => void;
   setCommandPaletteOpen: (open: boolean) => void;
   setActiveModal: (modal: LipiState['activeModal']) => void;
+  setEditingDiagram: (objectId: string | null, draft?: LipiDiagram | null) => void;
   showToast: (message: string, tone?: 'info' | 'success' | 'warning' | 'error') => void;
   clearToast: () => void;
 
@@ -297,6 +301,8 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   mobileSheet: null,
   commandPaletteOpen: false,
   activeModal: null,
+  editingDiagramObjectId: null,
+  editingDiagramDraft: null,
   toast: null,
 
   zoom: 1,
@@ -344,6 +350,7 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   setMobileSheet: (mobileSheet) => set({ mobileSheet }),
   setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
   setActiveModal: (activeModal) => set({ activeModal }),
+  setEditingDiagram: (editingDiagramObjectId, editingDiagramDraft = null) => set({ editingDiagramObjectId, editingDiagramDraft }),
   showToast: (message, tone = 'info') => set({ toast: { message, tone } }),
   clearToast: () => set({ toast: null }),
 
