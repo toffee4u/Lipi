@@ -3,6 +3,7 @@ import { X, Copy, Upload, FileJson } from 'lucide-react';
 import { useLipiStore } from '../../store/useLipiStore';
 import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../schemas/diagramSchema';
 import { validateDocumentJson } from '../../schemas/documentSchema';
+import { PromptAndExamples } from '../PromptAndExamples';
 
 const DIAGRAM_SCHEMA_TEMPLATE = `{
   "schemaVersion": 1,
@@ -108,63 +109,73 @@ export const AiGuideModal: React.FC = () => {
           </button>
         </div>
 
-        <div className="lipi-modal-body" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="field-row">
-              <strong style={{ fontSize: 12.5 }}>Paste or Upload JSON</strong>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <input ref={fileRef} type="file" accept=".json,application/json" onChange={handleFilePick} style={{ display: 'none' }} />
-                <button type="button" className="btn btn-sm" onClick={() => fileRef.current?.click()}>
-                  <FileJson size={12} /> Open .json
+        <div className="lipi-modal-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="field-row">
+                <strong style={{ fontSize: 12.5 }}>Paste or Upload JSON</strong>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <input ref={fileRef} type="file" accept=".json,application/json" onChange={handleFilePick} style={{ display: 'none' }} />
+                  <button type="button" className="btn btn-sm" onClick={() => fileRef.current?.click()}>
+                    <FileJson size={12} /> Open .json
+                  </button>
+                </div>
+              </div>
+              <textarea
+                className="textarea-sm"
+                rows={7}
+                placeholder="Paste your diagram JSON here…"
+                value={pasteJson}
+                onChange={(e) => {
+                  setPasteJson(e.target.value);
+                  setValidationMsg(null);
+                }}
+                spellCheck={false}
+              />
+              {validationMsg && (
+                <div className={`badge ${validationMsg.ok ? 'badge-success' : 'badge-error'}`} style={{ padding: '8px 10px', borderRadius: 6, whiteSpace: 'normal' }}>
+                  {validationMsg.text}
+                </div>
+              )}
+              <div className="chip-grid">
+                <button type="button" className="btn btn-primary btn-sm" disabled={!pasteJson.trim()} onClick={() => importJsonText(pasteJson)}>
+                  <Upload size={12} /> Import &amp; Edit
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[1], null, 2))}>
+                  PN Junction
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[2], null, 2))}>
+                  RC Circuit
+                </button>
+                <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[0], null, 2))}>
+                  Process Flow
                 </button>
               </div>
             </div>
-            <textarea
-              className="textarea-sm"
-              rows={14}
-              placeholder="Paste your diagram JSON here…"
-              value={pasteJson}
-              onChange={(e) => {
-                setPasteJson(e.target.value);
-                setValidationMsg(null);
-              }}
-              spellCheck={false}
-            />
-            {validationMsg && (
-              <div className={`badge ${validationMsg.ok ? 'badge-success' : 'badge-error'}`} style={{ padding: '8px 10px', borderRadius: 6, whiteSpace: 'normal' }}>
-                {validationMsg.text}
+
+            <div className="section-group" style={{ gap: 8 }}>
+              <div className="field-row">
+                <strong style={{ fontSize: 12.5 }}>Diagram JSON Format (v1)</strong>
+                <button type="button" className="btn btn-sm" onClick={copySchema}>
+                  <Copy size={12} /> Copy Format
+                </button>
               </div>
-            )}
-            <div className="chip-grid">
-              <button type="button" className="btn btn-primary btn-sm" disabled={!pasteJson.trim()} onClick={() => importJsonText(pasteJson)}>
-                <Upload size={12} /> Import & Edit
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[1], null, 2))}>
-                PN Junction
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[2], null, 2))}>
-                RC Circuit
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setPasteJson(JSON.stringify(DIAGRAM_JSON_EXAMPLES[0], null, 2))}>
-                Process Flow
-              </button>
+              <p style={{ margin: 0, fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                Supported elements: <code>rectangle</code>, <code>rounded_rect</code>, <code>circle</code>, <code>ellipse</code>, <code>polygon</code>, <code>line</code>, <code>polyline</code>, <code>arrow</code>, <code>double_arrow</code>, <code>axes</code>, <code>text</code>, <code>math</code>, <code>resistor</code>, <code>capacitor</code>, <code>inductor</code>, <code>voltage_source</code>, <code>ground</code>, <code>switch</code>, <code>diode</code>, <code>zener</code>, <code>led</code>, <code>transformer</code>, <code>pn_junction</code>, <code>lens</code>.
+              </p>
+              <pre style={{ margin: 0, fontSize: 10.5, fontFamily: 'var(--font-mono)', overflow: 'auto', maxHeight: 165, padding: 8, borderRadius: 6, background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
+                {DIAGRAM_SCHEMA_TEMPLATE}
+              </pre>
             </div>
           </div>
 
-          <div className="section-group" style={{ gap: 8 }}>
-            <div className="field-row">
-              <strong style={{ fontSize: 12.5 }}>Diagram JSON Format (v1)</strong>
-              <button type="button" className="btn btn-sm" onClick={copySchema}>
-                <Copy size={12} /> Copy Format
-              </button>
-            </div>
-            <p style={{ margin: 0, fontSize: 11.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              Supported elements: <code>rectangle</code>, <code>rounded_rect</code>, <code>circle</code>, <code>ellipse</code>, <code>polygon</code>, <code>line</code>, <code>polyline</code>, <code>arrow</code>, <code>double_arrow</code>, <code>axes</code>, <code>text</code>, <code>math</code>, <code>resistor</code>, <code>capacitor</code>, <code>inductor</code>, <code>voltage_source</code>, <code>ground</code>, <code>switch</code>, <code>diode</code>, <code>zener</code>, <code>led</code>, <code>transformer</code>, <code>pn_junction</code>, <code>lens</code>.
-            </p>
-            <pre style={{ margin: 0, fontSize: 11, fontFamily: 'var(--font-mono)', overflowX: 'auto', padding: 10, borderRadius: 6, background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text-secondary)', flex: 1 }}>
-              {DIAGRAM_SCHEMA_TEMPLATE}
-            </pre>
-          </div>
+          <PromptAndExamples
+            layout="modal"
+            onLoadDiagramJson={(json) => {
+              setPasteJson(json);
+              setValidationMsg(null);
+            }}
+          />
         </div>
       </div>
     </div>

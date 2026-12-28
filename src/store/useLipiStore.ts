@@ -42,19 +42,12 @@ export type CanvasTool =
 
 export const DEFAULT_SOURCE = `# Welcome to Lipi — Study Notes
 
-Transform typed prose, LaTeX mathematics, and scientific diagrams into natural handwritten pages. Everything renders locally with deterministic variation.
+Transform typed prose and everyday notes into natural handwritten pages. Everything renders locally with deterministic variation.
 
 ## Kinematics & Energy
-When an object accelerates uniformly from $u$ to $v$ over distance $s$:
-
-$$ v^2 = u^2 + 2as, \\qquad K = \\frac{1}{2}mv^2 $$
+When an object accelerates uniformly along a smooth slope, net force changes its velocity over distance and produces steady motion.
 
 Notice how ~~uniform speed~~ net force produces acceleration along the slope.
-
-[sketch:
-  title "Block on an Inclined Plane"
-  incline at=(0, 0) angle=30 mass="$m$" friction="$f_k$" components=true
-]
 
 - Switch fonts, ink, and paper in the right studio panel.`;
 

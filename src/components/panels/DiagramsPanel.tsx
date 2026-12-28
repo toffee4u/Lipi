@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Code2, Copy, Edit3, Plus, Upload } from 'lucide-react';
+import { Code2, Edit3, Plus, Upload } from 'lucide-react';
 import { useLipiStore } from '../../store/useLipiStore';
-import { BTECH_DIAGRAMS, BTECH_SUBJECTS, SKETCH_AI_PROMPT } from '../../data/btechDiagrams';
+import { BTECH_DIAGRAMS, BTECH_SUBJECTS } from '../../data/btechDiagrams';
 import { SNIPPETS } from '../../ui/snippets.js';
 import { sanitizeSvg, renderMermaidToSvg } from '../../engines/diagram-engine/svgSanitizer';
+import { PromptAndExamples } from '../PromptAndExamples';
 
 export const DiagramsPanel: React.FC = () => {
   const {
@@ -18,8 +19,7 @@ export const DiagramsPanel: React.FC = () => {
 
   const [subject, setSubject] = useState<string>('All');
   const [query, setQuery] = useState('');
-  const [showSketchPrompt, setShowSketchPrompt] = useState(false);
-  const [mermaidCode, setMermaidCode] = useState('flowchart LR\n  A[Input] --> B[Lipi Engine]\n  B --> C[Handwritten PDF]');
+  const [mermaidCode, setMermaidCode] = useState('flowchart LR\n  A[Input] --> B[Process]\n  B --> C[Handwritten PDF]');
 
   const q = query.trim().toLowerCase();
   const filteredBtech = BTECH_DIAGRAMS.filter((d) => {
@@ -32,16 +32,6 @@ export const DiagramsPanel: React.FC = () => {
     if (subject !== 'All' || !q) return false;
     return `${s.title} ${s.desc} ${s.category}`.toLowerCase().includes(q);
   });
-
-  const copySketchPrompt = async () => {
-    try {
-      await navigator.clipboard.writeText(SKETCH_AI_PROMPT);
-      showToast('Copied Sketch AI prompt — paste into any AI for notes!', 'success');
-    } catch {
-      setShowSketchPrompt(true);
-      showToast('Clipboard blocked — copy directly from the box.', 'warning');
-    }
-  };
 
   const handleSvgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -96,24 +86,8 @@ export const DiagramsPanel: React.FC = () => {
         </span>
       </div>
 
-      {/* Sketch Notes AI Prompt */}
-      <div className="section-group">
-        <div className="field-row">
-          <p className="section-group-title">Sketch Prompt (For AI Notes)</p>
-          <button type="button" className="btn btn-sm" onClick={copySketchPrompt}>
-            <Copy size={12} /> Copy Prompt
-          </button>
-        </div>
-        <p style={{ margin: 0, fontSize: 11.5, color: 'var(--text-secondary)' }}>
-          Copy this prompt and give it to any AI to generate proper B.Tech handwritten notes with humanized <code>[sketch:]</code> diagrams.
-        </p>
-        <button type="button" className="btn btn-ghost btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => setShowSketchPrompt((v) => !v)}>
-          {showSketchPrompt ? 'Hide prompt' : 'Preview prompt'}
-        </button>
-        {showSketchPrompt && (
-          <textarea className="textarea-sm" rows={7} readOnly value={SKETCH_AI_PROMPT} aria-label="Sketch AI prompt" />
-        )}
-      </div>
+      {/* Both Diagram JSON & Sketch Notes Prompts with Example Images */}
+      <PromptAndExamples layout="panel" />
 
       {/* Indian B.Tech Subject-Wise Diagrams */}
       <div className="section-group">

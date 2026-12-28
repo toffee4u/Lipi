@@ -34,7 +34,7 @@ export const BTECH_SUBJECTS = [
   'Chemistry & Maths',
 ] as const;
 
-export const SKETCH_AI_PROMPT = `Write my study notes using Lipi / Lipi markup so they render as realistic handwritten notes with diagrams.
+export const SKETCH_AI_PROMPT = `Write my study notes using handwritten notebook markup with equations and [sketch:] diagrams.
 
 Rules:
 1. Use # and ## for headings, plain paragraphs for explanations, and ~~wrong~~ for pen scratch-outs.
@@ -47,7 +47,46 @@ Rules:
    - Maths & 3D: surface3d fn="0.35*(x^2-y^2)" xrange=(-2.5,2.5) yrange=(-2.5,2.5) steps=10, riemann fn="0.2*x^2+0.5" domain=(0,4) n=6 method=mid, matrixgrid matrix="1.4,0.5,0.3,1.1" range=2 det=true, slopefield dy="x-y" solutions="(-2,1.5),(-2,-0.5)"
 4. Also supported: [DIAGRAM: kmap | vars=A,B,C,D | ones=0,2,5,7], [DIAGRAM: circuit | expr=(A AND B) OR C], [DIAGRAM: dfa | states=q0,q1,q2 | accept=q2 | edges=q0->q1:0,q1->q2:1], [DIAGRAM: bitfield | bits=32 | fields=Op:6,Rs:5,Rt:5,Imm:16], [DIAGRAM: grid | cols=A,B | rows=1~2;3~4].
 
-Topic to write proper handwritten B.Tech notes for: [ENTER YOUR TOPIC HERE]`;
+Topic to write proper handwritten study notes for: [ENTER YOUR TOPIC HERE]`;
+
+export const DIAGRAM_JSON_AI_PROMPT = `Convert the diagram described below into valid Diagram JSON (schemaVersion: 1). Output ONLY valid JSON with no markdown commentary.
+
+Format rules:
+1. Top-level object must contain: schemaVersion (1), type ("diagram"), id, title, width (number), height (number), style ({ renderMode: "handwritten", strokeColor, strokeWidth, roughness, fontSize, seed }), elements (array).
+2. Supported element types:
+   - Shapes & Flow: rectangle, rounded_rect, circle, ellipse, polygon, line, polyline, arrow, double_arrow, axes, dimension, text, math
+   - Electronics & Physics: resistor, capacitor, inductor, voltage_source, ground, switch, diode, zener, led, npn, pnp, transformer, logic_gate, pn_junction, lens
+3. Connectors (arrow / double_arrow) can link element IDs with "from" and "to" plus an optional "label".
+4. Keep labels short, accurate, and cleanly spaced inside width x height.
+
+Diagram to convert to JSON: [DESCRIBE YOUR DIAGRAM / CIRCUIT / FLOWCHART HERE]`;
+
+export const SKETCH_EXAMPLE_MARKUP = `[sketch:
+  title "Block on an Inclined Plane"
+  incline at=(0, 0) angle=30 mass="$m$" friction="$f_k$" components=true
+]`;
+
+export const DIAGRAM_EXAMPLE_JSON: LipiDiagram = {
+  schemaVersion: 1,
+  type: 'diagram',
+  id: 'pn-junction-example',
+  title: 'PN Junction Diode',
+  width: 620,
+  height: 280,
+  style: {
+    renderMode: 'handwritten',
+    strokeColor: '#1b3b8c',
+    strokeWidth: 1.8,
+    roughness: 0.6,
+    fontFamily: 'Caveat',
+    fontSize: 18,
+    seed: 4219,
+  },
+  elements: [
+    { id: 'pn', type: 'pn_junction', x: 100, y: 68, width: 420, height: 140, label: 'PN Junction' },
+    { id: 'cap', type: 'text', x: 310, y: 248, text: 'Forward / Equilibrium Depletion Layer (W)', fontSize: 16 },
+  ],
+};
 
 export const BTECH_DIAGRAMS: BtechDiagramEntry[] = [
   // ===================== 1. ENGINEERING PHYSICS =====================

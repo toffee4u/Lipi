@@ -9,7 +9,6 @@ import {
   Heading,
   Strikethrough,
   Sigma,
-  Shapes,
   SplitSquareHorizontal,
   Package,
   Sparkles,
@@ -199,14 +198,6 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           <Strikethrough size={13} />
           <span className="hide-mobile">Scratch-out</span>
         </button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => openPanel('mathematics')} title="Insert LaTeX equation">
-          <Sigma size={13} />
-          <span className="hide-mobile">Equation</span>
-        </button>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => openPanel('diagrams')} title="Insert diagram or JSON block">
-          <Shapes size={13} />
-          <span className="hide-mobile">Diagram</span>
-        </button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n---PAGE---\n')} title="Insert manual page break">
           <SplitSquareHorizontal size={13} />
           <span className="hide-mobile">Page break</span>
@@ -229,7 +220,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
         className="lipi-textarea"
         value={doc.source}
         onChange={(e) => setSource(e.target.value)}
-        placeholder="Type or paste notes, LaTeX equations ($...$ or $$...$$), [DIAGRAM: ...], or [sketch: ...] blocks..."
+        placeholder="Type or paste your notes here…"
         spellCheck
         aria-label="Document source text"
       />

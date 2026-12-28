@@ -20,9 +20,21 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   // Desktop Dark Theme Screenshot (default blank white page + real handwriting)
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-dark.png'), fullPage: false });
 
-  // Open AI Guide (simplified Diagram JSON Importer) and capture screenshot
+  // Verify writing pad does NOT show Equation or Diagram buttons or raw starter blocks
+  const editorCard = page.locator('section[aria-label="Source text editor"]');
+  await expect(editorCard.getByRole('button', { name: 'Equation' })).toHaveCount(0);
+  await expect(editorCard.getByRole('button', { name: 'Diagram' })).toHaveCount(0);
+  const starterText = await page.locator('#lipiSourceEditor').inputValue();
+  expect(starterText).not.toContain('[sketch:');
+  expect(starterText).not.toContain('$$');
+
+  // Open AI Guide (Diagram JSON Importer + both Diagram & Sketch prompts with example images)
   await page.getByRole('button', { name: 'AI Guide' }).click();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(350);
+  await expect(page.getByText('Diagram JSON Prompt')).toBeVisible();
+  await expect(page.getByText('Sketch Notes Prompt')).toBeVisible();
+  await expect(page.locator('img[src="/examples/diagram-example.png"]')).toBeVisible();
+  await expect(page.locator('img[src="/examples/sketch-example.png"]')).toBeVisible();
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-ai-guide.png') });
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
@@ -50,10 +62,12 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   await page.waitForTimeout(300);
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-paper-studio.png') });
 
-  // Open Diagrams panel -> verify B.Tech subjects + Sketch Prompt + Visual Diagram Editor
+  // Open Diagrams panel -> verify B.Tech subjects + both Diagram & Sketch prompts + Visual Diagram Editor
   await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
   await page.waitForTimeout(300);
-  await page.getByRole('button', { name: 'Preview prompt' }).click();
+  await expect(page.getByText('Diagram JSON Prompt')).toBeVisible();
+  await expect(page.getByText('Sketch Notes Prompt')).toBeVisible();
+  await page.getByRole('button', { name: 'Preview prompt' }).first().click();
   await page.waitForTimeout(200);
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-btech-diagrams.png') });
   await page.getByRole('button', { name: 'Visual Editor' }).click();

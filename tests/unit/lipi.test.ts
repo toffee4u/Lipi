@@ -11,7 +11,13 @@ import { resolveAnchorPoint, exportDiagramToSvg } from '../../src/engines/diagra
 import { sanitizeSvg } from '../../src/engines/diagram-engine/svgSanitizer';
 import { LIPI_TEMPLATES } from '../../src/data/templates';
 import { LIPI_PACKAGES } from '../../src/data/packages';
-import { BTECH_DIAGRAMS, BTECH_SUBJECTS, SKETCH_AI_PROMPT } from '../../src/data/btechDiagrams';
+import {
+  BTECH_DIAGRAMS,
+  BTECH_SUBJECTS,
+  DIAGRAM_JSON_AI_PROMPT,
+  SKETCH_AI_PROMPT,
+} from '../../src/data/btechDiagrams';
+import { DEFAULT_SOURCE } from '../../src/store/useLipiStore';
 import { getPhysicalMm } from '../../src/engines/export-engine';
 import {
   getAllFonts,
@@ -220,6 +226,14 @@ describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
     expect(BTECH_SUBJECTS.length).toBeGreaterThanOrEqual(10);
     expect(BTECH_DIAGRAMS.length).toBeGreaterThanOrEqual(30);
     expect(SKETCH_AI_PROMPT).toContain('[sketch:');
+    expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');
+    expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');
+    expect(DIAGRAM_JSON_AI_PROMPT.toLowerCase()).not.toContain('lipi');
+    expect(DIAGRAM_JSON_AI_PROMPT.toLowerCase()).not.toContain('lipi');
+    expect(existsSync(resolve(ROOT, 'public/examples/diagram-example.png'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/examples/sketch-example.png'))).toBe(true);
+    expect(DEFAULT_SOURCE).not.toContain('[sketch:');
+    expect(DEFAULT_SOURCE).not.toContain('$$');
     for (const entry of BTECH_DIAGRAMS) {
       if (entry.kind === 'json' && entry.diagram) {
         const v = validateDiagramJson(entry.diagram);
