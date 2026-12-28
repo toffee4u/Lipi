@@ -1,143 +1,26 @@
-/* Base fonts for Lipi UI + eager core handwriting styles (self-hosted, OFL 1.1) */
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/lora-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/lora-500.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/lora-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Lora';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/lora-700.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/inter-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/inter-500.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/inter-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/inter-700.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/jetbrains-mono-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/jetbrains-mono-500.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/jetbrains-mono-600.woff2) format('woff2');
-}
+/* Base UI fonts + eager core 5 realistic handwriting fonts (SIL OFL 1.1) */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/lora-400.woff2) format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/lora-500.woff2) format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/lora-600.woff2) format('woff2'); }
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/lora-700.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/inter-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/inter-500.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/inter-600.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/inter-700.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/jetbrains-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/jetbrains-mono-500.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/jetbrains-mono-600.woff2) format('woff2'); }
 
-/* Eager core 5 handwriting fonts (remaining 51 lazy-loaded via FontFace API on demand) */
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/caveat-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/caveat-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/caveat-700.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Kalam';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(/fonts/kalam-300.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Kalam';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/kalam-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Kalam';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/kalam-700.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Patrick Hand';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/patrick-hand-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Indie Flower';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/indie-flower-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Shadows Into Light';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/shadows-into-light-400.woff2) format('woff2');
-}
+/* Eager core 5 authentic human handwriting fonts (remaining 49 lazy-loaded on demand) */
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/caveat-400.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/caveat-500.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/caveat-600.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/caveat-700.woff2) format('woff2'); }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 300; font-display: swap; src: url(/fonts/kalam-300.woff2) format('woff2'); }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/kalam-400.woff2) format('woff2'); }
+@font-face { font-family: 'Kalam'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/kalam-700.woff2) format('woff2'); }
+@font-face { font-family: 'Edu AU VIC WA NT Hand'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/edu-au-vic-wa-nt-hand-400.woff2) format('woff2'); }
+@font-face { font-family: 'Edu AU VIC WA NT Hand'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/edu-au-vic-wa-nt-hand-500.woff2) format('woff2'); }
+@font-face { font-family: 'Edu AU VIC WA NT Hand'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/edu-au-vic-wa-nt-hand-600.woff2) format('woff2'); }
+@font-face { font-family: 'Handlee'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/handlee-400.woff2) format('woff2'); }
+@font-face { font-family: 'Indie Flower'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/indie-flower-400.woff2) format('woff2'); }

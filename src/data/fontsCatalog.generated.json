@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:06:11.618Z",
+  "generatedAt": "2026-12-28T16:30:10.538Z",
   "uiFonts": [
     {
       "id": "lora",
@@ -96,22 +96,28 @@
     {
       "id": "caveat",
       "family": "Caveat",
-      "label": "Natural Flowing",
+      "label": "Natural Ballpoint",
       "category": "everyday",
       "cursive": true,
-      "scale": 1.15,
+      "scale": 1.14,
       "license": "SIL OFL 1.1",
       "tags": [
         "natural",
         "student",
-        "flowing",
-        "everyday"
+        "everyday",
+        "pen"
       ],
       "eager": true,
       "files": [
         {
           "weight": "400",
           "file": "/fonts/caveat-400.woff2",
+          "bytes": 74932,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/caveat-500.woff2",
           "bytes": 74932,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         },
@@ -132,7 +138,7 @@
     {
       "id": "kalam",
       "family": "Kalam",
-      "label": "Engineering Print",
+      "label": "Neat Student Pen",
       "category": "neat",
       "cursive": false,
       "scale": 0.98,
@@ -140,8 +146,8 @@
       "tags": [
         "neat",
         "student",
-        "technical",
-        "notes"
+        "notebook",
+        "clear"
       ],
       "eager": true,
       "files": [
@@ -166,25 +172,60 @@
       ]
     },
     {
-      "id": "patrick-hand",
-      "family": "Patrick Hand",
-      "label": "Clean Marker Print",
+      "id": "edu-au-vic-wa-nt-hand",
+      "family": "Edu AU VIC WA NT Hand",
+      "label": "Real Notebook Hand",
       "category": "neat",
-      "cursive": false,
-      "scale": 1,
+      "cursive": true,
+      "scale": 0.98,
       "license": "SIL OFL 1.1",
       "tags": [
+        "natural",
+        "student",
         "neat",
-        "upright",
-        "readable",
-        "notes"
+        "cursive"
       ],
       "eager": true,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/patrick-hand-400.woff2",
-          "bytes": 23944,
+          "file": "/fonts/edu-au-vic-wa-nt-hand-400.woff2",
+          "bytes": 94588,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-au-vic-wa-nt-hand-500.woff2",
+          "bytes": 94588,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-au-vic-wa-nt-hand-600.woff2",
+          "bytes": 94588,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "handlee",
+      "family": "Handlee",
+      "label": "Clean Everyday Pen",
+      "category": "neat",
+      "cursive": false,
+      "scale": 0.98,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "neat",
+        "everyday",
+        "readable"
+      ],
+      "eager": true,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/handlee-400.woff2",
+          "bytes": 16148,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -199,9 +240,8 @@
       "license": "SIL OFL 1.1",
       "tags": [
         "relaxed",
-        "rounded",
-        "friendly",
-        "journal"
+        "journal",
+        "warm"
       ],
       "eager": true,
       "files": [
@@ -214,95 +254,201 @@
       ]
     },
     {
-      "id": "shadows-into-light",
-      "family": "Shadows Into Light",
-      "label": "Quick Sketch Notes",
-      "category": "fast",
-      "cursive": false,
-      "scale": 1.04,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "fast",
-        "slanted",
-        "light",
-        "notes"
-      ],
-      "eager": true,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/shadows-into-light-400.woff2",
-          "bytes": 16296,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "caveat-brush",
-      "family": "Caveat Brush",
-      "label": "Brush Tip Note",
-      "category": "everyday",
-      "cursive": true,
-      "scale": 1.12,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "bold",
-        "expressive",
-        "headings"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/caveat-brush-400.woff2",
-          "bytes": 67460,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "patrick-hand-sc",
-      "family": "Patrick Hand SC",
-      "label": "Small Caps Print",
-      "category": "technical",
-      "cursive": false,
-      "scale": 0.98,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "small-caps",
-        "technical",
-        "labels"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/patrick-hand-sc-400.woff2",
-          "bytes": 23292,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "handlee",
-      "family": "Handlee",
-      "label": "Neat Student Pen",
+      "id": "patrick-hand",
+      "family": "Patrick Hand",
+      "label": "Tidy Upright Pen",
       "category": "neat",
       "cursive": false,
-      "scale": 0.98,
+      "scale": 1,
       "license": "SIL OFL 1.1",
       "tags": [
         "neat",
-        "student",
-        "notebook",
-        "clear"
+        "upright",
+        "notes"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/handlee-400.woff2",
-          "bytes": 16148,
+          "file": "/fonts/patrick-hand-400.woff2",
+          "bytes": 23944,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "edu-sa-beginner",
+      "family": "Edu SA Beginner",
+      "label": "School Exercise Book",
+      "category": "neat",
+      "cursive": true,
+      "scale": 1,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "student",
+        "school",
+        "neat",
+        "natural"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/edu-sa-beginner-400.woff2",
+          "bytes": 17252,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-sa-beginner-500.woff2",
+          "bytes": 17252,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-sa-beginner-600.woff2",
+          "bytes": 17252,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "edu-tas-beginner",
+      "family": "Edu TAS Beginner",
+      "label": "Exam Sheet Hand",
+      "category": "upright",
+      "cursive": false,
+      "scale": 1,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "upright",
+        "exam",
+        "student",
+        "neat"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/edu-tas-beginner-400.woff2",
+          "bytes": 17068,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-tas-beginner-500.woff2",
+          "bytes": 17068,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-tas-beginner-600.woff2",
+          "bytes": 17068,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "edu-vic-wa-nt-beginner",
+      "family": "Edu VIC WA NT Beginner",
+      "label": "Balanced Semi-Cursive",
+      "category": "semi-cursive",
+      "cursive": true,
+      "scale": 1,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "semi-cursive",
+        "balanced",
+        "student"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/edu-vic-wa-nt-beginner-400.woff2",
+          "bytes": 17712,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-vic-wa-nt-beginner-500.woff2",
+          "bytes": 17712,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-vic-wa-nt-beginner-600.woff2",
+          "bytes": 17712,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "edu-nsw-act-foundation",
+      "family": "Edu NSW ACT Foundation",
+      "label": "Study Notes Hand",
+      "category": "notes",
+      "cursive": false,
+      "scale": 1,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "notes",
+        "neat",
+        "readable"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/edu-nsw-act-foundation-400.woff2",
+          "bytes": 19240,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-nsw-act-foundation-500.woff2",
+          "bytes": 19240,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-nsw-act-foundation-600.woff2",
+          "bytes": 19240,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "edu-qld-beginner",
+      "family": "Edu QLD Beginner",
+      "label": "Classroom Print-Cursive",
+      "category": "semi-cursive",
+      "cursive": true,
+      "scale": 1,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "student",
+        "semi-cursive",
+        "natural"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/edu-qld-beginner-400.woff2",
+          "bytes": 19952,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-qld-beginner-500.woff2",
+          "bytes": 19952,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/edu-qld-beginner-600.woff2",
+          "bytes": 19952,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -310,7 +456,7 @@
     {
       "id": "bad-script",
       "family": "Bad Script",
-      "label": "Slanted Ballpoint",
+      "label": "Slanted Blue Ballpoint",
       "category": "slanted",
       "cursive": true,
       "scale": 1,
@@ -331,119 +477,24 @@
       ]
     },
     {
-      "id": "homemade-apple",
-      "family": "Homemade Apple",
-      "label": "Classic Cursive",
-      "category": "cursive",
-      "cursive": true,
-      "scale": 0.88,
-      "license": "Apache-2.0",
-      "tags": [
-        "cursive",
-        "vintage",
-        "letter"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/homemade-apple-400.woff2",
-          "bytes": 48344,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "nothing-you-could-do",
-      "family": "Nothing You Could Do",
-      "label": "Breezy Lecture Note",
+      "id": "shadows-into-light",
+      "family": "Shadows Into Light",
+      "label": "Quick Lecture Print",
       "category": "fast",
       "cursive": false,
-      "scale": 1.02,
+      "scale": 1.04,
       "license": "SIL OFL 1.1",
       "tags": [
         "fast",
-        "light",
-        "airy",
-        "classroom"
+        "slanted",
+        "lecture"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/nothing-you-could-do-400.woff2",
-          "bytes": 16096,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "covered-by-your-grace",
-      "family": "Covered By Your Grace",
-      "label": "Tall Casual Print",
-      "category": "relaxed",
-      "cursive": false,
-      "scale": 1.08,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "tall",
-        "relaxed",
-        "upright"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/covered-by-your-grace-400.woff2",
-          "bytes": 16320,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "architects-daughter",
-      "family": "Architects Daughter",
-      "label": "Architect Draft",
-      "category": "technical",
-      "cursive": false,
-      "scale": 0.95,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "technical",
-        "engineering",
-        "architect",
-        "upright"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/architects-daughter-400.woff2",
-          "bytes": 13156,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "gloria-hallelujah",
-      "family": "Gloria Hallelujah",
-      "label": "Energetic Notebook",
-      "category": "messy",
-      "cursive": false,
-      "scale": 0.95,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "messy",
-        "playful",
-        "bold",
-        "student"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/gloria-hallelujah-400.woff2",
-          "bytes": 18596,
+          "file": "/fonts/shadows-into-light-400.woff2",
+          "bytes": 16296,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -451,7 +502,7 @@
     {
       "id": "shadows-into-light-two",
       "family": "Shadows Into Light Two",
-      "label": "Light Classroom Print",
+      "label": "Light Notebook Print",
       "category": "neat",
       "cursive": false,
       "scale": 1.02,
@@ -459,8 +510,7 @@
       "tags": [
         "neat",
         "light",
-        "upright",
-        "student"
+        "upright"
       ],
       "eager": false,
       "files": [
@@ -468,30 +518,6 @@
           "weight": "400",
           "file": "/fonts/shadows-into-light-two-400.woff2",
           "bytes": 15832,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "just-another-hand",
-      "family": "Just Another Hand",
-      "label": "Compact Narrow",
-      "category": "compact",
-      "cursive": false,
-      "scale": 1.24,
-      "license": "Apache-2.0",
-      "tags": [
-        "compact",
-        "narrow",
-        "dense",
-        "fast"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/just-another-hand-400.woff2",
-          "bytes": 35488,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -505,10 +531,10 @@
       "scale": 1.18,
       "license": "SIL OFL 1.1",
       "tags": [
-        "soft",
         "gel",
+        "soft",
         "everyday",
-        "rounded"
+        "natural"
       ],
       "eager": false,
       "files": [
@@ -523,16 +549,15 @@
     {
       "id": "gochi-hand",
       "family": "Gochi Hand",
-      "label": "Rounded Everyday",
-      "category": "rounded",
+      "label": "Warm Everyday Pen",
+      "category": "everyday",
       "cursive": false,
-      "scale": 1.05,
+      "scale": 1.04,
       "license": "SIL OFL 1.1",
       "tags": [
-        "rounded",
-        "student",
         "warm",
-        "everyday"
+        "everyday",
+        "student"
       ],
       "eager": false,
       "files": [
@@ -540,100 +565,6 @@
           "weight": "400",
           "file": "/fonts/gochi-hand-400.woff2",
           "bytes": 19908,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "reenie-beanie",
-      "family": "Reenie Beanie",
-      "label": "Rapid Marginalia",
-      "category": "fast",
-      "cursive": true,
-      "scale": 1.25,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "fast",
-        "messy",
-        "thin",
-        "margins"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/reenie-beanie-400.woff2",
-          "bytes": 28512,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "rock-salt",
-      "family": "Rock Salt",
-      "label": "Rough Felt Marker",
-      "category": "messy",
-      "cursive": false,
-      "scale": 0.8,
-      "license": "Apache-2.0",
-      "tags": [
-        "rough",
-        "marker",
-        "messy",
-        "wide"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/rock-salt-400.woff2",
-          "bytes": 58668,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "coming-soon",
-      "family": "Coming Soon",
-      "label": "Tidy Upright Print",
-      "category": "upright",
-      "cursive": false,
-      "scale": 0.96,
-      "license": "Apache-2.0",
-      "tags": [
-        "upright",
-        "neat",
-        "readable"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/coming-soon-400.woff2",
-          "bytes": 21432,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "schoolbell",
-      "family": "Schoolbell",
-      "label": "Friendly Classroom",
-      "category": "rounded",
-      "cursive": false,
-      "scale": 1.02,
-      "license": "Apache-2.0",
-      "tags": [
-        "rounded",
-        "classroom",
-        "school"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/schoolbell-400.woff2",
-          "bytes": 21408,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -649,8 +580,7 @@
       "tags": [
         "calm",
         "upright",
-        "everyday",
-        "notes"
+        "everyday"
       ],
       "eager": false,
       "files": [
@@ -663,48 +593,184 @@
       ]
     },
     {
-      "id": "short-stack",
-      "family": "Short Stack",
-      "label": "Short Blocky Note",
-      "category": "rounded",
+      "id": "yomogi",
+      "family": "Yomogi",
+      "label": "Thin Fine-Liner Hand",
+      "category": "everyday",
       "cursive": false,
-      "scale": 0.94,
+      "scale": 1.02,
       "license": "SIL OFL 1.1",
       "tags": [
-        "rounded",
-        "compact",
-        "clear"
+        "thin",
+        "ballpoint",
+        "natural",
+        "diary"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/short-stack-400.woff2",
-          "bytes": 24392,
+          "file": "/fonts/yomogi-400.woff2",
+          "bytes": 25248,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     },
     {
-      "id": "sue-ellen-francisco",
-      "family": "Sue Ellen Francisco",
-      "label": "Tall Fine Liner",
-      "category": "compact",
+      "id": "klee-one",
+      "family": "Klee One",
+      "label": "Pencil Textbook Hand",
+      "category": "neat",
       "cursive": false,
-      "scale": 1.2,
+      "scale": 0.96,
       "license": "SIL OFL 1.1",
       "tags": [
-        "compact",
-        "tall",
-        "thin",
-        "fineliner"
+        "neat",
+        "pencil",
+        "calm",
+        "readable"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/sue-ellen-francisco-400.woff2",
-          "bytes": 14536,
+          "file": "/fonts/klee-one-400.woff2",
+          "bytes": 35368,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "600",
+          "file": "/fonts/klee-one-600.woff2",
+          "bytes": 36308,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "gaegu",
+      "family": "Gaegu",
+      "label": "Loose Thin Ballpoint",
+      "category": "relaxed",
+      "cursive": false,
+      "scale": 1.06,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "thin",
+        "relaxed",
+        "natural",
+        "student"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "300",
+          "file": "/fonts/gaegu-300.woff2",
+          "bytes": 17592,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "400",
+          "file": "/fonts/gaegu-400.woff2",
+          "bytes": 17288,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "700",
+          "file": "/fonts/gaegu-700.woff2",
+          "bytes": 16748,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "delicious-handrawn",
+      "family": "Delicious Handrawn",
+      "label": "Natural Marker-Pen",
+      "category": "everyday",
+      "cursive": false,
+      "scale": 1.02,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "natural",
+        "handrawn",
+        "everyday"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/delicious-handrawn-400.woff2",
+          "bytes": 26492,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "mynerve",
+      "family": "Mynerve",
+      "label": "Raw Hurried Ballpoint",
+      "category": "messy",
+      "cursive": false,
+      "scale": 0.98,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "messy",
+        "fast",
+        "ballpoint",
+        "real"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/mynerve-400.woff2",
+          "bytes": 61244,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "grape-nuts",
+      "family": "Grape Nuts",
+      "label": "Casual Pocket Note",
+      "category": "relaxed",
+      "cursive": false,
+      "scale": 1.08,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "casual",
+        "relaxed",
+        "light"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/grape-nuts-400.woff2",
+          "bytes": 30736,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "vibur",
+      "family": "Vibur",
+      "label": "Organic Fine Pen",
+      "category": "fast",
+      "cursive": true,
+      "scale": 1.06,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "fast",
+        "thin",
+        "organic"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/vibur-400.woff2",
+          "bytes": 41644,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -712,16 +778,16 @@
     {
       "id": "cedarville-cursive",
       "family": "Cedarville Cursive",
-      "label": "Delicate Cursive",
+      "label": "Real Everyday Cursive",
       "category": "cursive",
       "cursive": true,
       "scale": 0.98,
       "license": "SIL OFL 1.1",
       "tags": [
         "cursive",
-        "delicate",
-        "slanted",
-        "connected"
+        "real",
+        "messy",
+        "letter"
       ],
       "eager": false,
       "files": [
@@ -734,77 +800,96 @@
       ]
     },
     {
-      "id": "dancing-script",
-      "family": "Dancing Script",
-      "label": "Modern Brush Script",
-      "category": "calligraphy",
-      "cursive": true,
-      "scale": 1.05,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "calligraphy",
-        "cursive",
-        "lively",
-        "headings"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/dancing-script-400.woff2",
-          "bytes": 42708,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/dancing-script-600.woff2",
-          "bytes": 42708,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "sacramento",
-      "family": "Sacramento",
-      "label": "Monoline Ribbon",
+      "id": "la-belle-aurore",
+      "family": "La Belle Aurore",
+      "label": "Personal Diary Cursive",
       "category": "cursive",
       "cursive": true,
-      "scale": 1.15,
+      "scale": 1.08,
       "license": "SIL OFL 1.1",
       "tags": [
         "cursive",
-        "monoline",
-        "elegant"
+        "diary",
+        "relaxed",
+        "natural"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/sacramento-400.woff2",
-          "bytes": 23708,
+          "file": "/fonts/la-belle-aurore-400.woff2",
+          "bytes": 18064,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     },
     {
-      "id": "allura",
-      "family": "Allura",
-      "label": "Copperplate Flourish",
-      "category": "calligraphy",
+      "id": "homemade-apple",
+      "family": "Homemade Apple",
+      "label": "Classic Pen Cursive",
+      "category": "cursive",
       "cursive": true,
-      "scale": 1.18,
-      "license": "SIL OFL 1.1",
+      "scale": 0.88,
+      "license": "Apache-2.0",
       "tags": [
-        "calligraphy",
-        "formal",
-        "connected"
+        "cursive",
+        "classic",
+        "letter"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/allura-400.woff2",
-          "bytes": 26488,
+          "file": "/fonts/homemade-apple-400.woff2",
+          "bytes": 48344,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "beth-ellen",
+      "family": "Beth Ellen",
+      "label": "Authentic Letter Hand",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 0.96,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "authentic",
+        "diary",
+        "letter"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/beth-ellen-400.woff2",
+          "bytes": 40732,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "dawning-of-a-new-day",
+      "family": "Dawning of a New Day",
+      "label": "Whisper Ink Cursive",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 1.24,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "thin",
+        "airy",
+        "letter"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/dawning-of-a-new-day-400.woff2",
+          "bytes": 17872,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -833,164 +918,422 @@
       ]
     },
     {
-      "id": "satisfy",
-      "family": "Satisfy",
-      "label": "Smooth Fountain",
-      "category": "calligraphy",
-      "cursive": true,
-      "scale": 1.02,
-      "license": "Apache-2.0",
-      "tags": [
-        "calligraphy",
-        "fountain",
-        "connected"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/satisfy-400.woff2",
-          "bytes": 22724,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "parisienne",
-      "family": "Parisienne",
-      "label": "Fine Nib Script",
-      "category": "calligraphy",
-      "cursive": true,
-      "scale": 1.08,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "calligraphy",
-        "vintage",
-        "letter"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/parisienne-400.woff2",
-          "bytes": 22600,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "courgette",
-      "family": "Courgette",
-      "label": "Medium Brush Note",
-      "category": "semi-cursive",
-      "cursive": true,
-      "scale": 0.98,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "semi-cursive",
-        "bold",
-        "warm"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/courgette-400.woff2",
-          "bytes": 24964,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "yellowtail",
-      "family": "Yellowtail",
-      "label": "Vintage Sign Script",
-      "category": "calligraphy",
-      "cursive": true,
-      "scale": 1.05,
-      "license": "Apache-2.0",
-      "tags": [
-        "calligraphy",
-        "retro",
-        "connected"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/yellowtail-400.woff2",
-          "bytes": 18308,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "la-belle-aurore",
-      "family": "La Belle Aurore",
-      "label": "Loose Diary Script",
+      "id": "square-peg",
+      "family": "Square Peg",
+      "label": "Slim Joined Cursive",
       "category": "cursive",
       "cursive": true,
-      "scale": 1.08,
+      "scale": 1.18,
       "license": "SIL OFL 1.1",
       "tags": [
         "cursive",
-        "diary",
-        "relaxed",
+        "slim",
+        "fast",
+        "natural"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/square-peg-400.woff2",
+          "bytes": 31724,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "zeyada",
+      "family": "Zeyada",
+      "label": "Hurried Slanted Script",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 1.16,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "fast",
+        "slanted",
+        "messy"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/zeyada-400.woff2",
+          "bytes": 20020,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "kristi",
+      "family": "Kristi",
+      "label": "Sharp Quick Cursive",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 1.22,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "fast",
+        "sharp",
         "slanted"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/la-belle-aurore-400.woff2",
-          "bytes": 18064,
+          "file": "/fonts/kristi-400.woff2",
+          "bytes": 25624,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     },
     {
-      "id": "dawning-of-a-new-day",
-      "family": "Dawning of a New Day",
-      "label": "Whisper Ink Script",
+      "id": "whisper",
+      "family": "Whisper",
+      "label": "Feather Fine Cursive",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 1.2,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "thin",
+        "delicate"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/whisper-400.woff2",
+          "bytes": 33296,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "qwigley",
+      "family": "Qwigley",
+      "label": "Sweeping Fountain Ink",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 1.2,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "fountain",
+        "slanted"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/qwigley-400.woff2",
+          "bytes": 27884,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "meddon",
+      "family": "Meddon",
+      "label": "Old Notebook Fountain",
+      "category": "cursive",
+      "cursive": true,
+      "scale": 0.86,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "cursive",
+        "vintage",
+        "fountain"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/meddon-400.woff2",
+          "bytes": 49832,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "moon-dance",
+      "family": "Moon Dance",
+      "label": "Light Flowing Hand",
+      "category": "semi-cursive",
+      "cursive": true,
+      "scale": 1.14,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "semi-cursive",
+        "light",
+        "diary"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/moon-dance-400.woff2",
+          "bytes": 37272,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "send-flowers",
+      "family": "Send Flowers",
+      "label": "Loopy Journal Script",
+      "category": "semi-cursive",
+      "cursive": true,
+      "scale": 1.08,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "semi-cursive",
+        "journal",
+        "natural"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/send-flowers-400.woff2",
+          "bytes": 32468,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "mr-de-haviland",
+      "family": "Mr De Haviland",
+      "label": "Fine Slanted Fountain",
       "category": "cursive",
       "cursive": true,
       "scale": 1.24,
       "license": "SIL OFL 1.1",
       "tags": [
         "cursive",
-        "thin",
-        "airy",
-        "letter"
+        "fountain",
+        "fine"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/dawning-of-a-new-day-400.woff2",
-          "bytes": 17872,
+          "file": "/fonts/mr-de-haviland-400.woff2",
+          "bytes": 17028,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     },
     {
-      "id": "calligraffitti",
-      "family": "Calligraffitti",
-      "label": "Expressive Nib",
-      "category": "messy",
+      "id": "mrs-saint-delafield",
+      "family": "Mrs Saint Delafield",
+      "label": "Vintage Letter Ink",
+      "category": "cursive",
       "cursive": true,
-      "scale": 0.94,
-      "license": "Apache-2.0",
+      "scale": 1.22,
+      "license": "SIL OFL 1.1",
       "tags": [
-        "expressive",
-        "slanted",
-        "calligraphy"
+        "cursive",
+        "vintage",
+        "slanted"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/calligraffitti-400.woff2",
-          "bytes": 29868,
+          "file": "/fonts/mrs-saint-delafield-400.woff2",
+          "bytes": 18812,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "reenie-beanie",
+      "family": "Reenie Beanie",
+      "label": "Rapid Margin Scrawl",
+      "category": "messy",
+      "cursive": true,
+      "scale": 1.24,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "messy",
+        "fast",
+        "thin",
+        "margins"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/reenie-beanie-400.woff2",
+          "bytes": 28512,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "over-the-rainbow",
+      "family": "Over the Rainbow",
+      "label": "Uneven Student Hand",
+      "category": "messy",
+      "cursive": false,
+      "scale": 0.94,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "messy",
+        "student",
+        "real",
+        "uneven"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/over-the-rainbow-400.woff2",
+          "bytes": 18912,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "nothing-you-could-do",
+      "family": "Nothing You Could Do",
+      "label": "Breezy Lecture Hand",
+      "category": "fast",
+      "cursive": false,
+      "scale": 1.02,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "fast",
+        "light",
+        "airy",
+        "classroom"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/nothing-you-could-do-400.woff2",
+          "bytes": 16096,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "covered-by-your-grace",
+      "family": "Covered By Your Grace",
+      "label": "Tall Everyday Print",
+      "category": "relaxed",
+      "cursive": false,
+      "scale": 1.08,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "tall",
+        "relaxed",
+        "upright"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/covered-by-your-grace-400.woff2",
+          "bytes": 16320,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "just-another-hand",
+      "family": "Just Another Hand",
+      "label": "Compact Narrow Pen",
+      "category": "compact",
+      "cursive": false,
+      "scale": 1.24,
+      "license": "Apache-2.0",
+      "tags": [
+        "compact",
+        "narrow",
+        "dense",
+        "fast"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/just-another-hand-400.woff2",
+          "bytes": 35488,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "sue-ellen-francisco",
+      "family": "Sue Ellen Francisco",
+      "label": "Tall Fine Liner",
+      "category": "compact",
+      "cursive": false,
+      "scale": 1.2,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "compact",
+        "tall",
+        "thin"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/sue-ellen-francisco-400.woff2",
+          "bytes": 14536,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "annie-use-your-telescope",
+      "family": "Annie Use Your Telescope",
+      "label": "Slim Student Ballpoint",
+      "category": "compact",
+      "cursive": false,
+      "scale": 1.12,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "compact",
+        "narrow",
+        "student"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/annie-use-your-telescope-400.woff2",
+          "bytes": 14848,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "loved-by-the-king",
+      "family": "Loved by the King",
+      "label": "Lean Upright Pen",
+      "category": "compact",
+      "cursive": false,
+      "scale": 1.16,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "compact",
+        "tall",
+        "lean"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/loved-by-the-king-400.woff2",
+          "bytes": 11128,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
@@ -998,7 +1341,7 @@
     {
       "id": "the-girl-next-door",
       "family": "The Girl Next Door",
-      "label": "Casual Notebook",
+      "label": "Casual Notebook Hand",
       "category": "relaxed",
       "cursive": false,
       "scale": 1.02,
@@ -1021,7 +1364,7 @@
     {
       "id": "give-you-glory",
       "family": "Give You Glory",
-      "label": "Unrushed Sketch",
+      "label": "Organic Sketch Hand",
       "category": "messy",
       "cursive": false,
       "scale": 1.05,
@@ -1044,7 +1387,7 @@
     {
       "id": "waiting-for-the-sunrise",
       "family": "Waiting for the Sunrise",
-      "label": "Pencil Sketch Hand",
+      "label": "Pencil Draft Hand",
       "category": "relaxed",
       "cursive": false,
       "scale": 1.08,
@@ -1066,414 +1409,81 @@
       ]
     },
     {
-      "id": "edu-sa-beginner",
-      "family": "Edu SA Beginner",
-      "label": "Neat School Cursive",
-      "category": "neat",
-      "cursive": false,
-      "scale": 1,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "neat",
-        "student",
-        "notes",
-        "clear"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/edu-sa-beginner-400.woff2",
-          "bytes": 17252,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/edu-sa-beginner-600.woff2",
-          "bytes": 17252,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "edu-tas-beginner",
-      "family": "Edu TAS Beginner",
-      "label": "Upright Study Note",
-      "category": "upright",
-      "cursive": false,
-      "scale": 1,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "upright",
-        "student",
-        "exam",
-        "clean"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/edu-tas-beginner-400.woff2",
-          "bytes": 17068,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/edu-tas-beginner-600.woff2",
-          "bytes": 17068,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "edu-vic-wa-nt-beginner",
-      "family": "Edu VIC WA NT Beginner",
-      "label": "Balanced Semi-Cursive",
-      "category": "semi-cursive",
-      "cursive": true,
-      "scale": 1,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "semi-cursive",
-        "balanced",
-        "notes"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/edu-vic-wa-nt-beginner-400.woff2",
-          "bytes": 17712,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/edu-vic-wa-nt-beginner-600.woff2",
-          "bytes": 17712,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "edu-nsw-act-foundation",
-      "family": "Edu NSW ACT Foundation",
-      "label": "Foundation Lecture",
-      "category": "notes",
-      "cursive": false,
-      "scale": 1,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "notes",
-        "neat",
-        "readable",
-        "professional"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/edu-nsw-act-foundation-400.woff2",
-          "bytes": 19240,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/edu-nsw-act-foundation-600.woff2",
-          "bytes": 19240,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "dekko",
-      "family": "Dekko",
-      "label": "Marker Sketchbook",
-      "category": "rounded",
-      "cursive": false,
-      "scale": 1.04,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "rounded",
-        "marker",
-        "clear",
-        "devanagari-sibling"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/dekko-400.woff2",
-          "bytes": 26736,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "mali",
-      "family": "Mali",
-      "label": "Smooth Rounded Note",
-      "category": "rounded",
-      "cursive": false,
-      "scale": 0.96,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "rounded",
-        "neat",
-        "friendly",
-        "journal"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/mali-400.woff2",
-          "bytes": 18220,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        },
-        {
-          "weight": "600",
-          "file": "/fonts/mali-600.woff2",
-          "bytes": 18328,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "itim",
-      "family": "Itim",
-      "label": "Clean Diary Print",
-      "category": "notes",
-      "cursive": false,
-      "scale": 1.02,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "notes",
-        "clean",
-        "upright",
-        "readable"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/itim-400.woff2",
-          "bytes": 46200,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "sriracha",
-      "family": "Sriracha",
-      "label": "Bold Notebook Ink",
-      "category": "everyday",
-      "cursive": false,
-      "scale": 0.98,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "bold",
-        "everyday",
-        "readable",
-        "marker"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/sriracha-400.woff2",
-          "bytes": 39512,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "pangolin",
-      "family": "Pangolin",
-      "label": "Steady Gel Print",
-      "category": "technical",
-      "cursive": false,
-      "scale": 0.95,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "technical",
-        "upright",
-        "steady"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/pangolin-400.woff2",
-          "bytes": 74680,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "annie-use-your-telescope",
-      "family": "Annie Use Your Telescope",
-      "label": "Narrow Ballpoint",
-      "category": "compact",
-      "cursive": false,
-      "scale": 1.12,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "compact",
-        "narrow",
-        "student",
-        "fast"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/annie-use-your-telescope-400.woff2",
-          "bytes": 14848,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "loved-by-the-king",
-      "family": "Loved by the King",
-      "label": "Slim Pen Print",
-      "category": "compact",
-      "cursive": false,
-      "scale": 1.16,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "compact",
-        "tall",
-        "slim"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/loved-by-the-king-400.woff2",
-          "bytes": 11128,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "zeyada",
-      "family": "Zeyada",
-      "label": "Quick Slanted Script",
-      "category": "cursive",
-      "cursive": true,
-      "scale": 1.18,
-      "license": "SIL OFL 1.1",
-      "tags": [
-        "cursive",
-        "slanted",
-        "fast",
-        "messy"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/zeyada-400.woff2",
-          "bytes": 20020,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "crafty-girls",
-      "family": "Crafty Girls",
-      "label": "Playful Print",
-      "category": "rounded",
-      "cursive": false,
-      "scale": 0.98,
-      "license": "Apache-2.0",
-      "tags": [
-        "rounded",
-        "playful",
-        "upright"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/crafty-girls-400.woff2",
-          "bytes": 37168,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "mansalva",
-      "family": "Mansalva",
-      "label": "Urgent Margin Note",
+      "id": "swanky-and-moo-moo",
+      "family": "Swanky and Moo Moo",
+      "label": "Quick Sloppy Note",
       "category": "messy",
       "cursive": false,
-      "scale": 1,
+      "scale": 1.06,
       "license": "SIL OFL 1.1",
       "tags": [
         "messy",
-        "fast",
-        "bold",
-        "notes"
+        "quick",
+        "real"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/mansalva-400.woff2",
-          "bytes": 69492,
+          "file": "/fonts/swanky-and-moo-moo-400.woff2",
+          "bytes": 18388,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     },
     {
-      "id": "permanent-marker",
-      "family": "Permanent Marker",
-      "label": "Chisel Marker Head",
-      "category": "notes",
+      "id": "edu-au-vic-wa-nt-pre",
+      "family": "Edu AU VIC WA NT Pre",
+      "label": "Rounded Study Pen",
+      "category": "neat",
       "cursive": false,
-      "scale": 0.88,
-      "license": "Apache-2.0",
-      "tags": [
-        "marker",
-        "bold",
-        "headings"
-      ],
-      "eager": false,
-      "files": [
-        {
-          "weight": "400",
-          "file": "/fonts/permanent-marker-400.woff2",
-          "bytes": 29564,
-          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-        }
-      ]
-    },
-    {
-      "id": "great-vibes",
-      "family": "Great Vibes",
-      "label": "Formal Invitation",
-      "category": "calligraphy",
-      "cursive": true,
-      "scale": 1.18,
+      "scale": 0.98,
       "license": "SIL OFL 1.1",
       "tags": [
-        "calligraphy",
-        "formal",
-        "connected"
+        "neat",
+        "student",
+        "natural"
       ],
       "eager": false,
       "files": [
         {
           "weight": "400",
-          "file": "/fonts/great-vibes-400.woff2",
-          "bytes": 42800,
+          "file": "/fonts/edu-au-vic-wa-nt-pre-400.woff2",
+          "bytes": 112120,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+          "weight": "500",
+          "file": "/fonts/edu-au-vic-wa-nt-pre-500.woff2",
+          "bytes": 112120,
+          "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+      ]
+    },
+    {
+      "id": "twinkle-star",
+      "family": "Twinkle Star",
+      "label": "Gentle Diary Hand",
+      "category": "relaxed",
+      "cursive": true,
+      "scale": 1.06,
+      "license": "SIL OFL 1.1",
+      "tags": [
+        "diary",
+        "gentle",
+        "relaxed"
+      ],
+      "eager": false,
+      "files": [
+        {
+          "weight": "400",
+          "file": "/fonts/twinkle-star-400.woff2",
+          "bytes": 38428,
           "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
         }
       ]
     }
   ],
-  "totalHandwritingCount": 56,
-  "totalBytes": 2301128
+  "totalHandwritingCount": 54,
+  "totalBytes": 2809080
 }

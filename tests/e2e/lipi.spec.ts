@@ -17,8 +17,15 @@ test('desktop complete workflow, themes, JSON diagram, corrections, save/reload 
   await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
   await page.waitForTimeout(900);
 
-  // Desktop Dark Theme Screenshot
+  // Desktop Dark Theme Screenshot (default blank white page + real handwriting)
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-dark.png'), fullPage: false });
+
+  // Open AI Guide (simplified Diagram JSON Importer) and capture screenshot
+  await page.getByRole('button', { name: 'AI Guide' }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-ai-guide.png') });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
 
   // Verify no horizontal overflow
   const overflowDesktop = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);

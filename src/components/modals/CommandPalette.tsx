@@ -36,7 +36,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSaveNow }) => 
       { id: 'save', label: 'Save Project Locally', hint: 'Ctrl+S', run: () => onSaveNow() },
       { id: 'export', label: 'Export PDF / PNG / JPG / ZIP / JSON', hint: 'Export', run: () => setActiveModal('export') },
       { id: 'json-diag', label: 'Open JSON Diagram Editor', hint: 'Diagrams', run: () => setActiveModal('jsonDiagram') },
-      { id: 'ai-guide', label: 'Open AI Guide & Copy JSON Schema', hint: 'Schema', run: () => setActiveModal('aiguide') },
+      { id: 'ai-guide', label: 'Import Diagrams via JSON', hint: 'JSON', run: () => setActiveModal('aiguide') },
       { id: 'find', label: 'Find and Replace in Document', hint: 'Editor', run: () => setActiveModal('find') },
       { id: 'fullscreen', label: 'Fullscreen Preview', hint: 'View', run: () => setActiveModal('fullscreenPreview') },
       { id: 'seed', label: 'Regenerate Handwriting Variation', hint: 'Seed', run: () => regenerateSeed() },

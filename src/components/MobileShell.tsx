@@ -8,7 +8,7 @@ interface MobileShellProps {
 }
 
 const STYLE_HUB_ITEMS: Array<{ id: NavSection; label: string; desc: string; icon: React.ComponentType<{ size?: number }> }> = [
-  { id: 'handwriting', label: 'Handwriting & Ink', desc: '56+ fonts, 11 pens, custom upload', icon: PenLine },
+  { id: 'handwriting', label: 'Handwriting & Ink', desc: '54 real pen fonts, 11 pens, upload', icon: PenLine },
   { id: 'paper', label: 'Paper Studio', desc: '30+ papers, sizes, folds & texture', icon: FileText },
   { id: 'humanization', label: 'Humanization & Corrections', desc: 'Realism sliders, word cuts & rewrites', icon: Sparkles },
   { id: 'diagrams', label: 'Diagrams & JSON', desc: 'Circuits, PN junction, SVG, Mermaid', icon: Shapes },

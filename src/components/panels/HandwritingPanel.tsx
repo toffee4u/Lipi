@@ -142,7 +142,7 @@ export const HandwritingPanel: React.FC = () => {
             type="search"
             className="input"
             style={{ paddingLeft: 28 }}
-            placeholder="Search 56+ handwriting styles…"
+            placeholder="Search real handwriting styles…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

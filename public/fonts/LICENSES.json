@@ -1,5 +1,5 @@
 {
-  "note": "All self-hosted fonts are downloaded from Google Fonts under open licenses (SIL Open Font License 1.1 or Apache License 2.0).",
+  "note": "Curated real human-like handwriting fonts (SIL OFL 1.1 / Apache-2.0).",
   "fonts": [
     {
       "family": "Lora",
@@ -35,6 +35,7 @@
       "license": "SIL OFL 1.1",
       "weights": [
         "400",
+        "500",
         "600",
         "700"
       ]
@@ -49,7 +50,16 @@
       ]
     },
     {
-      "family": "Patrick Hand",
+      "family": "Edu AU VIC WA NT Hand",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400",
+        "500",
+        "600"
+      ]
+    },
+    {
+      "family": "Handlee",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
@@ -63,31 +73,55 @@
       ]
     },
     {
-      "family": "Shadows Into Light",
+      "family": "Patrick Hand",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
       ]
     },
     {
-      "family": "Caveat Brush",
+      "family": "Edu SA Beginner",
       "license": "SIL OFL 1.1",
       "weights": [
-        "400"
+        "400",
+        "500",
+        "600"
       ]
     },
     {
-      "family": "Patrick Hand SC",
+      "family": "Edu TAS Beginner",
       "license": "SIL OFL 1.1",
       "weights": [
-        "400"
+        "400",
+        "500",
+        "600"
       ]
     },
     {
-      "family": "Handlee",
+      "family": "Edu VIC WA NT Beginner",
       "license": "SIL OFL 1.1",
       "weights": [
-        "400"
+        "400",
+        "500",
+        "600"
+      ]
+    },
+    {
+      "family": "Edu NSW ACT Foundation",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400",
+        "500",
+        "600"
+      ]
+    },
+    {
+      "family": "Edu QLD Beginner",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400",
+        "500",
+        "600"
       ]
     },
     {
@@ -98,35 +132,7 @@
       ]
     },
     {
-      "family": "Homemade Apple",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Nothing You Could Do",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Covered By Your Grace",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Architects Daughter",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Gloria Hallelujah",
+      "family": "Shadows Into Light",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
@@ -135,13 +141,6 @@
     {
       "family": "Shadows Into Light Two",
       "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Just Another Hand",
-      "license": "Apache-2.0",
       "weights": [
         "400"
       ]
@@ -161,34 +160,6 @@
       ]
     },
     {
-      "family": "Reenie Beanie",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Rock Salt",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Coming Soon",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Schoolbell",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
       "family": "Neucha",
       "license": "SIL OFL 1.1",
       "weights": [
@@ -196,14 +167,52 @@
       ]
     },
     {
-      "family": "Short Stack",
+      "family": "Yomogi",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
       ]
     },
     {
-      "family": "Sue Ellen Francisco",
+      "family": "Klee One",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400",
+        "600"
+      ]
+    },
+    {
+      "family": "Gaegu",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "300",
+        "400",
+        "700"
+      ]
+    },
+    {
+      "family": "Delicious Handrawn",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Mynerve",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Grape Nuts",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Vibur",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
@@ -217,64 +226,21 @@
       ]
     },
     {
-      "family": "Dancing Script",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400",
-        "600"
-      ]
-    },
-    {
-      "family": "Sacramento",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Allura",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Marck Script",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Satisfy",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Parisienne",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Courgette",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Yellowtail",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
       "family": "La Belle Aurore",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Homemade Apple",
+      "license": "Apache-2.0",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Beth Ellen",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"
@@ -288,8 +254,134 @@
       ]
     },
     {
-      "family": "Calligraffitti",
+      "family": "Marck Script",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Square Peg",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Zeyada",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Kristi",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Whisper",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Qwigley",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Meddon",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Moon Dance",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Send Flowers",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Mr De Haviland",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Mrs Saint Delafield",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Reenie Beanie",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Over the Rainbow",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Nothing You Could Do",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Covered By Your Grace",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Just Another Hand",
       "license": "Apache-2.0",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Sue Ellen Francisco",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Annie Use Your Telescope",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Loved by the King",
+      "license": "SIL OFL 1.1",
       "weights": [
         "400"
       ]
@@ -316,117 +408,22 @@
       ]
     },
     {
-      "family": "Edu SA Beginner",
+      "family": "Swanky and Moo Moo",
+      "license": "SIL OFL 1.1",
+      "weights": [
+        "400"
+      ]
+    },
+    {
+      "family": "Edu AU VIC WA NT Pre",
       "license": "SIL OFL 1.1",
       "weights": [
         "400",
-        "600"
+        "500"
       ]
     },
     {
-      "family": "Edu TAS Beginner",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400",
-        "600"
-      ]
-    },
-    {
-      "family": "Edu VIC WA NT Beginner",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400",
-        "600"
-      ]
-    },
-    {
-      "family": "Edu NSW ACT Foundation",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400",
-        "600"
-      ]
-    },
-    {
-      "family": "Dekko",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Mali",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400",
-        "600"
-      ]
-    },
-    {
-      "family": "Itim",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Sriracha",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Pangolin",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Annie Use Your Telescope",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Loved by the King",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Zeyada",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Crafty Girls",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Mansalva",
-      "license": "SIL OFL 1.1",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Permanent Marker",
-      "license": "Apache-2.0",
-      "weights": [
-        "400"
-      ]
-    },
-    {
-      "family": "Great Vibes",
+      "family": "Twinkle Star",
       "license": "SIL OFL 1.1",
       "weights": [
         "400"

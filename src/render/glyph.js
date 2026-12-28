@@ -666,7 +666,9 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
         return (charW * scaleX) + kernJitter;
     }
 
-    if (warpAmt <= 0.05) {
+    // Gentle organic vertical warp: keeps stems smooth like real pen ink (no robotic sawtooth waves)
+    const warpAmtEffective = Math.min(0.45, warpAmt * 0.55);
+    if (warpAmt <= 0.08) {
         ctx.save();
         ctx.translate(x, y + dyBounce);
         if (rotRad) ctx.rotate(rotRad);
@@ -679,30 +681,27 @@ export function drawAllographicChar(ctx, ch, x, y, fontSize, charIndex, opts = {
         );
         ctx.restore();
     } else {
-        // 6-Slice Elastic Micro-Strip Warp on Cached 2x HiDPI Allograph Sprite
-        // (Achieves <35ms/page render speed while deforming ascenders, bowls, and descenders independently)
-        const slices = 6;
+        // Smooth 3-band elastic bend (ascender / midline / descender) avoids jagged sliced stems
+        const slices = 3;
         const sliceH = boxH / slices;
         ctx.save();
         ctx.translate(x, y + dyBounce);
         if (rotRad) ctx.rotate(rotRad);
         ctx.transform(scaleX, 0, Math.tan(dTheta), scaleY, 0, 0);
 
-        // High pen velocity slightly reduces alpha (ballpoint starvation); low velocity deepens ink
-        const speedBoost = Number.isFinite(opts.writingSpeed) ? (0.7 + opts.writingSpeed * 0.6) : 1.0;
-        const starvationFactor = (velocity * speedBoost) > 1.08 ? Math.max(0.76, 1.0 - ((velocity * speedBoost) - 1.08) * (ink.starvation || 0.2)) : 1.0;
+        const speedBoost = Number.isFinite(opts.writingSpeed) ? (0.75 + opts.writingSpeed * 0.5) : 1.0;
+        const starvationFactor = (velocity * speedBoost) > 1.10 ? Math.max(0.80, 1.0 - ((velocity * speedBoost) - 1.10) * (ink.starvation || 0.18)) : 1.0;
         ctx.globalAlpha = Math.min(1, (ink.alpha || 0.94) * pressure * starvationFactor * alphaJitter);
         ctx.imageSmoothingEnabled = true;
 
-        const phase = h1 * Math.PI * 2 + allograph.variantId * 1.1;
+        const phase = h1 * Math.PI * 2 + allograph.variantId * 0.9;
         for (let s = 0; s < slices; s++) {
             const sy = s * sliceH;
-            const waveShift = Math.sin((s / slices) * Math.PI * 2 + phase) * 1.22 * warpAmt;
-            const dyStretch = (h2 - 0.5) * 0.52 * warpAmt * (s - slices / 2);
+            const waveShift = Math.sin((s / slices) * Math.PI + phase) * 0.42 * warpAmtEffective;
             ctx.drawImage(
                 tile,
                 0, sy * HI_DPI, boxW * HI_DPI, sliceH * HI_DPI,
-                -pad + waveShift, sy - baseLineOffset + dyStretch, boxW, sliceH
+                -pad + waveShift, sy - baseLineOffset, boxW, sliceH
             );
         }
         ctx.restore();

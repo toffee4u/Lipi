@@ -75,23 +75,20 @@ export const HANDWRITING_FONTS: FontCatalogEntry[] = (fontsCatalog.handwritingFo
 export const FONT_CATEGORIES = [
   { id: 'all', label: 'All Styles' },
   { id: 'neat', label: 'Neat & Student' },
-  { id: 'everyday', label: 'Everyday' },
-  { id: 'fast', label: 'Fast Notes' },
-  { id: 'messy', label: 'Slightly Messy' },
+  { id: 'everyday', label: 'Everyday Pen' },
   { id: 'cursive', label: 'Cursive' },
   { id: 'semi-cursive', label: 'Semi-Cursive' },
-  { id: 'technical', label: 'Technical' },
-  { id: 'compact', label: 'Compact' },
-  { id: 'rounded', label: 'Rounded' },
-  { id: 'upright', label: 'Upright' },
-  { id: 'slanted', label: 'Slanted' },
+  { id: 'fast', label: 'Fast Notes' },
+  { id: 'messy', label: 'Messy / Hurried' },
   { id: 'relaxed', label: 'Relaxed' },
-  { id: 'notes', label: 'Professional Notes' },
-  { id: 'calligraphy', label: 'Calligraphy' },
+  { id: 'compact', label: 'Compact' },
+  { id: 'slanted', label: 'Slanted' },
+  { id: 'upright', label: 'Upright' },
+  { id: 'notes', label: 'Study Notes' },
   { id: 'custom', label: 'Custom Uploads' },
 ];
 
-const loadedFonts = new Set<string>(['Caveat', 'Kalam', 'Patrick Hand', 'Indie Flower', 'Shadows Into Light']);
+const loadedFonts = new Set<string>(['Caveat', 'Kalam', 'Edu AU VIC WA NT Hand', 'Handlee', 'Indie Flower']);
 const loadingPromises = new Map<string, Promise<boolean>>();
 const customFonts: FontCatalogEntry[] = [];
 

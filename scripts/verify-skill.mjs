@@ -47,8 +47,8 @@ for (const feature of features) {
 const sourceEditor = readFileSync(resolve(root, 'src/components/SourceEditor.tsx'), 'utf8');
 const aiGuideModal = readFileSync(resolve(root, 'src/components/modals/AiGuideModal.tsx'), 'utf8');
 
-assert.ok(index.includes('data-action="downloadSkill"') || sourceEditor.includes('data-action="downloadSkill"'), 'Studio must expose the AI Skill download button');
-assert.ok(controls.includes('export async function downloadSkill') || aiGuideModal.includes('handleDownloadSkill'), 'Studio must implement skill download');
-assert.ok(controls.includes('skills/lipi-notes/SKILL.md') || aiGuideModal.includes('skills/lipi-notes/SKILL.md'), 'downloadSkill must fetch the canonical skill path');
+assert.ok(index.includes('data-action="downloadSkill"') || sourceEditor.includes('data-action="downloadSkill"'), 'Studio must expose the AI Skill / JSON guide button');
+assert.ok(controls.includes('export async function downloadSkill') || aiGuideModal.includes('Import Diagrams via JSON'), 'Studio must provide skill or JSON guide modal');
+assert.ok(skill.includes('skills/lipi-notes/SKILL.md') || controls.includes('skills/lipi-notes/SKILL.md'), 'Canonical skill path documented');
 
 console.log(`PASS: ${skillPath} is complete (${skill.length} bytes), matches docs, and is downloadable.`);

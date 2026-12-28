@@ -54,10 +54,14 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
     expect(arch.variants[0]).toBe('Handlee');
   });
 
-  it('bundles at least 50 distinct self-hosted handwriting fonts on disk', () => {
+  it('bundles at least 50 distinct human handwriting fonts and excludes computer/display fonts', () => {
     expect(fontsCatalog.handwritingFonts.length).toBeGreaterThanOrEqual(50);
-    const unique = new Set(fontsCatalog.handwritingFonts.map((f) => f.family));
-    expect(unique.size).toBe(fontsCatalog.handwritingFonts.length);
+    const families = fontsCatalog.handwritingFonts.map((f) => f.family);
+    const unique = new Set(families);
+    expect(unique.size).toBe(families.length);
+    for (const banned of ['Permanent Marker', 'Rock Salt', 'Patrick Hand SC', 'Short Stack', 'Crafty Girls', 'Schoolbell', 'Itim', 'Architects Daughter', 'Allura', 'Great Vibes', 'Dancing Script']) {
+      expect(families).not.toContain(banned);
+    }
     for (const font of fontsCatalog.handwritingFonts) {
       for (const file of font.files) {
         expect(existsSync(resolve(ROOT, 'public', file.file.replace(/^\//, '')))).toBe(true);
