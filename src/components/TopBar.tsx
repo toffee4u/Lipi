@@ -5,7 +5,7 @@ import {
   Redo2,
   Eye,
   Download,
-  SlidersHorizontal,
+  Settings,
   Sun,
   Moon,
   Monitor,
@@ -35,7 +35,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
     setSettingsOpen,
     setEditMode,
     editMode,
-    setMobileSheet,
   } = useLipiStore();
 
   const cycleTheme = () => {
@@ -52,15 +51,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
 
   return (
     <header className="lipi-topbar" role="banner">
-      {/* Subtle flat botanical line-art accent on desktop — zero glow, zero gradient */}
-      <svg className="lipi-botanical-vine" viewBox="0 0 180 52" fill="none" aria-hidden="true">
-        <path d="M-4 38 C32 28, 62 12, 108 18 C134 21, 152 12, 176 8" stroke="var(--botanical-line)" strokeWidth="1.2" strokeLinecap="round" />
-        <path d="M44 24 C40 14, 48 6, 56 12 C54 19, 48 23, 44 24 Z" stroke="var(--botanical-line)" strokeWidth="1.1" fill="none" />
-        <path d="M88 18 C92 8, 102 6, 106 14 C100 18, 93 19, 88 18 Z" stroke="var(--botanical-line)" strokeWidth="1.1" fill="none" />
-        <path d="M132 16 C138 25, 148 28, 152 20 C146 16, 138 15, 132 16 Z" stroke="var(--botanical-line)" strokeWidth="1.1" fill="none" />
-      </svg>
-
-      {/* Brand + compact workspace chip */}
+      {/* Brand identity: original botanical litchi logo + refined editorial serif wordmark */}
       <div className="lipi-brand">
         <button
           type="button"
@@ -71,21 +62,8 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         >
           <PanelLeft size={16} />
         </button>
-        <img src="/icons/lipi-mark.svg" alt="Lipi" className="lipi-brand-logo" />
+        <img src="/branding/lipi-logo.svg" alt="Lipi" className="lipi-brand-logo" />
         <span className="lipi-wordmark">Lipi</span>
-        <span className="badge hide-mobile" style={{ fontSize: '10px', marginLeft: 2 }}>Studio</span>
-
-        {/* Compact mobile workspace pill (tap to open projects/pages sheet) */}
-        <button
-          type="button"
-          className="lipi-mobile-project-chip show-mobile"
-          onClick={() => setMobileSheet('projects')}
-          title={doc.title}
-          aria-label={`Project: ${doc.title}. Tap to manage projects.`}
-        >
-          <span className={`lipi-save-dot ${saveStatus === 'unsaved' ? 'unsaved' : saveStatus === 'error' ? 'error' : ''}`} />
-          <span className="lipi-mobile-project-name">{doc.title || 'Untitled'}</span>
-        </button>
       </div>
 
       {/* Desktop document title & save pill */}
@@ -109,7 +87,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         </button>
       </div>
 
-      {/* Right actions: Desktop full suite, Mobile ONE refined Kimi-style Settings button */}
+      {/* Right actions: Desktop full controls, Mobile ONLY one refined Kimi-style Settings button */}
       <div className="lipi-topbar-actions">
         <button
           type="button"
@@ -175,7 +153,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
           <ThemeIcon size={15} />
         </button>
 
-        {/* Refined Kimi-inspired top-right Settings button (mobile & desktop) */}
         <button
           type="button"
           className="lipi-settings-trigger"
@@ -183,9 +160,36 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
           aria-label="Open settings"
           title="Settings"
         >
-          <SlidersHorizontal size={17} strokeWidth={1.85} />
+          <Settings size={18} strokeWidth={1.7} />
         </button>
       </div>
+
+      {/* Understated organic botanical curve divider integrated along header base */}
+      <svg
+        className="lipi-header-vine"
+        viewBox="0 0 1200 18"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 11 C190 17, 360 3, 600 10 C840 17, 1020 4, 1200 11"
+          stroke="var(--botanical-line)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+        <path
+          d="M46 12 C40 5, 31 5, 26 10 C33 14, 40 14, 46 12 Z"
+          fill="var(--botanical)"
+          fillOpacity="0.34"
+        />
+        <circle cx="52" cy="14" r="2.0" fill="var(--litchi)" fillOpacity="0.68" />
+        <path
+          d="M1134 8 C1140 14, 1149 15, 1154 10 C1147 6, 1140 6, 1134 8 Z"
+          fill="var(--botanical)"
+          fillOpacity="0.28"
+        />
+      </svg>
     </header>
   );
 };

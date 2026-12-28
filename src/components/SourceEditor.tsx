@@ -3,7 +3,7 @@ import {
   FileUp,
   Undo2,
   Redo2,
-  Search,
+  ListFilter,
   Maximize2,
   Minimize2,
   Heading,
@@ -12,7 +12,7 @@ import {
   SplitSquareHorizontal,
   Package,
   Sparkles,
-  Play,
+  Eye,
   AlertTriangle,
   X,
 } from 'lucide-react';
@@ -40,6 +40,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
     redo,
     past,
     future,
+    enabledPackages,
     setActiveNav,
     setRightPanelOpen,
     setActiveModal,
@@ -161,57 +162,62 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
         style={{ display: 'none' }}
       />
 
-      {/* Main Editor Card */}
+      {/* Primary Botanical Editorial Writing Surface */}
       <section className="lipi-card lipi-editor-card" aria-label="Source text editor">
-        {/* Header — calm and uncluttered on both mobile and desktop */}
-        <div className="lipi-card-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-            <h2 className="lipi-card-title">Your writing</h2>
-            <span className="lipi-editor-count-pill show-mobile">{stats.words}w</span>
+        {/* Heading with circular litchi-leaf botanical writing emblem */}
+        <div className="lipi-card-header lipi-writing-head">
+          <div className="lipi-writing-title-group">
+            <svg className="lipi-writing-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" fill="var(--botanical)" fillOpacity="0.16" stroke="var(--botanical)" strokeOpacity="0.48" strokeWidth="1.1" />
+              <path d="M8 26 C11 32, 18 35, 26 33" stroke="var(--botanical)" strokeWidth="1.15" strokeLinecap="round" />
+              <path d="M11 29 C9 26, 11 22, 15 23 C14 27, 13 29, 11 29 Z" fill="var(--botanical)" fillOpacity="0.52" />
+              <circle cx="29" cy="31" r="2.1" fill="var(--litchi)" fillOpacity="0.82" />
+              <path d="M16.5 23.5 L24.5 15.5 L26.5 17.5 L18.5 25.5 L15.5 26.5 Z" stroke="var(--text-primary)" strokeWidth="1.35" strokeLinejoin="round" />
+              <path d="M22.8 17.2 L24.8 19.2" stroke="var(--text-primary)" strokeWidth="1.15" strokeLinecap="round" />
+            </svg>
+            <h2 className="lipi-card-title lipi-writing-title">Your writing</h2>
           </div>
 
-          <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => fileRef.current?.click()}
-              title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
-            >
-              <FileUp size={13} />
-              <span>Import document</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={() => setActiveModal('find')}
-              title="Find and replace"
-            >
-              <Search size={13} />
-              <span>Editing tools</span>
-            </button>
-          </div>
-
-          {/* Compact Mobile Header Utilities */}
-          <div className="show-mobile lipi-inline-row-sm">
-            <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
-              <Undo2 size={15} />
-            </button>
-            <button type="button" className="btn btn-ghost btn-icon btn-sm" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
-              <Redo2 size={15} />
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-icon btn-sm"
-              onClick={() => setExpanded((v) => !v)}
-              aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-            >
-              {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-icon btn-sm"
+            onClick={() => setExpanded((v) => !v)}
+            title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
+            aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
+          >
+            {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+          </button>
         </div>
 
-        {/* Desktop formatting toolbar (hidden on mobile where quick pill row sits below) */}
-        <div className="lipi-editor-toolbar hide-mobile" role="toolbar" aria-label="Text formatting and insertion">
+        {/* Subtle organic wave divider under Your writing heading */}
+        <svg className="lipi-wave-divider" viewBox="0 0 360 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 7 C52 2, 108 11, 178 6 C248 1, 306 10, 360 5" stroke="var(--border-subtle)" strokeWidth="1.1" />
+        </svg>
+
+        {/* Clean unboxed editorial actions row (mirrors reference calm composition) */}
+        <div className="lipi-editorial-actions" role="toolbar" aria-label="Writing actions">
+          <button
+            type="button"
+            className="lipi-text-action"
+            onClick={() => fileRef.current?.click()}
+            title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
+          >
+            <FileUp size={15} strokeWidth={1.7} />
+            <span>Import document</span>
+          </button>
+          <button
+            type="button"
+            className="lipi-text-action"
+            onClick={() => setActiveModal('find')}
+            title="Find and replace"
+          >
+            <ListFilter size={15} strokeWidth={1.7} />
+            <span>Editing tools</span>
+          </button>
+        </div>
+
+        {/* Desktop formatting micro-bar */}
+        <div className="lipi-editor-toolbar hide-mobile" role="toolbar" aria-label="Text formatting">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => insertAtCaret('\n# Heading\n')} title="Insert heading">
             <Heading size={13} />
             <span>Heading</span>
@@ -224,42 +230,24 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
             <SplitSquareHorizontal size={13} />
             <span>Page break</span>
           </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => setExpanded((v) => !v)}
-            style={{ marginLeft: 'auto' }}
-            title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-            aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-          >
-            {expanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-          </button>
         </div>
 
-        <textarea
-          ref={textareaRef}
-          id="lipiSourceEditor"
-          className="lipi-textarea"
-          value={doc.source}
-          onChange={(e) => setSource(e.target.value)}
-          placeholder="Type or paste your notes here…"
-          spellCheck
-          aria-label="Document source text"
-        />
+        {/* Recessed deep matte writing pad — the visual hero */}
+        <div className="lipi-editor-well">
+          <textarea
+            ref={textareaRef}
+            id="lipiSourceEditor"
+            className="lipi-textarea"
+            value={doc.source}
+            onChange={(e) => setSource(e.target.value)}
+            placeholder="Begin writing your notes here…"
+            spellCheck
+            aria-label="Document source text"
+          />
+        </div>
 
         {stats.unsupported.length > 0 && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '6px 14px',
-              background: 'var(--warning-bg)',
-              color: 'var(--warning)',
-              borderTop: '1px solid var(--border-subtle)',
-              fontSize: 11,
-            }}
-          >
+          <div className="lipi-notice-bar warning">
             <AlertTriangle size={12} />
             <span>Fallback glyph notice: {stats.unsupported.slice(0, 8).join(' ')}</span>
           </div>
@@ -269,9 +257,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           <div className="lipi-symbol-bar" role="status" aria-live="polite">
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
               <Sigma size={12} />
-              <span>
-                Symbols detected ({stats.symbols.slice(0, 5).join(' ')}): pair 1 handwriting font + 1 symbol font
-              </span>
+              <span>Symbols detected ({stats.symbols.slice(0, 5).join(' ')}): pair 1 font + 1 symbol font</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
               {doc.handwriting.useSymbolPairing === false && (
@@ -324,93 +310,71 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </div>
         )}
 
-        {/* Desktop Footer */}
-        <div className="lipi-editor-footer hide-mobile">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span>{stats.chars} chars · {stats.words} words</span>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
-              <Undo2 size={13} /> Undo
+        {/* Quiet status & undo/redo line */}
+        <div className="lipi-editor-meta-row">
+          <span className="lipi-char-count">{stats.chars} characters</span>
+          <div className="lipi-inline-row-md" style={{ display: 'inline-flex' }}>
+            <button type="button" className="lipi-text-action muted" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
+              <Undo2 size={14} />
+              <span>Undo</span>
             </button>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
-              <Redo2 size={13} /> Redo
+            <button type="button" className="lipi-text-action muted" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
+              <Redo2 size={14} />
+              <span>Redo</span>
             </button>
           </div>
+        </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <button type="button" className="btn btn-sm" onClick={() => openPanel('packages')}>
-              <Package size={13} />
+        {/* Calm writing tip */}
+        <p className="lipi-editor-tip show-mobile">
+          Use <code>---PAGE---</code> on its own line for a page break, and <code>~~word~~</code> for a scratch-out.
+        </p>
+
+        {/* Refined supporting module strip */}
+        <div className="lipi-support-box">
+          <div className="lipi-support-status">
+            <Package size={13} style={{ color: 'var(--primary)' }} />
+            <span>{enabledPackages.length} packages active · Local &amp; offline ready</span>
+          </div>
+          <div className="lipi-support-links">
+            <button type="button" className="lipi-text-action" onClick={() => openPanel('packages')}>
+              <Package size={14} />
               <span>Packages</span>
             </button>
             <button
               type="button"
-              className="btn btn-sm"
+              className="lipi-text-action"
               onClick={() => setActiveModal('aiguide')}
               data-action="downloadSkill"
             >
-              <Sparkles size={13} />
+              <Sparkles size={14} />
               <span>AI Guide</span>
             </button>
             <button
               type="button"
-              className="btn btn-primary btn-sm"
+              className="btn btn-primary btn-sm hide-mobile"
+              style={{ marginLeft: 'auto' }}
               onClick={onGeneratePreview}
             >
-              <Play size={12} />
-              <span>Generate Preview</span>
+              <Eye size={13} />
+              <span>Generate preview</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Mobile-only clean stacked controls outside the editor card */}
-      <div className="lipi-mobile-write-controls show-mobile">
-        {/* Quick scrollable pill actions */}
-        <div className="lipi-mobile-chip-strip" role="toolbar" aria-label="Quick writing actions">
-          <button type="button" className="lipi-action-pill" onClick={() => fileRef.current?.click()}>
-            <FileUp size={13} />
-            <span>Import</span>
-          </button>
-          <button type="button" className="lipi-action-pill" onClick={() => setActiveModal('find')}>
-            <Search size={13} />
-            <span>Find</span>
-          </button>
-          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret('\n# Heading\n')}>
-            <Heading size={13} />
-            <span>Heading</span>
-          </button>
-          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret(' ~~wrong~~ ')}>
-            <Strikethrough size={13} />
-            <span>Scratch-out</span>
-          </button>
-          <button type="button" className="lipi-action-pill" onClick={() => insertAtCaret('\n---PAGE---\n')}>
-            <SplitSquareHorizontal size={13} />
-            <span>Page break</span>
-          </button>
-        </div>
-
-        {/* Quiet 2-column support tools */}
-        <div className="lipi-mobile-support-row">
-          <button type="button" className="lipi-support-btn" onClick={() => openPanel('packages')}>
-            <Package size={14} />
-            <span>Packages</span>
-          </button>
-          <button type="button" className="lipi-support-btn" onClick={() => setActiveModal('aiguide')}>
-            <Sparkles size={14} />
-            <span>AI Guide</span>
-          </button>
-        </div>
-
-        {/* Kimi-inspired Full-Width Matte Lavender Primary CTA */}
+      {/* Mobile Centered Pastel Lavender Primary CTA — breathing room above botanical divider */}
+      <div className="lipi-mobile-cta-wrap show-mobile">
         <button
           type="button"
-          className="lipi-mobile-cta"
+          className="lipi-generate-cta"
           onClick={() => {
             onGeneratePreview();
             setMobileTab('preview');
           }}
         >
-          <Play size={15} fill="currentColor" strokeWidth={1.8} />
-          <span>Generate Preview</span>
+          <Eye size={17} strokeWidth={1.8} />
+          <span>Generate preview</span>
         </button>
       </div>
     </div>

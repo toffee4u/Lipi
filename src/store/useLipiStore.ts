@@ -97,7 +97,7 @@ export function createInitialDocument(): LipiDocument {
       bleeding: 0.02,
     },
     paper: {
-      presetId: 'real_notebook_white',
+      presetId: 'classic_white_photo',
       sizeId: 'a4',
       orientation: 'portrait',
       showPageNumbers: false,
@@ -178,6 +178,8 @@ interface LipiState {
   performanceMode: boolean;
   inspectVariance: boolean;
   customPaperDataUrl: string | null;
+  customBgDataUrl: string | null;
+  compareRawPaper: boolean;
   livePreview: boolean;
   renderNonce: number;
 
@@ -188,6 +190,7 @@ interface LipiState {
   favoriteTemplates: string[];
   customTemplates: Array<{ id: string; title: string; content: string; fontFamily: string; paperId: string; inkKey: string }>;
   customPaperPresets: Array<{ id: string; name: string; bgColor: string; lineColor: string; marginColor: string; lineSpacing: number }>;
+  customRealismPresets: Array<{ id: string; name: string; paperId: string; effects: Record<string, string | number | boolean> }>;
 
   // Actions
   setTheme: (theme: ThemeMode) => void;
@@ -217,6 +220,8 @@ interface LipiState {
   setPerformanceMode: (on: boolean) => void;
   setInspectVariance: (on: boolean) => void;
   setCustomPaperDataUrl: (url: string | null) => void;
+  setCustomBgDataUrl: (url: string | null) => void;
+  setCompareRawPaper: (on: boolean) => void;
   setLivePreview: (on: boolean) => void;
   triggerRender: () => void;
 
@@ -266,6 +271,7 @@ interface LipiState {
   toggleFavoriteTemplate: (id: string) => void;
   saveCustomTemplate: (tpl: { title: string; content: string }) => void;
   saveCustomPaperPreset: (preset: { name: string; bgColor: string; lineColor: string; marginColor: string; lineSpacing: number }) => void;
+  saveCustomRealismPreset: (preset: { name: string; paperId: string; effects: Record<string, string | number | boolean> }) => void;
 }
 
 function resolveSystemTheme(mode: ThemeMode): 'dark' | 'light' {
@@ -322,6 +328,8 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   performanceMode: readLocalPref<boolean>('lipi-perf-mode', false),
   inspectVariance: false,
   customPaperDataUrl: null,
+  customBgDataUrl: null,
+  compareRawPaper: false,
   livePreview: true,
   renderNonce: 0,
 
@@ -331,6 +339,7 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   favoriteTemplates: readLocalPref<string[]>('lipi-fav-templates', []),
   customTemplates: readLocalPref('lipi-custom-templates', []),
   customPaperPresets: readLocalPref('lipi-custom-papers', []),
+  customRealismPresets: readLocalPref('lipi-custom-realism', []),
 
   setTheme: (theme) => {
     const resolvedTheme = resolveSystemTheme(theme);
@@ -376,6 +385,8 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   },
   setInspectVariance: (inspectVariance) => set({ inspectVariance }),
   setCustomPaperDataUrl: (customPaperDataUrl) => set({ customPaperDataUrl }),
+  setCustomBgDataUrl: (customBgDataUrl) => set({ customBgDataUrl }),
+  setCompareRawPaper: (compareRawPaper) => set({ compareRawPaper }),
   setLivePreview: (livePreview) => set({ livePreview }),
   triggerRender: () => set((s) => ({ renderNonce: s.renderNonce + 1 })),
 
@@ -762,5 +773,13 @@ export const useLipiStore = create<LipiState>((set, get) => ({
       const customPaperPresets = [entry, ...s.customPaperPresets];
       writeLocalPref('lipi-custom-papers', customPaperPresets);
       return { customPaperPresets };
+    }),
+
+  saveCustomRealismPreset: (preset) =>
+    set((s) => {
+      const entry = { ...preset, id: `custom-realism-${Date.now()}` };
+      const customRealismPresets = [entry, ...s.customRealismPresets];
+      writeLocalPref('lipi-custom-realism', customRealismPresets);
+      return { customRealismPresets };
     }),
 }));

@@ -5,9 +5,13 @@ import { INK_PROFILES, HUMANIZATION_PRESETS, resolveAllographArchetype } from '.
 import { NoiseEngine } from '../../src/core/noise.js';
 import {
   BACKGROUND_FRAME_PRESETS,
+  CAMERA_PRESETS,
   DEFAULT_PAPER_EFFECTS,
+  LIGHTING_PRESETS,
   PAPER_PRESETS,
+  PHOTO_PAPER_PRESETS,
   PHYSICAL_PAGE_SIZES,
+  REALISM_PRESETS,
   computeExportPixels,
 } from '../../src/engines/paper-engine/presets.js';
 import { CORRECTION_STYLES, selectAutoCorrectionStyle } from '../../src/engines/correction-engine/index.js';
@@ -136,18 +140,49 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
 });
 
 describe('Lipi Paper Studio & Export Dimensions', () => {
-  it('provides at least 30 distinct paper presets, real notebook whites, and disabled-by-default surface frames', () => {
-    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(34);
+  it('provides 7 real 2K photorealistic papers, 8 backgrounds, 10 lighting modes, 6 camera presets, and 10 realism presets', () => {
+    expect(PHOTO_PAPER_PRESETS).toHaveLength(7);
+    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(41);
     const ids = new Set(PAPER_PRESETS.map((p) => p.id));
     expect(ids.size).toBe(PAPER_PRESETS.length);
-    expect(ids.has('real_notebook_white')).toBe(true);
-    expect(ids.has('real_bright_copy')).toBe(true);
-    expect(ids.has('real_cotton_white')).toBe(true);
-    expect(BACKGROUND_FRAME_PRESETS.map((b) => b.id)).toEqual(['indian_bed', 'study_table', 'laptop_table']);
+    expect(ids.has('classic_white_photo')).toBe(true);
+    expect(ids.has('white_ruled_photo')).toBe(true);
+    expect(ids.has('premium_blank_photo')).toBe(true);
+    expect(ids.has('slightly_used_photo')).toBe(true);
+    expect(ids.has('math_graph_photo')).toBe(true);
+    expect(ids.has('off_white_photo')).toBe(true);
+    expect(ids.has('notebook_register_photo')).toBe(true);
+
+    for (const p of PHOTO_PAPER_PRESETS) {
+      expect(existsSync(resolve(ROOT, 'public', p.textureUrl.replace(/^\//, '')))).toBe(true);
+      expect(existsSync(resolve(ROOT, 'public', p.thumbUrl.replace(/^\//, '')))).toBe(true);
+    }
+
+    expect(BACKGROUND_FRAME_PRESETS).toHaveLength(8);
+    for (const bg of BACKGROUND_FRAME_PRESETS) {
+      if (bg.textureUrl) expect(existsSync(resolve(ROOT, 'public', bg.textureUrl.replace(/^\//, '')))).toBe(true);
+      if (bg.thumbUrl) expect(existsSync(resolve(ROOT, 'public', bg.thumbUrl.replace(/^\//, '')))).toBe(true);
+    }
+
+    expect(LIGHTING_PRESETS).toHaveLength(10);
+    expect(CAMERA_PRESETS).toHaveLength(6);
+    expect(REALISM_PRESETS).toHaveLength(10);
     expect(DEFAULT_PAPER_EFFECTS.bgFrameEnabled).toBe(false);
     expect(DEFAULT_PAPER_EFFECTS.minorFold).toBeGreaterThan(0);
     expect(DEFAULT_PAPER_EFFECTS.shadowEffect).toBeGreaterThan(0);
-    expect(DEFAULT_PAPER_EFFECTS.cameraCapture).toBeGreaterThan(0);
+    expect(DEFAULT_PAPER_EFFECTS.cameraEnabled).toBe(true);
+
+    for (const svgName of [
+      'lipi-logo.svg',
+      'litchi-branch.svg',
+      'litchi-leaf.svg',
+      'botanical-header-divider.svg',
+      'botanical-navigation-divider.svg',
+      'botanical-writing-icon.svg',
+      'botanical-empty-state.svg',
+    ]) {
+      expect(existsSync(resolve(ROOT, 'public/branding', svgName))).toBe(true);
+    }
   });
 
   it('computes accurate physical pixels for A4 at 150, 300, and 600 DPI', () => {
@@ -256,14 +291,15 @@ describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
     }
   });
 
-  it('enforces refined glassmorphic controls without text-shadow gimmicks', () => {
+  it('enforces strict matte design rules (zero backdrop-filter, zero text-shadow, zero UI gradients)', () => {
     const tokens = readFileSync(resolve(ROOT, 'src/styles/tokens.css'), 'utf8');
     const appCss = readFileSync(resolve(ROOT, 'src/styles/app.css'), 'utf8');
     const combined = tokens + '\n' + appCss;
 
-    expect(combined).toMatch(/backdrop-filter\s*:/i);
+    expect(combined).not.toMatch(/backdrop-filter\s*:/i);
     expect(combined).not.toMatch(/text-shadow\s*:/i);
-    expect(tokens).toContain('--glass-blur');
-    expect(tokens).toContain('--glass-primary-bg');
+    expect(combined).not.toMatch(/linear-gradient\s*\(/i);
+    expect(combined).not.toMatch(/radial-gradient\s*\(/i);
+    expect(combined).not.toMatch(/conic-gradient\s*\(/i);
   });
 });

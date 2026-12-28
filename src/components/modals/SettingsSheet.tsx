@@ -98,7 +98,7 @@ export const SettingsSheet: React.FC = () => {
                 ))}
               </div>
               <p className="lipi-settings-hint">
-                Refined stationery palette with subtle frosted-glass controls — zero neon, zero text glow.
+                Botanical editorial matte stationery palette — zero neon, zero glow, zero glass effects.
               </p>
             </div>
           </div>
@@ -228,7 +228,7 @@ export const SettingsSheet: React.FC = () => {
           </div>
 
           <div className="lipi-settings-about">
-            <img src="/icons/lipi-mark.svg" alt="" width={28} height={28} />
+            <img src="/branding/lipi-logo.svg" alt="Lipi" width={32} height={32} />
             <div>
               <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: 14, color: 'var(--text-primary)' }}>
                 Lipi — Make Digital Feel Human.

@@ -27,6 +27,7 @@ import {
 import { useLipiStore, type CanvasTool } from '../store/useLipiStore';
 import { renderLipiDocument, clearRenderCaches } from '../engines/rendering-engine/bridge';
 import { ensureFontLoaded } from '../engines/handwriting-engine/provider';
+import { subscribeTextureLoad } from '../engines/paper-engine/textures';
 import type { LipiCanvasObject } from '../schemas/documentSchema';
 
 interface PreviewCanvasProps {
@@ -80,6 +81,8 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
     inspectVariance,
     setInspectVariance,
     customPaperDataUrl,
+    customBgDataUrl,
+    compareRawPaper,
     livePreview,
     renderNonce,
     addPage,
@@ -93,6 +96,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
   const wellRef = useRef<HTMLDivElement>(null);
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const customPaperImgRef = useRef<HTMLImageElement | null>(null);
+  const customBgImgRef = useRef<HTMLImageElement | null>(null);
   const [pageDims, setPageDims] = useState<{ w: number; h: number; pad: number }>({ w: 820, h: 1100, pad: 0 });
   const [thumbs, setThumbs] = useState<string[]>([]);
   const [fontReadyTick, setFontReadyTick] = useState(0);
@@ -133,8 +137,12 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
         }
       });
     }
+    const unsubTex = subscribeTextureLoad(() => {
+      if (alive) setFontReadyTick((n) => n + 1);
+    });
     return () => {
       alive = false;
+      unsubTex();
     };
   }, [doc.handwriting.fontFamily]);
 
@@ -152,6 +160,20 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
     img.src = customPaperDataUrl;
   }, [customPaperDataUrl]);
 
+  // Custom background image preload
+  useEffect(() => {
+    if (!customBgDataUrl) {
+      customBgImgRef.current = null;
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      customBgImgRef.current = img;
+      setFontReadyTick((n) => n + 1);
+    };
+    img.src = customBgDataUrl;
+  }, [customBgDataUrl]);
+
   // Core debounced deterministic render pass
   useEffect(() => {
     if (!livePreview && renderNonce === 0) return;
@@ -166,6 +188,8 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
         existingCanvases: canvasesRef.current,
         imageCache: imageCacheRef.current,
         customPaperImage: customPaperImgRef.current,
+        customBgImage: customBgImgRef.current,
+        compareRawPaper,
       });
 
       canvasesRef.current = out.pages.map((p) => p.canvas);
@@ -209,7 +233,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc, resolvedTheme, activePageIndex, inspectVariance, performanceMode, renderNonce, fontReadyTick, showThumbnails]);
+  }, [doc, resolvedTheme, activePageIndex, inspectVariance, performanceMode, renderNonce, fontReadyTick, showThumbnails, compareRawPaper]);
 
   const toPageCoords = (clientX: number, clientY: number) => {
     const rect = pageWrapRef.current?.getBoundingClientRect();

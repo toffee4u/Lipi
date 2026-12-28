@@ -23,7 +23,7 @@ export const SettingsPanel: React.FC = () => {
           ))}
         </div>
         <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
-          Refined stationery palette with subtle frosted-glass controls — zero neon, zero text glow.
+          Botanical editorial matte stationery palette — zero neon, zero glow, zero glass effects.
         </p>
       </div>
 

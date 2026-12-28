@@ -11,7 +11,13 @@ import { HI_DPI, INK_PROFILES } from '../../core/config.js';
 import { noise } from '../../core/noise.js';
 import { setHandSeed, setInkKey } from '../../core/state.js';
 import { drawHandwrittenWord } from '../../render/glyph.js';
-import { drawPaperBackground, drawColumnDividers, drawSurfaceBorderFrame, applyCameraLightingAndSpine } from '../../render/paper.js';
+import {
+  drawPaperBackground,
+  drawColumnDividers,
+  drawSurfaceBorderFrame,
+  applyCameraLightingAndSpine,
+  applyCameraPostProcess,
+} from '../../render/paper.js';
 import { parseLatexToAST } from '../../render/math/parser.js';
 import { measureMathAST } from '../../render/math/measure.js';
 import { renderMathAST } from '../../render/math/renderer.js';
@@ -306,6 +312,8 @@ export function renderLipiDocument(
     existingCanvases?: HTMLCanvasElement[];
     imageCache?: Map<string, HTMLImageElement>;
     customPaperImage?: HTMLImageElement | null;
+    customBgImage?: HTMLImageElement | null;
+    compareRawPaper?: boolean;
     forceRealisticEffects?: boolean;
     renderObjects?: boolean;
   } = {}
@@ -400,6 +408,8 @@ export function renderLipiDocument(
     inspectVariance: Boolean(opts.inspectVariance),
     uiTheme: opts.uiTheme || 'dark',
     customPaperImage: opts.customPaperImage || null,
+    customBgImage: opts.customBgImage || null,
+    compareRawPaper: Boolean(opts.compareRawPaper),
     _forceRealistic: Boolean(opts.forceRealisticEffects),
   };
 
@@ -414,35 +424,51 @@ export function renderLipiDocument(
     return { left, right: left + colW, width: colW };
   };
 
-  const framePad = doc.paperEffects?.bgFrameEnabled
-    ? Math.max(14, Math.min(64, Number(doc.paperEffects.bgFrameSize ?? 28)))
+  const framePad = !opts.compareRawPaper && doc.paperEffects?.bgFrameEnabled
+    ? Math.max(14, Math.min(84, Number(doc.paperEffects.bgFrameSize ?? 32)))
     : 0;
   const frameType = String(doc.paperEffects?.bgFrameType || 'indian_bed');
   const totalW = W + framePad * 2;
   const totalH = H + framePad * 2;
 
-  const surfaces: Array<{ canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; rc: ReturnType<typeof rough.canvas> }> = [];
+  const surfaces: Array<{
+    baseCanvas: HTMLCanvasElement;
+    baseCtx: CanvasRenderingContext2D;
+    canvas: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+    rc: ReturnType<typeof rough.canvas>;
+  }> = [];
+
   const createSurface = (pageIdx: number) => {
-    const cv = opts.existingCanvases?.[pageIdx] || document.createElement('canvas');
-    if (cv.width !== totalW * dpr || cv.height !== totalH * dpr) {
-      cv.width = totalW * dpr;
-      cv.height = totalH * dpr;
+    const baseCanvas = opts.existingCanvases?.[pageIdx] || document.createElement('canvas');
+    if (baseCanvas.width !== totalW * dpr || baseCanvas.height !== totalH * dpr) {
+      baseCanvas.width = totalW * dpr;
+      baseCanvas.height = totalH * dpr;
     }
-    const ctx = cv.getContext('2d')!;
-    ctx.save();
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, totalW, totalH);
+    const baseCtx = baseCanvas.getContext('2d')!;
+    baseCtx.save();
+    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    baseCtx.clearRect(0, 0, totalW, totalH);
     if (framePad > 0) {
-      drawSurfaceBorderFrame(ctx, totalW, totalH, framePad, frameType, doc.handwriting.seed + pageIdx * 1009);
-      ctx.translate(framePad, framePad);
-      ctx.beginPath();
-      ctx.rect(0, 0, W, H);
-      ctx.clip();
+      drawSurfaceBorderFrame(baseCtx, totalW, totalH, framePad, frameType, doc.handwriting.seed + pageIdx * 1009, renderOpts);
+      baseCtx.translate(framePad, framePad);
+      baseCtx.beginPath();
+      baseCtx.rect(0, 0, W, H);
+      baseCtx.clip();
     }
-    drawPaperBackground(ctx, W, H, lineSpacing, topMargin, marginLeft, renderOpts, pageIdx);
-    drawColumnDividers(ctx, W, H, { cols, marginLeft, marginRight, colGap, marginTop: topMargin, marginBottom: H - bottomLimitY }, renderOpts, pageIdx);
-    const rc = rough.canvas(cv);
-    const s = { canvas: cv, ctx, rc };
+    drawPaperBackground(baseCtx, W, H, lineSpacing, topMargin, marginLeft, renderOpts, pageIdx);
+    drawColumnDividers(baseCtx, W, H, { cols, marginLeft, marginRight, colGap, marginTop: topMargin, marginBottom: H - bottomLimitY });
+
+    // Separate transparent ink layer composited physically onto paper fibers with multiply absorption
+    const inkCanvas = document.createElement('canvas');
+    inkCanvas.width = W * dpr;
+    inkCanvas.height = H * dpr;
+    const ctx = inkCanvas.getContext('2d')!;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const rc = rough.canvas(inkCanvas);
+    const s = { baseCanvas, baseCtx, canvas: inkCanvas, ctx, rc };
     surfaces.push(s);
     return s;
   };
@@ -730,8 +756,14 @@ export function renderLipiDocument(
     createSurface(surfaces.length);
   }
 
-  // Render positioned interactive objects (sorted by zIndex) + page numbers + physical paper effects
+  // Composite ink layer onto photorealistic paper substrate with physical fiber absorption,
+  // faint reverse-side bleed-through, pen-pressure impressions, shadows, lighting & camera effects.
   const totalPages = surfaces.length;
+  const eff = doc.paperEffects || {};
+  const bleedOn = Boolean(eff.inkBleedThroughOn && Number(eff.inkBleedThrough || 0) > 0.01);
+  const pressOn = eff.penPressureImpressionsOn !== false && Number(eff.penPressureImpressions || 0) > 0.01;
+  const absorbOn = eff.inkAbsorptionOn !== false;
+
   for (let idx = 0; idx < totalPages; idx++) {
     const s = surfaces[idx];
     if (opts.renderObjects !== false && doc.objects?.length) {
@@ -739,7 +771,7 @@ export function renderLipiDocument(
         .filter((o) => o.pageIndex === idx)
         .sort((a, b) => a.zIndex - b.zIndex);
       for (const obj of pageObjs) {
-        renderLipiCanvasObject(s.ctx, obj, renderOpts.fontFamily, renderOpts.customInkColor, opts.imageCache, doc.paper.bgColor || paperPreset.bg || '#fcfaf2');
+        renderLipiCanvasObject(s.ctx, obj, renderOpts.fontFamily, renderOpts.customInkColor, opts.imageCache, doc.paper.bgColor || paperPreset.bg || '#f5f5f3');
       }
     }
 
@@ -747,12 +779,44 @@ export function renderLipiDocument(
       drawHandwrittenWord(s.ctx, `Pg. ${idx + 1}/${totalPages}`, W - 118, 52, 17, { count: 9000 + idx * 37 }, renderOpts, false);
     }
 
-    applyCameraLightingAndSpine(s.ctx, W, H, renderOpts, idx);
-    s.ctx.restore();
+    // 1. Optional faint mirrored reverse-side ink bleed-through
+    if (bleedOn) {
+      s.baseCtx.save();
+      s.baseCtx.globalAlpha = Math.min(0.085, Number(eff.inkBleedThrough) * 0.09);
+      s.baseCtx.translate(W, 0);
+      s.baseCtx.scale(-1, 1);
+      s.baseCtx.drawImage(s.canvas, 0, 0, W, H);
+      s.baseCtx.restore();
+    }
+
+    // 2. Optional ultra-subtle pen-pressure paper groove highlight/shadow offset
+    if (pressOn) {
+      s.baseCtx.save();
+      s.baseCtx.globalAlpha = Math.min(0.16, Number(eff.penPressureImpressions) * 0.28);
+      s.baseCtx.drawImage(s.canvas, 0.7, 0.9, W, H);
+      s.baseCtx.restore();
+    }
+
+    // 3. Composite handwriting + equations + diagrams physically onto paper fibers
+    s.baseCtx.save();
+    if (absorbOn) {
+      s.baseCtx.globalCompositeOperation = 'multiply';
+    }
+    s.baseCtx.drawImage(s.canvas, 0, 0, W, H);
+    s.baseCtx.restore();
+
+    // 4. Physical paper effects, shadows & lighting
+    applyCameraLightingAndSpine(s.baseCtx, W, H, renderOpts, idx);
+    s.baseCtx.restore();
+
+    // 5. Optional smartphone camera post-processing (subtle tilt, sensor noise, vignette)
+    if (!opts.compareRawPaper && eff.cameraEnabled !== false) {
+      applyCameraPostProcess(s.baseCanvas, eff, doc.handwriting.seed + idx * 1009);
+    }
   }
 
   return {
-    pages: surfaces.map((s, idx) => ({ pageIndex: idx, width: totalW, height: totalH, framePad, canvas: s.canvas })),
+    pages: surfaces.map((s, idx) => ({ pageIndex: idx, width: totalW, height: totalH, framePad, canvas: s.baseCanvas })),
     pageCount: totalPages,
     glyphCount: charCounterRef.count - 1,
     wordCount,

@@ -1,102 +1,88 @@
 /* ==========================================================================
-   Lipi Design System — Strict Matte Tokens (Zero Neon, Zero Glow, Zero Glass)
-   Calm stationery aesthetics + Kimi-inspired rounded button & sheet geometry.
+   Lipi Botanical Editorial Design System — Strict Warm Matte Tokens
+   ZERO neon, ZERO glow, ZERO glassmorphism, ZERO backdrop-filter, ZERO UI gradients.
+   Inspired by understated botanical stationery & warm graphite/ivory surfaces.
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  /* Core Surfaces — Soft Charcoal Matte */
-  --bg-app: #242329;
-  --bg-secondary: #2B2A30;
-  --bg-surface: #323137;
-  --bg-elevated: #3A383F;
-  --bg-input: #29282D;
-  --bg-canvas-well: #1E1D22;
-  --border: #4A4850;
-  --border-subtle: #3D3B43;
-  --border-strong: #5E5B65;
+  /* Core Surfaces — Soft Warm Graphite (monochrome matte, no heavy purple wash) */
+  --bg-app: #303034;
+  --bg-secondary: #343438;
+  --bg-surface: #39393D;
+  --bg-elevated: #424247;
+  --bg-input: #28282B;
+  --bg-canvas-well: #232326;
+  --bg-nav: #333337;
+  --border: #4D4D53;
+  --border-subtle: #424248;
+  --border-strong: #626269;
 
-  /* Brand & Accents — Restrained Pastel Lavender + Litchi Pink */
-  --primary: #C5B5E8;
-  --primary-hover: #B6A5DA;
-  --primary-pressed: #A895D0;
-  --primary-ink: #242329;
-  --litchi: #DCA0B0;
-  --litchi-muted: #B67D8D;
-  --botanical: #8CA88E;
-  --botanical-line: #49464F;
+  /* Botanical Editorial Accents */
+  --primary: #C8BBF2;
+  --primary-hover: #BBAEE8;
+  --primary-pressed: #AD9FE0;
+  --primary-ink: #24222A;
+  --litchi: #E7A0B5;
+  --litchi-muted: #B87B8D;
+  --botanical: #8D9C80;
+  --botanical-line: #525258;
 
-  /* Typography Ink */
-  --text-primary: #F2EFE8;
-  --text-secondary: #C1BDC6;
-  --text-muted: #9C98A2;
-  --selection-bg: #454051;
-  --selection-text: #F2EFE8;
+  /* Typography Ink — Warm Cream-Ivory */
+  --text-primary: #F2EFE5;
+  --text-secondary: #C8C4C9;
+  --text-muted: #A19EA6;
+  --selection-bg: #46434F;
+  --selection-text: #F2EFE5;
 
   /* Semantic Status */
-  --success: #91B39B;
-  --success-bg: #2A352D;
-  --warning: #D4B47D;
-  --warning-bg: #363026;
-  --error: #D88D8D;
-  --error-bg: #3A2A2B;
+  --success: #93B59B;
+  --success-bg: #2D362F;
+  --warning: #D6B782;
+  --warning-bg: #393228;
+  --error: #DA8F8F;
+  --error-bg: #3D2D2E;
 
-  /* Focus ring — accessible, matte solid outline, no glow */
-  --focus-ring: #C5B5E8;
-  --accent-icon: #C5B5E8;
+  /* Accessible focus & active iconography */
+  --focus-ring: #C8BBF2;
+  --accent-icon: #C8BBF2;
 
-  /* Subtle frosted stationery glassmorphism tokens (zero neon, zero text-shadow) */
-  --glass-bg: rgba(58, 55, 67, 0.58);
-  --glass-bg-hover: rgba(74, 70, 86, 0.68);
-  --glass-bg-active: rgba(197, 181, 232, 0.22);
-  --glass-input-bg: rgba(34, 32, 41, 0.56);
-  --glass-border: rgba(242, 239, 232, 0.14);
-  --glass-border-strong: rgba(242, 239, 232, 0.26);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  --glass-shadow: 0 4px 14px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(12px) saturate(135%);
-  --glass-primary-bg: linear-gradient(180deg, rgba(214, 200, 244, 0.96) 0%, rgba(182, 165, 218, 0.94) 100%);
-  --glass-primary-hover: linear-gradient(180deg, rgba(224, 212, 248, 0.98) 0%, rgba(194, 178, 228, 0.96) 100%);
-  --glass-primary-shadow: 0 4px 14px rgba(197, 181, 232, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  --glass-focus-ring: 0 0 0 3px rgba(197, 181, 232, 0.24);
-  --glass-track: rgba(242, 239, 232, 0.14);
-  --glass-thumb: linear-gradient(180deg, #F5F2FB 0%, #D3C6EE 100%);
-
-  /* Subtle flat elevation for overlays/paper sheets ONLY (never luminous glow) */
+  /* Subtle flat elevation for physical paper sheets / modals only (no glow) */
   --sheet-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
-  --overlay-scrim: rgba(20, 19, 24, 0.62);
-  --modal-shadow: 0 16px 38px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --control-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --overlay-scrim: rgba(20, 19, 23, 0.72);
+  --modal-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 [data-theme="light"] {
-  /* Core Surfaces — Warm Stationery Ivory & Parchment */
-  --bg-app: #F5F3EF;
-  --bg-secondary: #EEEBE6;
-  --bg-surface: #FCFAF7;
+  /* Core Surfaces — Warm Ivory Stationery & Parchment */
+  --bg-app: #F3F0E9;
+  --bg-secondary: #EFEBE3;
+  --bg-surface: #FAF7F1;
   --bg-elevated: #FFFFFF;
-  --bg-input: #F8F6F2;
-  --bg-canvas-well: #E8E4DD;
-  --border: #DDD8D2;
-  --border-subtle: #E6E2DC;
-  --border-strong: #C6C0B8;
+  --bg-input: #FFFDF9;
+  --bg-canvas-well: #E7E2D9;
+  --bg-nav: #F0ECE4;
+  --border: #DCD7CF;
+  --border-subtle: #E5E0D8;
+  --border-strong: #C5BEB4;
 
-  /* Brand & Accents */
-  --primary: #D4C8EB;
-  --primary-hover: #C7B8E3;
-  --primary-pressed: #BAABD8;
-  --primary-ink: #2B2632;
-  --litchi: #DCA4B2;
-  --litchi-muted: #AD6D7E;
-  --botanical: #6D8C70;
-  --botanical-line: #D4CFC8;
+  /* Botanical Editorial Accents */
+  --primary: #D5C8EF;
+  --primary-hover: #C8B9E5;
+  --primary-pressed: #BBABDA;
+  --primary-ink: #2A2533;
+  --litchi: #DFA0B1;
+  --litchi-muted: #A96778;
+  --botanical: #7A8A6A;
+  --botanical-line: #CFC9C0;
 
-  /* Typography Ink */
-  --text-primary: #302D34;
-  --text-secondary: #615D67;
-  --text-muted: #77717D;
-  --selection-bg: #E8E0F3;
-  --selection-text: #302D34;
+  /* Typography Ink — Deep Soft Graphite */
+  --text-primary: #343238;
+  --text-secondary: #625D66;
+  --text-muted: #78727B;
+  --selection-bg: #E7DFF3;
+  --selection-text: #2D2835;
 
   /* Semantic Status */
   --success: #4E7A5A;
@@ -106,29 +92,13 @@
   --error: #A64C4C;
   --error-bg: #F5E6E6;
 
-  --focus-ring: #7C69A8;
-  --accent-icon: #5C498C;
-  /* Subtle frosted stationery glassmorphism tokens (light ivory glass) */
-  --glass-bg: rgba(255, 253, 249, 0.68);
-  --glass-bg-hover: rgba(255, 255, 255, 0.86);
-  --glass-bg-active: rgba(124, 105, 168, 0.14);
-  --glass-input-bg: rgba(248, 246, 242, 0.72);
-  --glass-border: rgba(48, 45, 52, 0.11);
-  --glass-border-strong: rgba(48, 45, 52, 0.22);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  --glass-shadow: 0 4px 12px rgba(48, 45, 52, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --glass-blur: blur(12px) saturate(130%);
-  --glass-primary-bg: linear-gradient(180deg, rgba(224, 214, 246, 0.96) 0%, rgba(196, 180, 226, 0.94) 100%);
-  --glass-primary-hover: linear-gradient(180deg, rgba(232, 224, 250, 0.98) 0%, rgba(206, 192, 234, 0.96) 100%);
-  --glass-primary-shadow: 0 4px 14px rgba(124, 105, 168, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.78);
-  --glass-focus-ring: 0 0 0 3px rgba(124, 105, 168, 0.20);
-  --glass-track: rgba(48, 45, 52, 0.12);
-  --glass-thumb: linear-gradient(180deg, #FFFFFF 0%, #D9CEF0 100%);
+  --focus-ring: #6E5B9A;
+  --accent-icon: #5C4B8C;
 
-  --sheet-shadow: 0 4px 16px rgba(48, 45, 52, 0.14);
-  --overlay-scrim: rgba(48, 45, 52, 0.36);
-  --modal-shadow: 0 14px 36px rgba(48, 45, 52, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.76);
-  --control-shadow: 0 2px 6px rgba(48, 45, 52, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --sheet-shadow: 0 6px 18px rgba(52, 50, 56, 0.14);
+  --overlay-scrim: rgba(44, 41, 48, 0.48);
+  --modal-shadow: 0 12px 28px rgba(52, 50, 56, 0.16);
+  --control-shadow: 0 1px 2px rgba(52, 50, 56, 0.06);
 }
 
 /* Shared Geometry & Typography Tokens */
@@ -139,12 +109,13 @@
 
   --radius-xs: 6px;
   --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-control: 11px;
-  --radius-lg: 12px;
-  --radius-cta: 14px;
-  --radius-xl: 16px;
-  --radius-sheet: 20px;
+  --radius-md: 11px;
+  --radius-control: 12px;
+  --radius-lg: 16px;
+  --radius-card: 22px;
+  --radius-cta: 9999px;
+  --radius-xl: 18px;
+  --radius-sheet: 22px;
   --radius-pill: 9999px;
 
   --space-1: 4px;
@@ -154,7 +125,7 @@
   --space-5: 20px;
   --space-6: 24px;
 
-  --topbar-h: 54px;
+  --topbar-h: 58px;
   --statusbar-h: 34px;
   --bottomnav-h: 64px;
   --transition-fast: 140ms ease;

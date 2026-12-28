@@ -8,7 +8,7 @@ import {
   Sparkles,
   FolderOpen,
   ChevronRight,
-  SlidersHorizontal,
+  Settings,
 } from 'lucide-react';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 import { INK_PROFILES, HUMANIZATION_PRESETS } from '../core/config.js';
@@ -25,8 +25,8 @@ const STYLE_ROWS: Array<{
   desc: string;
   icon: React.ComponentType<{ size?: number }>;
 }> = [
-  { id: 'handwriting', label: 'Handwriting & Ink', desc: 'Trending, Math & Symbol pairing, custom uploads', icon: PenLine },
-  { id: 'paper', label: 'Paper Studio', desc: 'Real notebook white, ruled, folds, night light & desk border', icon: FileText },
+  { id: 'handwriting', label: 'Handwriting & Ink', desc: 'Trending, Math & Symbol pairing, uploads', icon: PenLine },
+  { id: 'paper', label: 'Paper & Realism Studio', desc: '2K papers, backgrounds, folds, light & camera', icon: FileText },
   { id: 'humanization', label: 'Humanization & Corrections', desc: 'Drift, slant, pressure, word cuts & rewrites', icon: Sparkles },
   { id: 'projects', label: 'Pages & Projects', desc: 'Saved notebooks, backup & page order', icon: FolderOpen },
 ];
@@ -43,27 +43,54 @@ export const MobileBottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="lipi-mobile-nav" aria-label="Mobile workspace navigation">
-      <div className="lipi-mobile-nav-inner">
-        {tabs.map(({ id, label, icon: Icon }) => {
-          const active = mobileTab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              className={`lipi-mobile-tab ${active ? 'active' : ''}`}
-              aria-current={active ? 'page' : undefined}
-              onClick={() => setMobileTab(id)}
-            >
-              <span className="lipi-mobile-tab-pill">
+    <div className="lipi-mobile-nav-shell">
+      {/* Delicate organic litchi botanical branch connecting workspace to bottom nav */}
+      <svg
+        className="lipi-nav-vine"
+        viewBox="0 0 420 20"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 11 C76 3, 152 17, 232 10 C306 3, 366 15, 420 9"
+          stroke="var(--botanical-line)"
+          strokeWidth="1.05"
+          strokeLinecap="round"
+        />
+        <path
+          d="M84 10 C91 3, 102 3, 109 8 C100 12, 92 12, 84 10 Z"
+          fill="var(--botanical)"
+          fillOpacity="0.30"
+        />
+        <circle cx="114" cy="10" r="2.1" fill="var(--litchi)" fillOpacity="0.66" />
+        <path
+          d="M312 10 C319 16, 329 17, 335 12 C327 9, 319 8, 312 10 Z"
+          fill="var(--botanical)"
+          fillOpacity="0.28"
+        />
+      </svg>
+
+      <nav className="lipi-mobile-nav" aria-label="Mobile workspace navigation">
+        <div className="lipi-mobile-nav-inner">
+          {tabs.map(({ id, label, icon: Icon }) => {
+            const active = mobileTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                className={`lipi-mobile-tab ${active ? 'active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => setMobileTab(id)}
+              >
                 <Icon size={18} />
-              </span>
-              <span className="lipi-mobile-tab-label">{label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </nav>
+                <span className="lipi-mobile-tab-label">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
   );
 };
 
@@ -88,10 +115,10 @@ export const MobileStylesHub: React.FC = () => {
     <section className="lipi-mobile-hub" aria-label="Style studio">
       <div className="lipi-hub-head">
         <h1 className="lipi-hub-title">Style</h1>
-        <p className="lipi-hub-subtitle">Handwriting, ink, paper &amp; natural realism</p>
+        <p className="lipi-hub-subtitle">Handwriting, ink, real paper &amp; natural lighting</p>
       </div>
 
-      {/* Live Active Summary Grid (2x2 clean matte tiles) */}
+      {/* Live Active Summary Grid */}
       <div className="lipi-style-summary-grid">
         <button type="button" className="lipi-summary-tile" onClick={() => setMobileSheet('handwriting')}>
           <span className="lipi-summary-kicker">Font</span>
@@ -103,18 +130,18 @@ export const MobileStylesHub: React.FC = () => {
 
         <button type="button" className="lipi-summary-tile" onClick={() => setMobileSheet('paper')}>
           <span className="lipi-summary-kicker">Paper</span>
-          <span className="lipi-summary-val">{paperPreset.name}</span>
+          <span className="lipi-summary-val">{paperPreset.name.replace(' Notebook Paper', '').replace(' Paper', '')}</span>
           <span className="lipi-summary-sub">
             {doc.paperEffects.bgFrameEnabled ? 'Surface border on' : doc.paper.sizeId.toUpperCase()}
           </span>
         </button>
       </div>
 
-      {/* Quick Ink Swatch Strip */}
+      {/* Quick Ink Swatches */}
       <div className="lipi-hub-card">
         <div className="field-row">
           <span className="lipi-summary-kicker">Quick Ink</span>
-          <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{inkProfile?.name || 'Custom'}</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>{inkProfile?.name || 'Custom'}</span>
         </div>
         <div className="lipi-ink-dot-strip">
           {QUICK_INK_KEYS.map((key) => {
@@ -137,71 +164,55 @@ export const MobileStylesHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Paper Mood Chips */}
+      {/* Quick Paper Atmosphere */}
       <div className="lipi-hub-card">
-        <span className="lipi-summary-kicker">Paper Atmosphere</span>
+        <span className="lipi-summary-kicker">Atmosphere</span>
         <div className="chip-grid">
           <button
             type="button"
-            className={`chip ${doc.paperEffects.mode === 'clean' ? 'active' : ''}`}
+            className={`chip ${doc.paperEffects.lightingPreset === 'natural_daylight' && !doc.paperEffects.bgFrameEnabled ? 'active' : ''}`}
+            onClick={() =>
+              updateDoc((d) => ({
+                ...d,
+                paperEffects: { ...DEFAULT_PAPER_EFFECTS },
+              }))
+            }
+          >
+            Natural Daylight
+          </button>
+          <button
+            type="button"
+            className={`chip ${doc.paperEffects.lightingPreset === 'night_study_lamp' ? 'active' : ''}`}
             onClick={() =>
               updateDoc((d) => ({
                 ...d,
                 paperEffects: {
                   ...d.paperEffects,
-                  mode: 'clean',
-                  minorFold: 0,
-                  shadowEffect: 0,
-                  nightLight: 0,
-                  cameraCapture: 0,
-                  wrinkles: 0,
-                  grain: 0,
-                  surfaceTexture: 0,
-                  edgeShadow: 0,
-                  pageCurvature: 0,
-                  illuminationVar: 0,
-                },
-              }))
-            }
-          >
-            Clean
-          </button>
-          <button
-            type="button"
-            className={`chip ${doc.paperEffects.mode === 'realistic' && Number(doc.paperEffects.nightLight || 0) === 0 ? 'active' : ''}`}
-            onClick={() =>
-              updateDoc((d) => ({
-                ...d,
-                paperEffects: {
-                  ...DEFAULT_PAPER_EFFECTS,
-                  bgFrameEnabled: d.paperEffects.bgFrameEnabled,
-                  bgFrameType: d.paperEffects.bgFrameType,
-                  bgFrameSize: d.paperEffects.bgFrameSize,
-                  mode: 'realistic',
-                },
-              }))
-            }
-          >
-            Camera Photo
-          </button>
-          <button
-            type="button"
-            className={`chip ${Number(doc.paperEffects.nightLight || 0) > 0.2 ? 'active' : ''}`}
-            onClick={() =>
-              updateDoc((d) => ({
-                ...d,
-                paperEffects: {
-                  ...d.paperEffects,
-                  mode: 'realistic',
+                  lightingPreset: 'night_study_lamp',
                   nightLight: 0.56,
-                  shadowEffect: 0.34,
-                  minorFold: 0.22,
-                  cameraCapture: 0.32,
+                  lightTemperature: 0.54,
+                  lightFalloff: 0.58,
+                  shadowIntensity: 0.42,
                 },
               }))
             }
           >
-            Night Study
+            Night Study Lamp
+          </button>
+          <button
+            type="button"
+            className={`chip ${doc.paperEffects.bgFrameEnabled ? 'active' : ''}`}
+            onClick={() =>
+              updateDoc((d) => ({
+                ...d,
+                paperEffects: {
+                  ...d.paperEffects,
+                  bgFrameEnabled: !d.paperEffects.bgFrameEnabled,
+                },
+              }))
+            }
+          >
+            {doc.paperEffects.bgFrameEnabled ? 'Border On' : 'Add Desk / Bed Border'}
           </button>
         </div>
         <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
@@ -231,11 +242,11 @@ export const MobileStylesHub: React.FC = () => {
 
         <button type="button" className="lipi-hub-row" onClick={() => setSettingsOpen(true)}>
           <span className="lipi-hub-row-icon">
-            <SlidersHorizontal size={17} />
+            <Settings size={17} />
           </span>
           <span className="lipi-hub-row-body">
-            <span className="lipi-hub-row-title">App Settings</span>
-            <span className="lipi-hub-row-desc">Theme, performance, privacy &amp; shortcuts</span>
+            <span className="lipi-hub-row-title">Settings</span>
+            <span className="lipi-hub-row-desc">Theme, font behavior, performance &amp; about</span>
           </span>
           <ChevronRight size={16} className="lipi-chevron" />
         </button>

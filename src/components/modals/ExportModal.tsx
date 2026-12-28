@@ -44,12 +44,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({ canvasesRef }) => {
         ? (all[clampedSingleIdx] ? [all[clampedSingleIdx]] : all.slice(0, 1))
         : all;
 
+      const jpgQ = Math.max(0.45, Math.min(0.95, 0.94 - Number(doc.paperEffects.jpegCompression || 0) * 0.45));
       const res = await runExport(
         targets,
         {
           format,
           zipImageFormat,
           dpi,
+          quality: jpgQ,
           pageScope: isSingle ? 'current' : 'all',
           pageNumber: isSingle ? clampedSingleIdx + 1 : undefined,
           title: doc.title,
