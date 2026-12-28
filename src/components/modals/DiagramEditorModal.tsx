@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  X, Undo2, Redo2, Copy, Trash2, Save, Download, Code2, Frame,
+  X, Undo2, Redo2, Copy, Trash2, Save, Download, Code2, Frame, RotateCw,
 } from 'lucide-react';
 import { useLipiStore } from '../../store/useLipiStore';
 import type { DiagramElement, DiagramElementType, LipiDiagram } from '../../schemas/diagramSchema';
@@ -92,7 +92,7 @@ export const DiagramEditorModal: React.FC = () => {
   const [matchDocStyle, setMatchDocStyle] = useState(true);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ id: string; mode: 'move' | 'resize'; startX: number; startY: number; origEl: DiagramElement } | null>(null);
+  const dragRef = useRef<{ id: string; mode: 'move' | 'resize' | 'rotate'; startX: number; startY: number; origEl: DiagramElement } | null>(null);
 
   useEffect(() => {
     if (activeModal !== 'diagramEditor') return;
@@ -213,7 +213,7 @@ export const DiagramEditorModal: React.FC = () => {
     };
   };
 
-  const startDrag = (e: React.PointerEvent, el: DiagramElement, mode: 'move' | 'resize') => {
+  const startDrag = (e: React.PointerEvent, el: DiagramElement, mode: 'move' | 'resize' | 'rotate') => {
     e.stopPropagation();
     setSelectedId(el.id);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -236,6 +236,12 @@ export const DiagramEditorModal: React.FC = () => {
       if (o.y2 !== undefined) patch.y2 = o.y2 + dy;
       if (Array.isArray(o.points)) patch.points = o.points.map(([px, py]) => [px + dx, py + dy]);
       updateEl(d.id, patch, false);
+    } else if (d.mode === 'rotate') {
+      const hb = getHitBox(o);
+      const cx = hb.x + hb.w / 2;
+      const cy = hb.y + hb.h / 2;
+      const deg = (Math.atan2(pt.y - cy, pt.x - cx) * 180) / Math.PI + 90;
+      updateEl(d.id, { rotation: Math.round(deg) }, false);
     } else {
       updateEl(d.id, {
         width: Math.max(28, (o.width ?? 120) + dx),
@@ -343,6 +349,7 @@ export const DiagramEditorModal: React.FC = () => {
                         width: `${(hb.w / draft.width) * 100}%`,
                         height: `${(hb.h / draft.height) * 100}%`,
                         border: isSel ? '1.5px solid var(--primary)' : '1px dashed transparent',
+                        transform: el.rotation ? `rotate(${el.rotation}deg)` : undefined,
                         cursor: 'move',
                         touchAction: 'none',
                       }}
@@ -350,10 +357,40 @@ export const DiagramEditorModal: React.FC = () => {
                       onPointerDown={(e) => startDrag(e, el, 'move')}
                     >
                       {isSel && (
-                        <div
-                          className="lipi-resize-handle"
-                          onPointerDown={(e) => startDrag(e, el, 'resize')}
-                        />
+                        <>
+                          <div className="lipi-rotate-stem" aria-hidden="true" />
+                          <button
+                            type="button"
+                            className="lipi-rotate-handle"
+                            title="Drag to rotate"
+                            aria-label={`Rotate ${el.id}`}
+                            onPointerDown={(e) => startDrag(e, el, 'rotate')}
+                          >
+                            <RotateCw size={11} />
+                          </button>
+                          <button
+                            type="button"
+                            className="lipi-delete-handle"
+                            title="Remove element"
+                            aria-label={`Remove ${el.id}`}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              commit({
+                                ...draft,
+                                elements: draft.elements.filter((item) => item.id !== el.id && item.from !== el.id && item.to !== el.id),
+                              });
+                              setSelectedId(null);
+                            }}
+                          >
+                            <X size={11} />
+                          </button>
+                          <div
+                            className="lipi-resize-handle"
+                            title="Drag to resize"
+                            onPointerDown={(e) => startDrag(e, el, 'resize')}
+                          />
+                        </>
                       )}
                     </div>
                   );

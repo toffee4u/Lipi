@@ -21,6 +21,8 @@ import {
   Layers,
   Grid,
   Plus,
+  X,
+  RotateCw,
 } from 'lucide-react';
 import { useLipiStore, type CanvasTool } from '../store/useLipiStore';
 import { renderLipiDocument, clearRenderCaches } from '../engines/rendering-engine/bridge';
@@ -656,14 +658,34 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
               >
                 {isSel && !obj.locked && (
                   <>
-                    <div
+                    <div className="lipi-rotate-stem" aria-hidden="true" />
+                    <button
+                      type="button"
                       className="lipi-rotate-handle"
                       title="Drag to rotate"
+                      aria-label={`Rotate ${obj.name}`}
                       onPointerDown={(e) => startObjInteraction(e, obj, 'rotate')}
-                    />
+                    >
+                      <RotateCw size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="lipi-delete-handle"
+                      title="Remove from page"
+                      aria-label={`Remove ${obj.name}`}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        selectObjects([obj.id]);
+                        deleteSelectedObjects();
+                      }}
+                    >
+                      <X size={11} />
+                    </button>
                     <div
                       className="lipi-resize-handle"
                       title="Drag to resize"
+                      aria-label={`Resize ${obj.name}`}
                       onPointerDown={(e) => startObjInteraction(e, obj, 'resize')}
                     />
                   </>
