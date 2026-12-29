@@ -1,5 +1,5 @@
 /**
- * Lipi Universal Graph Engine (`src/render/diagrams/graph.js`)
+ * Universal Graph Engine (`src/render/diagrams/graph.js`)
  *
  * Grammar 6 - the general-graph engine. Renders:
  *   1. General undirected graphs      `[DIAGRAM: graph | nodes=A,B,C | edges=A-B,B-C]`

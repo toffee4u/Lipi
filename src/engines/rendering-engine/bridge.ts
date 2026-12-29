@@ -1,6 +1,6 @@
 /**
  * Lipi Unified Rendering Engine Bridge
- * Connects Lipi's reactive document store cleanly to Lipi's preserved ES module
+ * Connects Lipi's reactive document store to its ES module
  * handwriting, math AST, sketch, diagram, spatial layout, and physical paper engines —
  * plus Lipi's non-destructive correction layer, JSON diagram renderer, and freehand vector strokes!
  */
@@ -43,7 +43,7 @@ import { drawCorrectionEffect, selectAutoCorrectionStyle } from '../correction-e
 import { renderDiagramToCanvas } from '../diagram-engine/jsonRenderer';
 import type { LipiDocument, LipiCanvasObject } from '../../schemas/documentSchema';
 
-// Ensure global rough is available for Lipi diagram sub-modules
+// Ensure global rough is available for diagram sub-modules.
 if (typeof window !== 'undefined' && !(window as unknown as { rough?: unknown }).rough) {
   (window as unknown as { rough: unknown }).rough = rough;
 }

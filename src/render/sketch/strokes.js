@@ -1,5 +1,5 @@
 // src/render/sketch/strokes.js
-// Parametric Mathematical Stroke Generators for Lipi Universal Sketch Engine
+// Parametric Mathematical Stroke Generators for the Universal Sketch Engine.
 
 import { Vec2, generatePolygonHatchLines } from './vecmath.js';
 import { rLine, rCircle } from '../diagrams/primitives.js';

@@ -1,5 +1,5 @@
 // src/render/sketch/layout.js
-// Mathematical Layout & Constraint Solvers for Lipi Universal Sketch Engine
+// Mathematical Layout & Constraint Solvers for the Universal Sketch Engine.
 
 import { Vec2, EPS } from './vecmath.js';
 

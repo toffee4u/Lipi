@@ -1,5 +1,5 @@
 // src/render/sketch/engine.js
-// Universal Declarative Mathematical Sketch Compiler ("[sketch]") for Lipi
+// Universal Declarative Mathematical Sketch Compiler ("[sketch]").
 // Master Unified Engine: Drops #1, #2, #3, #4, #5, and #6.
 
 import {

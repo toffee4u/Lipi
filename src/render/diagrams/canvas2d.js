@@ -1,5 +1,5 @@
 /**
- * Lipi Universal 2D Coordinate, Function Plot & Geometry Engine (Wave 2 - Engine #4)
+ * 2D Coordinate, Function Plot & Geometry Engine
  * Supports:
  * 1. Arbitrary explicit functions y = f(x) with safe math evaluation, ticks, and asymptotes
  * 2. Shaded integration / probability density regions (shade=a,b) with hand-sketched hachure lines

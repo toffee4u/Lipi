@@ -1,10 +1,37 @@
+# ---- Dependencies & build output ----
 node_modules/
 dist/
 test-results/
+
+# ---- Logs & OS metadata ----
 *.log
 .DS_Store
+
+# ---- Environment & secret files (never publish) ----
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.crt
+*.cer
+credentials*.json
+secret*.json
+*.secret
+credentials.local.*
+secrets.local.*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+
+# ---- Local-only tooling (kept on disk, never published) ----
+playwright.config.ts
+generate_commit_history.py
 
 # Private notes written by an MCP agent. Public notes stay in notes/*.md and
 # are indexed by the tracked notes/index.json.
@@ -35,13 +62,7 @@ scripts/gen-stress-suite.mjs
 scripts/verify-stress.mjs
 scripts/repro-audit.mjs
 
-# Local reference copy of the original monolithic engine. It is already
-# preserved byte-identical in git history at 3e8f0db, so committing it again
-# would only duplicate 111 KB.
-lipi_handwriting_2d_layout_engine.html
-
-# Scratch staging area used while applying the Wave 3 drop-in. The applied
-# result lives in src/ and index.html.
+# Scratch staging area.
 .wave3_stage/
 
 # Local-only study material and scratch exports: third-party PDFs, notebooks,
@@ -50,7 +71,6 @@ lipi_handwriting_2d_layout_engine.html
 *.ipynb
 *.zip
 *.smd
-lipi_1000_line_atlas.txt
 universal_*.md
 repo_cleanup_and_deploy.md
 POSTING_STRATEGY.md

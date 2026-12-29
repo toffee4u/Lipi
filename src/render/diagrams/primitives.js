@@ -1,5 +1,5 @@
 /**
- * Lipi Shared Hand-Drawn Diagram Primitives (Wave 1)
+ * Shared Hand-Drawn Diagram Primitives
  * Provides reusable geometric & text/math building blocks for all 5 Universal Diagram Engines.
  */
 

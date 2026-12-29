@@ -1,5 +1,5 @@
 /**
- * Lipi Multi-Allograph Character Bank & Kinematic Velocity Ink Engine (`src/render/glyph.js` - Wave 4)
+ * Lipi Multi-Allograph Character Bank & Kinematic Velocity Ink Engine (`src/render/glyph.js`)
  *
  * Solves the "Font Clone" problem and achieves <35ms/page 2x HiDPI rendering via:
  * 1. 4-Variant Structural Allograph Bank (`A0`..`A3`) with adjacent-duplicate suppression
@@ -22,7 +22,7 @@ import {
     CHAR_CURVATURE_COMPLEXITY
 } from '../core/config.js';
 import * as stateMod from '../core/state.js';
-import * as noiseMod from '../core/noise.js';
+import { noise as exportedNoise } from '../core/noise.js';
 
 // High-speed offscreen caches (eliminates redundant per-character canvas clears & measureText calls)
 const metricCache = new Map();
@@ -70,7 +70,7 @@ function getStateObject() {
 }
 
 function getNoiseEngine(seed = 4219) {
-    const n = noiseMod.noise || noiseMod.default;
+    const n = exportedNoise;
     if (n && typeof n.hash === 'function') return n;
     return {
         hash(v) {

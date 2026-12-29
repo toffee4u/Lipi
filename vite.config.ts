@@ -1,31 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
-import { cpSync, existsSync, mkdirSync } from 'node:fs';
 
-function copyLipiStaticPlugin() {
+function lipiHtmlPlugin() {
   return {
-    name: 'copy-lipi-static',
-    buildStart() {
-      const root = import.meta.dirname;
-      const pubSkills = resolve(root, 'public/skills/lipi-notes');
-      const pubNotes = resolve(root, 'public/notes');
-      const srcSkill = resolve(root, 'skills/lipi-notes/SKILL.md');
-      if (existsSync(srcSkill)) {
-        mkdirSync(pubSkills, { recursive: true });
-        cpSync(srcSkill, resolve(pubSkills, 'SKILL.md'));
-      }
-      const srcNotes = resolve(root, 'notes/dsa');
-      const srcIdx = resolve(root, 'notes/index.json');
-      if (existsSync(srcNotes)) {
-        mkdirSync(pubNotes, { recursive: true });
-        cpSync(srcNotes, resolve(pubNotes, 'dsa'), { recursive: true });
-      }
-      if (existsSync(srcIdx)) {
-        mkdirSync(pubNotes, { recursive: true });
-        cpSync(srcIdx, resolve(pubNotes, 'index.json'));
-      }
-    },
+    name: 'lipi-html',
     transformIndexHtml: {
       order: 'pre' as const,
       handler(html: string, ctx: { server?: unknown }) {
@@ -43,7 +22,7 @@ function copyLipiStaticPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), copyLipiStaticPlugin()],
+  plugins: [react(), lipiHtmlPlugin()],
   resolve: {
     alias: {
       '@': resolve(import.meta.dirname, 'src'),

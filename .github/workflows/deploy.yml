@@ -1,4 +1,4 @@
-name: Deploy Lipi Studio to GitHub Pages
+name: Deploy Lipi to GitHub Pages
 
 on:
   push:

@@ -1,5 +1,5 @@
 // src/render/sketch/router.js
-// Smart Wire & Edge Routing Engine for Lipi
+// Smart Wire & Edge Routing Engine.
 
 import { Vec2, bezierPointAt, solveSmoothSpline, intersectSegments } from './vecmath.js';
 

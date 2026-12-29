@@ -1,8 +1,7 @@
 /**
- * Lipi & Lipi Core Geometry, Ink Rheology, Humanization Presets & Allograph Configuration
+ * Lipi Core Geometry, Ink Rheology, Humanization Presets & Allograph Configuration
  * (`src/core/config.js`)
- * Preserves all original Lipi constants and exports while extending to 11 writing instruments
- * and 8 humanization presets.
+ * Defines the engine constants and exports, including 11 writing instruments and 8 humanization presets.
  */
 
 export const HI_DPI = 2;
@@ -17,7 +16,7 @@ export const RIGHT_MARGIN_OFFSET = 42;
 
 /**
  * Physical Pen Ink Pigment, Viscosity, Grain, Feathering & Pooling Profiles
- * Original 5 Lipi keys preserved (`ballpoint_blue`, `gel_navy`, `pilot_black`, `graphite`, `crimson`)
+ * Original pen profile keys retained (`ballpoint_blue`, `gel_navy`, `pilot_black`, `graphite`, `crimson`)
  * plus 6 additional instruments for full Lipi Ink Studio coverage.
  */
 export const INK_PROFILES = {

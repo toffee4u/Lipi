@@ -1,5 +1,5 @@
 /**
- * Lipi Universal SVG Scene-Graph Adapter (Wave 2 - Universal Engine #5)
+ * SVG Scene-Graph Adapter
  * Converts ANY arbitrary `<svg>...</svg>` string into hand-sketched Rough.js pen strokes
  * and replaces all `<text>` nodes with Allographic Handwriting / 2D Math AST strokes.
  */

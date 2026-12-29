@@ -266,7 +266,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ canvasesRef }) => {
           )}
 
           <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
-            Exports preserve exact preview ink, seeds, corrections, folds, shadows, night light, and optional surface borders with zero watermarks.
+            Exports preserve exact preview ink, seeds, corrections, folds, shadows, night light, and optional surface borders.
           </p>
         </div>
 

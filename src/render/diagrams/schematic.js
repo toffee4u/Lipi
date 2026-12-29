@@ -1,5 +1,5 @@
 /**
- * Lipi Universal Node-Port-Wire & Schematic Engine (Wave 1 - Universal Engine #3)
+ * Node-Port-Wire & Schematic Engine
  * Renders:
  * 1. Sequential Flip-Flop Conversion Circuits (SR/JK/D/T with clock triangle & orthogonal feedback buses)
  * 2. Combinational Boolean Logic Gate Schematics (parsed from arbitrary `expr=...`)

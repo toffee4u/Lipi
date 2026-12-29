@@ -1,5 +1,5 @@
 /**
- * Lipi Central Reactive State Store (`src/core/state.js` - Wave 3)
+ * Lipi Central Reactive State Store (`src/core/state.js`)
  * Manages multi-page canvases, hand seed, active ink profile, zero-clone inspector, and custom contours.
  */
 

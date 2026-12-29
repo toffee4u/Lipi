@@ -1,5 +1,5 @@
 /**
- * Lipi Universal Diagram Dispatcher (`src/render/diagrams/index.js`)
+ * Universal Diagram Dispatcher (`src/render/diagrams/index.js`)
  * Routes all 5 Universal Spatial Grammars (`grid`, `schematic`, `canvas2d`, `svg`, `custom_image`)
  * while preserving raw `<svg>...</svg>` strings and legacy aliases.
  */

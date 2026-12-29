@@ -41,7 +41,7 @@ export async function importDocumentFile(file: File): Promise<ImportResult> {
   }
   const ext = file.name.split('.').pop()?.toLowerCase() || '';
 
-  // 1. Plain text / Markdown / Lipi note
+  // 1. Plain text / Markdown / handwritten note
   if (['txt', 'md', 'markdown', 'sf'].includes(ext)) {
     const raw = await file.text();
     const front = splitFrontmatter(raw);

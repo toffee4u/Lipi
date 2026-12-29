@@ -1,5 +1,5 @@
 /**
- * Lipi Recursive 2D Math Box Measurer (Wave 1)
+ * Recursive 2D Math Box Measurer
  * Computes exact { width, ascent, descent, height, linesAbove, linesBelow } for any AST.
  * Guaranteed NaN-free and negative-free on all inputs.
  */

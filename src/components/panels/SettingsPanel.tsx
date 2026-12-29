@@ -60,7 +60,6 @@ export const SettingsPanel: React.FC = () => {
       <div className="section-group" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
         <p className="section-group-title">About Lipi</p>
         <div><strong>Lipi</strong> — Make Digital Feel Human.</div>
-        <div>© 2026 Lipi. Open-source notices in LICENSE &amp; THIRD_PARTY_NOTICES.md.</div>
       </div>
     </div>
   );

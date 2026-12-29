@@ -1,5 +1,5 @@
 /**
- * Lipi Recursive 2D Math Stroke Renderer (Wave 1)
+ * Recursive 2D Math Stroke Renderer
  * Draws any 2D Math Box AST onto the notebook canvas using Allographic glyphs
  * and single-pass Rough.js procedural mathematical strokes.
  */

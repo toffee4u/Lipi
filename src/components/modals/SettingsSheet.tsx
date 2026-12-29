@@ -233,9 +233,6 @@ export const SettingsSheet: React.FC = () => {
               <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: 14, color: 'var(--text-primary)' }}>
                 Lipi — Make Digital Feel Human.
               </div>
-              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
-                © 2026 Lipi. Open-source notices in LICENSE &amp; THIRD_PARTY_NOTICES.md.
-              </div>
             </div>
           </div>
         </div>

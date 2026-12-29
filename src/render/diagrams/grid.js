@@ -1,5 +1,5 @@
 /**
- * Lipi Universal 2D Cellular & Tabular Grid Engine (Wave 1 - Universal Engine #2)
+ * 2D Cellular & Tabular Grid Engine
  * Renders compact hand-ruled notebook tables, 32-bit instruction bitfields,
  * 2/3/4-variable Karnaugh maps, pipeline timing tables, and array strips with pointers.
  * Strictly obeys the [leftMargin, rightMargin] (<= 680px) compactness invariant.

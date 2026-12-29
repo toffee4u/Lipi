@@ -307,7 +307,7 @@ describe('Lipi JSON Schemas, Anchor Updates & SVG Security', () => {
 });
 
 describe('Lipi B.Tech Diagrams, Assets & UI Guards', () => {
-  it('provides 54 validated B.Tech subject diagrams with real PNG previews and zero watermarks', () => {
+  it('provides 54 validated B.Tech subject diagrams with real PNG previews', () => {
     expect(BTECH_SUBJECTS.length).toBeGreaterThanOrEqual(12);
     expect(BTECH_DIAGRAMS.length).toBeGreaterThanOrEqual(54);
     for (const entry of BTECH_DIAGRAMS) {
@@ -315,8 +315,6 @@ describe('Lipi B.Tech Diagrams, Assets & UI Guards', () => {
     }
     expect(SKETCH_AI_PROMPT).toContain('[sketch:');
     expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');
-    expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');
-    expect(DIAGRAM_JSON_AI_PROMPT.toLowerCase()).not.toContain('lipi');
     expect(DIAGRAM_JSON_AI_PROMPT.toLowerCase()).not.toContain('lipi');
     expect(existsSync(resolve(ROOT, 'public/examples/diagram-example.png'))).toBe(true);
     expect(existsSync(resolve(ROOT, 'public/examples/sketch-example.png'))).toBe(true);

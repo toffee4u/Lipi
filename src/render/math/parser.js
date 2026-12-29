@@ -1,5 +1,5 @@
 /**
- * Lipi Universal 2D Math AST Parser (Wave 1)
+ * 2D Math AST Parser
  * Converts arbitrary LaTeX strings into a recursive 2D Box Abstract Syntax Tree:
  * - text / sym / space / func
  * - supsub (base with superscript and/or subscript)

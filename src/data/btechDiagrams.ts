@@ -3,7 +3,7 @@
  * Covers almost all core B.Tech subjects (Physics, BEE, ECE/Digital, DSA, COA, OS,
  * DBMS, Computer Networks, TOC/Compiler, Control & Signals, Mechanics/Thermo,
  * Chemistry & Engineering Mathematics) with BOTH editable JSON diagrams (schemaVersion: 1)
- * AND Lipi [sketch:] / [DIAGRAM:] templates.
+ * AND compatible [sketch:] / [DIAGRAM:] templates.
  */
 
 import type { LipiDiagram } from '../schemas/diagramSchema';
