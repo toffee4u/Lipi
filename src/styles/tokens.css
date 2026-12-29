@@ -6,110 +6,110 @@
 
 :root,
 [data-theme="dark"] {
-  /* Core Surfaces — Soft Warm Graphite (monochrome matte, no heavy purple wash) */
-  --bg-app: #303034;
-  --bg-secondary: #343438;
-  --bg-surface: #39393D;
-  --bg-elevated: #424247;
-  --bg-input: #28282B;
-  --bg-canvas-well: #232326;
-  --bg-nav: #333337;
-  --border: #4D4D53;
-  --border-subtle: #424248;
-  --border-strong: #626269;
+  /* Core Surfaces — Deep Velvety Warm Obsidian (luxury stationery contrast) */
+  --bg-app: #141418;
+  --bg-secondary: #1B1B20;
+  --bg-surface: #202026;
+  --bg-elevated: #282830;
+  --bg-input: #16161B;
+  --bg-canvas-well: #101014;
+  --bg-nav: #1A1A20;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
   /* Botanical Editorial Accents */
   --primary: #C8BBF2;
-  --primary-hover: #BBAEE8;
-  --primary-pressed: #AD9FE0;
-  --primary-ink: #24222A;
-  --litchi: #E7A0B5;
+  --primary-hover: #D2C7F6;
+  --primary-pressed: #B6A7E6;
+  --primary-ink: #1A1722;
+  --litchi: #E89FB4;
   --litchi-muted: #B87B8D;
-  --botanical: #8D9C80;
-  --botanical-line: #525258;
-  --leaf-fill: #8EA17F;
-  --leaf-stroke: #A7B999;
-  --leaf-vein: #B8C7AB;
-  --leaf-berry: #E7A0B5;
-  --canvas-well-tint: rgba(31, 31, 35, 0.78);
+  --botanical: #84A07B;
+  --botanical-line: rgba(255, 255, 255, 0.11);
+  --leaf-fill: #84A07B;
+  --leaf-stroke: #A2BC98;
+  --leaf-vein: #B5CCA9;
+  --leaf-berry: #E89FB4;
+  --canvas-well-tint: rgba(14, 14, 18, 0.72);
 
   /* Refined Smoked Liquid Glass — Dark Mode (Tripo-style razor diagonal specular rim, zero plastic glare) */
-  --glass-bg: rgba(255, 255, 255, 0.052);
-  --glass-bg-hover: rgba(255, 255, 255, 0.092);
-  --glass-bg-pressed: rgba(255, 255, 255, 0.036);
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-hover: rgba(255, 255, 255, 0.10);
+  --glass-bg-pressed: rgba(255, 255, 255, 0.038);
   --glass-border: transparent;
   --glass-border-strong: transparent;
   --glass-rim: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.09) 30%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.16) 100%);
-  --glass-rim-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.11) 32%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.22) 100%);
+  --glass-rim-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.12) 32%, rgba(255, 255, 255, 0.05) 62%, rgba(255, 255, 255, 0.24) 100%);
   --glass-rim-primary: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(212, 198, 255, 0.28) 38%, rgba(168, 150, 224, 0.18) 72%, rgba(255, 255, 255, 0.32) 100%);
   --glass-specular: none;
-  --glass-btn-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glass-btn-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  --glass-nav-bg: rgba(28, 27, 32, 0.62);
-  --glass-nav-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --glass-tab-active-bg: rgba(255, 255, 255, 0.085);
+  --glass-nav-bg: rgba(22, 22, 28, 0.68);
+  --glass-nav-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-tab-active-bg: rgba(255, 255, 255, 0.09);
   --glass-tab-active-border: transparent;
-  --glass-tab-active-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+  --glass-tab-active-shadow: 0 4px 14px rgba(0, 0, 0, 0.30);
 
   --glass-primary-bg: #C8BBF2;
-  --glass-primary-hover: #D2C7F6;
+  --glass-primary-hover: #D4C9F7;
   --glass-primary-border: transparent;
-  --glass-primary-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-  --glass-orb-bg: rgba(255, 255, 255, 0.06);
+  --glass-primary-shadow: 0 6px 22px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  --glass-orb-bg: rgba(255, 255, 255, 0.065);
 
-  /* Typography Ink — Warm Cream-Ivory */
-  --text-primary: #F2EFE5;
-  --text-secondary: #C8C4C9;
-  --text-muted: #A19EA6;
-  --selection-bg: #46434F;
-  --selection-text: #F2EFE5;
+  /* Typography Ink — Warm Alabaster */
+  --text-primary: #F4F2ED;
+  --text-secondary: #BEB9C5;
+  --text-muted: #8F8A97;
+  --selection-bg: #322E3E;
+  --selection-text: #F4F2ED;
 
   /* Semantic Status */
-  --success: #93B59B;
-  --success-bg: #2D362F;
-  --warning: #D6B782;
-  --warning-bg: #393228;
-  --error: #DA8F8F;
-  --error-bg: #3D2D2E;
+  --success: #8FBD9A;
+  --success-bg: #1B2820;
+  --warning: #DCBE84;
+  --warning-bg: #2A2319;
+  --error: #E19393;
+  --error-bg: #2D1D1E;
 
   /* Accessible focus & active iconography */
   --focus-ring: #C8BBF2;
   --accent-icon: #C8BBF2;
 
-  /* Subtle flat elevation for physical paper sheets / modals only (no glow) */
-  --sheet-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
-  --overlay-scrim: rgba(20, 19, 23, 0.72);
-  --modal-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
-  --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  /* Subtle elevation for physical paper sheets / modals */
+  --sheet-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --overlay-scrim: rgba(8, 8, 12, 0.72);
+  --modal-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
+  --control-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 [data-theme="light"] {
-  /* Core Surfaces — Warm Ivory Stationery & Parchment */
-  --bg-app: #F3F0E9;
-  --bg-secondary: #EFEBE3;
-  --bg-surface: #FAF7F1;
+  /* Core Surfaces — Crisp Gallery Alabaster & Pure Linen */
+  --bg-app: #F5F4F1;
+  --bg-secondary: #ECEAE4;
+  --bg-surface: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-input: #FFFDF9;
-  --bg-canvas-well: #E7E2D9;
-  --bg-nav: #F0ECE4;
-  --border: #DCD7CF;
-  --border-subtle: #E5E0D8;
-  --border-strong: #C5BEB4;
+  --bg-input: #F6F5F2;
+  --bg-canvas-well: #E8E6E0;
+  --bg-nav: #F2F0EB;
+  --border: rgba(28, 26, 36, 0.10);
+  --border-subtle: rgba(28, 26, 36, 0.06);
+  --border-strong: rgba(28, 26, 36, 0.18);
 
   /* Botanical Editorial Accents */
-  --primary: #D5C8EF;
-  --primary-hover: #C8B9E5;
-  --primary-pressed: #BBABDA;
-  --primary-ink: #2A2533;
-  --litchi: #DFA0B1;
+  --primary: #2D2A33;
+  --primary-hover: #3B3744;
+  --primary-pressed: #1F1D24;
+  --primary-ink: #F7F5F2;
+  --litchi: #CE7E94;
   --litchi-muted: #A96778;
-  --botanical: #7A8A6A;
-  --botanical-line: #CFC9C0;
-  --leaf-fill: #6D805B;
-  --leaf-stroke: #5A6D49;
-  --leaf-vein: #4C5F3D;
-  --leaf-berry: #CE7E94;
-  --canvas-well-tint: rgba(231, 226, 217, 0.74);
+  --botanical: #648259;
+  --botanical-line: rgba(28, 26, 36, 0.12);
+  --leaf-fill: #648259;
+  --leaf-stroke: #4E6B44;
+  --leaf-vein: #405836;
+  --leaf-berry: #C9768C;
+  --canvas-well-tint: rgba(235, 232, 226, 0.72);
 
   /* Refined Smoked Liquid Glass — Light Mode (ivory crystal hairline rim, zero plastic glare) */
   --glass-bg: rgba(255, 255, 255, 0.58);

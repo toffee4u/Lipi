@@ -32,7 +32,7 @@ export const LIPI_TEMPLATES: LipiTemplate[] = [
 Date: 28 December  |  Unit 3: Oscillations
 
 ## Key Definitions
-- Wavelength ($\lambda$): distance between consecutive crests.
+- Wavelength ($\\lambda$): distance between consecutive crests.
 - Frequency ($f$): oscillations completed per second (Hz).
 - Wave speed connects both quantities:
 

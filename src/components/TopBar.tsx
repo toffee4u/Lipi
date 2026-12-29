@@ -187,15 +187,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         aria-hidden="true"
       >
         <path
-          d="M52 10 C45 3, 35 3, 28 8 C37 12, 45 12, 52 10 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.40"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.55"
-          strokeWidth="0.7"
-        />
-        <circle cx="57" cy="11.5" r="2.1" fill="var(--leaf-berry)" fillOpacity="0.74" />
-        <path
           d="M348 8 C355 14, 365 15, 372 10 C364 6, 355 6, 348 8 Z"
           fill="var(--leaf-fill)"
           fillOpacity="0.34"

@@ -275,6 +275,7 @@ interface LipiState {
   toggleFavoriteFont: (family: string) => void;
   toggleFavoriteTemplate: (id: string) => void;
   saveCustomTemplate: (tpl: { title: string; content: string }) => void;
+  deleteCustomTemplate: (id: string) => void;
   saveCustomPaperPreset: (preset: { name: string; bgColor: string; lineColor: string; marginColor: string; lineSpacing: number }) => void;
   saveCustomRealismPreset: (preset: { name: string; paperId: string; effects: Record<string, string | number | boolean> }) => void;
 }
@@ -768,6 +769,13 @@ export const useLipiStore = create<LipiState>((set, get) => ({
         inkKey: s.document.ink.profileKey,
       };
       const customTemplates = [entry, ...s.customTemplates];
+      writeLocalPref('lipi-custom-templates', customTemplates);
+      return { customTemplates };
+    }),
+
+  deleteCustomTemplate: (id) =>
+    set((s) => {
+      const customTemplates = s.customTemplates.filter((t) => t.id !== id);
       writeLocalPref('lipi-custom-templates', customTemplates);
       return { customTemplates };
     }),

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, Plus } from '../icons';
+import { Star, Plus, Trash2 } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { LIPI_TEMPLATES, TEMPLATE_CATEGORIES } from '../../data/templates';
 import { ensureFontLoaded } from '../../engines/handwriting-engine/provider';
@@ -14,6 +14,9 @@ export const TemplatesPanel: React.FC = () => {
     toggleFavoriteTemplate,
     customTemplates,
     saveCustomTemplate,
+    deleteCustomTemplate,
+    setMobileSheet,
+    setMobileTab,
     showToast,
   } = useLipiStore();
 
@@ -25,10 +28,17 @@ export const TemplatesPanel: React.FC = () => {
     if (cat === 'Favorites' && !favoriteTemplates.includes(t.id)) return false;
     if (cat !== 'All' && cat !== 'Favorites' && t.category !== cat) return false;
     if (!query.trim()) return true;
-    return `${t.title} ${t.description} ${t.category}`.toLowerCase().includes(query.toLowerCase());
+    return `${t.title} ${t.category}`.toLowerCase().includes(query.toLowerCase());
   });
 
-  const applyTemplate = async (tpl: { title: string; content: string; fontFamily: string; paperId: string; inkKey: string; pageSize?: string }) => {
+  const applyTemplate = async (tpl: {
+    title: string;
+    content: string;
+    fontFamily: string;
+    paperId: string;
+    inkKey: string;
+    pageSize?: string;
+  }) => {
     await ensureFontLoaded(tpl.fontFamily);
     selectFont(tpl.fontFamily, false);
     selectInkProfile(tpl.inkKey);
@@ -38,15 +48,24 @@ export const TemplatesPanel: React.FC = () => {
       source: tpl.content,
       paper: { ...d.paper, presetId: tpl.paperId, sizeId: tpl.pageSize || 'a4' },
     }));
-    showToast(`Applied template "${tpl.title}"`, 'success');
+    showToast(`Applied "${tpl.title}"`, 'success');
+    if (window.innerWidth < 1024) {
+      setMobileSheet(null);
+      setMobileTab('preview');
+    }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div className="section-group">
-        <p className="section-group-title">Save Current as Template</p>
-        <div className="field-row">
-          <input className="input" placeholder="Template name…" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="section-group" style={{ gap: 7 }}>
+        <p className="section-group-title" style={{ margin: 0 }}>Save Current</p>
+        <div className="field-row" style={{ gap: 6 }}>
+          <input
+            className="input"
+            placeholder="Template name…"
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+          />
           <button
             type="button"
             className="btn btn-sm btn-primary"
@@ -54,7 +73,7 @@ export const TemplatesPanel: React.FC = () => {
               if (!newTitle.trim()) return showToast('Enter a template name.', 'warning');
               saveCustomTemplate({ title: newTitle.trim(), content: doc.source });
               setNewTitle('');
-              showToast('Saved custom template!', 'success');
+              showToast('Template saved!', 'success');
             }}
           >
             <Plus size={12} /> Save
@@ -63,47 +82,88 @@ export const TemplatesPanel: React.FC = () => {
       </div>
 
       {customTemplates.length > 0 && (
-        <div className="section-group">
-          <p className="section-group-title">Your Templates ({customTemplates.length})</p>
+        <div className="section-group" style={{ gap: 6 }}>
+          <p className="section-group-title" style={{ margin: 0 }}>Saved ({customTemplates.length})</p>
           {customTemplates.map((ct) => (
-            <button key={ct.id} type="button" className="list-card" onClick={() => applyTemplate(ct)}>
-              <span style={{ fontSize: 12, fontWeight: 600 }}>{ct.title}</span>
-              <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>{ct.fontFamily} · {ct.paperId}</span>
-            </button>
+            <div key={ct.id} className="list-card" style={{ flexDirection: 'row', alignItems: 'center', gap: 6, padding: '8px 10px' }} onClick={() => applyTemplate(ct)}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ct.title}</div>
+                <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>{ct.fontFamily}</div>
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost btn-icon"
+                style={{ width: 28, height: 28 }}
+                aria-label={`Delete ${ct.title}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  deleteCustomTemplate(ct.id);
+                  showToast('Deleted template.', 'info');
+                }}
+              >
+                <Trash2 size={13} />
+              </button>
+            </div>
           ))}
         </div>
       )}
 
-      <div className="section-group">
-        <p className="section-group-title">Editable Templates ({LIPI_TEMPLATES.length})</p>
-        <input type="search" className="input" placeholder="Search templates…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="chip-grid">
-          <button type="button" className={`chip ${cat === 'Favorites' ? 'active' : ''}`} onClick={() => setCat('Favorites')}>Favorites</button>
+      <div className="section-group" style={{ gap: 9 }}>
+        <p className="section-group-title" style={{ margin: 0 }}>Templates ({filtered.length})</p>
+        <input
+          type="search"
+          className="input"
+          placeholder="Search templates…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <div className="chip-scroll-row" role="tablist" aria-label="Template categories">
+          <button type="button" className={`chip ${cat === 'Favorites' ? 'active' : ''}`} onClick={() => setCat('Favorites')}>
+            Favorites
+          </button>
           {TEMPLATE_CATEGORIES.map((c) => (
-            <button key={c} type="button" className={`chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>{c}</button>
+            <button
+              key={c}
+              type="button"
+              role="tab"
+              aria-selected={cat === c}
+              className={`chip ${cat === c ? 'active' : ''}`}
+              onClick={() => setCat(c)}
+            >
+              {c}
+            </button>
           ))}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 460, overflowY: 'auto' }}>
+
+        <div className="diagram-gallery-grid">
           {filtered.map((t) => {
             const fav = favoriteTemplates.includes(t.id);
             return (
-              <div key={t.id} className="list-card" role="button" tabIndex={0} onClick={() => applyTemplate(t)}>
-                <div className="field-row">
-                  <span style={{ fontSize: 12, fontWeight: 600 }}>{t.title}</span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <span className="badge" style={{ fontSize: 9.5 }}>{t.category}</span>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-icon"
-                      style={{ width: 22, height: 22 }}
-                      aria-label="Favorite template"
-                      onClick={(e) => { e.stopPropagation(); toggleFavoriteTemplate(t.id); }}
-                    >
-                      <Star size={12} fill={fav ? 'var(--litchi)' : 'none'} color={fav ? 'var(--litchi)' : 'var(--text-muted)'} />
-                    </button>
-                  </div>
+              <div key={t.id} className="diagram-preview-card">
+                <div className="diagram-preview-thumb-wrap" style={{ aspectRatio: '3 / 4', padding: 0, cursor: 'pointer' }} onClick={() => applyTemplate(t)}>
+                  <img
+                    src={`/textures/templates/${t.id}.png`}
+                    alt={t.title}
+                    className="diagram-preview-thumb"
+                    style={{ objectFit: 'cover', objectPosition: 'top center' }}
+                    loading="lazy"
+                  />
                 </div>
-                <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>{t.description}</span>
+                <span className="diagram-preview-title" title={t.title}>{t.title}</span>
+                <div className="diagram-preview-actions">
+                  <button type="button" className="btn btn-sm btn-primary" onClick={() => applyTemplate(t)}>
+                    Use
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={{ flex: '0 0 auto', padding: '0 7px' }}
+                    aria-label="Favorite template"
+                    onClick={() => toggleFavoriteTemplate(t.id)}
+                  >
+                    <Star size={12} color={fav ? 'var(--litchi)' : 'var(--text-muted)'} />
+                  </button>
+                </div>
               </div>
             );
           })}

@@ -18,18 +18,19 @@ interface LeafSpec {
  * Pure matte SVG shapes tinted strictly via CSS variables so dark & light themes adapt instantaneously.
  */
 const DRIFTING_LEAVES: LeafSpec[] = [
-  { id: 1, left: '6%', top: '8%', size: 28, rot: -18, dur: 19, delay: -3, variant: 1, opacity: 0.24 },
-  { id: 2, left: '22%', top: '18%', size: 20, rot: 34, dur: 23, delay: -11, variant: 2, opacity: 0.18 },
-  { id: 3, left: '44%', top: '4%', size: 24, rot: -32, dur: 21, delay: -7, variant: 3, opacity: 0.17 },
-  { id: 4, left: '72%', top: '12%', size: 26, rot: 22, dur: 25, delay: -15, variant: 1, opacity: 0.22 },
-  { id: 5, left: '90%', top: '22%', size: 22, rot: -45, dur: 20, delay: -5, variant: 2, opacity: 0.20, hasBerry: true },
-  { id: 6, left: '12%', top: '44%', size: 22, rot: 48, dur: 24, delay: -18, variant: 3, opacity: 0.19 },
-  { id: 7, left: '84%', top: '52%', size: 30, rot: -20, dur: 22, delay: -9, variant: 1, opacity: 0.23 },
-  { id: 8, left: '30%', top: '76%', size: 25, rot: 14, dur: 26, delay: -14, variant: 2, opacity: 0.20 },
-  { id: 9, left: '58%', top: '68%', size: 21, rot: -38, dur: 19, delay: -4, variant: 3, opacity: 0.17 },
-  { id: 10, left: '78%', top: '82%', size: 27, rot: 28, dur: 24, delay: -12, variant: 1, opacity: 0.22, hasBerry: true },
-  { id: 11, left: '8%', top: '86%', size: 24, rot: -12, dur: 22, delay: -16, variant: 2, opacity: 0.21 },
-  { id: 12, left: '52%', top: '90%', size: 19, rot: 40, dur: 20, delay: -8, variant: 3, opacity: 0.16 },
+  // Kept strictly clear of the top-left app logo zone so the Lipi brand mark stays uncluttered
+  { id: 1, left: '62%', top: '8%', size: 24, rot: 22, dur: 24, delay: -15, variant: 1, opacity: 0.20 },
+  { id: 2, left: '84%', top: '16%', size: 22, rot: -40, dur: 21, delay: -5, variant: 2, opacity: 0.20, hasBerry: true },
+  { id: 3, left: '8%', top: '34%', size: 24, rot: -18, dur: 20, delay: -3, variant: 1, opacity: 0.20 },
+  { id: 4, left: '12%', top: '52%', size: 22, rot: 46, dur: 24, delay: -18, variant: 3, opacity: 0.18 },
+  { id: 5, left: '86%', top: '44%', size: 28, rot: -20, dur: 22, delay: -9, variant: 1, opacity: 0.22 },
+  { id: 6, left: '26%', top: '68%', size: 23, rot: 16, dur: 25, delay: -14, variant: 2, opacity: 0.19 },
+  { id: 7, left: '64%', top: '66%', size: 21, rot: -36, dur: 19, delay: -4, variant: 3, opacity: 0.17 },
+  { id: 8, left: '78%', top: '80%', size: 27, rot: 28, dur: 24, delay: -12, variant: 1, opacity: 0.22, hasBerry: true },
+  { id: 9, left: '8%', top: '84%', size: 24, rot: -12, dur: 22, delay: -16, variant: 2, opacity: 0.20 },
+  { id: 10, left: '48%', top: '88%', size: 20, rot: 38, dur: 21, delay: -8, variant: 3, opacity: 0.17 },
+  { id: 11, left: '34%', top: '28%', size: 19, rot: -28, dur: 23, delay: -11, variant: 2, opacity: 0.15 },
+  { id: 12, left: '90%', top: '68%', size: 22, rot: 24, dur: 22, delay: -7, variant: 3, opacity: 0.19 },
 ];
 
 const LitchiLeafMark: React.FC<{ hasBerry?: boolean }> = ({ hasBerry }) => (
@@ -69,57 +70,7 @@ const LitchiLeafMark: React.FC<{ hasBerry?: boolean }> = ({ hasBerry }) => (
 export const BotanicalBackdrop: React.FC = () => {
   return (
     <div className="lipi-botanical-backdrop" aria-hidden="true">
-      {/* Subtle anchored swaying litchi sprig — upper left */}
-      <svg
-        className="lipi-sprig lipi-sprig-tl"
-        viewBox="0 0 180 150"
-        fill="none"
-      >
-        <path
-          d="M-8 18 C34 26, 76 54, 128 106"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.52"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-        <path
-          d="M36 30 C28 12, 42 1, 64 7 C58 24, 46 31, 36 30 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.34"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.48"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M66 49 C78 28, 102 22, 122 33 C106 50, 84 55, 66 49 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.30"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.46"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M68 54 C46 58, 28 74, 24 95 C46 92, 65 77, 68 54 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.28"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.44"
-          strokeWidth="0.9"
-        />
-        <path
-          d="M104 82 C122 72, 148 76, 162 94 C140 104, 118 99, 104 82 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.26"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.44"
-          strokeWidth="0.9"
-        />
-        <path d="M98 76 C94 90, 92 100, 90 106" stroke="var(--leaf-stroke)" strokeOpacity="0.42" strokeWidth="0.9" />
-        <circle cx="88" cy="112" r="5.5" fill="var(--leaf-berry)" fillOpacity="0.44" />
-        <circle cx="98" cy="108" r="4.2" fill="var(--leaf-berry)" fillOpacity="0.34" />
-      </svg>
-
-      {/* Subtle anchored swaying litchi sprig — lower right */}
+      {/* Subtle anchored swaying litchi sprig — lower right (top-left logo zone kept completely clear) */}
       <svg
         className="lipi-sprig lipi-sprig-br"
         viewBox="0 0 180 150"

@@ -68,9 +68,9 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   await page.waitForSelector('.lipi-botanical-backdrop', { timeout: 15000 });
   await page.waitForTimeout(700);
 
-  // Confirm 12 drifting leaves + 3 sprigs rendered and liquid glass floating bottom nav dock
+  // Confirm 12 drifting leaves + 2 sprigs (top-left logo zone kept clear!) and liquid glass floating bottom nav dock
   expect(await page.locator('.lipi-drift-leaf').count()).toBe(12);
-  expect(await page.locator('.lipi-sprig').count()).toBe(3);
+  expect(await page.locator('.lipi-sprig').count()).toBe(2);
   const navStyle = await page.locator('.lipi-mobile-nav').evaluate((el) => {
     const cs = getComputedStyle(el);
     return { radius: cs.borderRadius, blur: cs.backdropFilter };
@@ -121,6 +121,59 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   await page.keyboard.press('Escape');
   await page.waitForTimeout(500);
   await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-tripo-light.png') });
+
+  expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
+});
+
+test('verify real B.Tech diagram & template galleries, packages, mobile settings margins, and clean logo area', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+
+  // Mobile 390x844 — clean logo zone + obsidian dark + settings left/right margin check
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-clean-logo-dark.png') });
+
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(300);
+  const sheetRect = await page.locator('.lipi-settings-sheet').boundingBox();
+  expect(sheetRect).not.toBeNull();
+  expect(sheetRect!.x).toBeGreaterThanOrEqual(12);
+  expect(390 - (sheetRect!.x + sheetRect!.width)).toBeGreaterThanOrEqual(12);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-settings-margins-dark.png') });
+
+  // Switch to light mode & inspect clean alabaster palette
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-clean-logo-light.png') });
+
+  // Desktop 1440x900 — B.Tech Diagrams gallery, Templates gallery, Packages
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+
+  await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
+  await page.waitForTimeout(500);
+  const diagImgs = await page.locator('.diagram-preview-thumb').count();
+  expect(diagImgs).toBe(54);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-btech-gallery.png') });
+
+  await page.getByRole('button', { name: 'Templates', exact: true }).click();
+  await page.waitForTimeout(500);
+  const tplImgs = await page.locator('.diagram-preview-thumb').count();
+  expect(tplImgs).toBe(16);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-templates-gallery.png') });
+
+  await page.getByRole('button', { name: 'Packages', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-packages-clean.png') });
 
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });
