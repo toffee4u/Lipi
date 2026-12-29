@@ -75,13 +75,13 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
     const cs = getComputedStyle(el);
     return { radius: cs.borderRadius, blur: cs.backdropFilter };
   });
-  expect(navStyle.radius).toBe('28px');
+  expect(navStyle.radius).toBe('9999px');
   expect(navStyle.blur).toContain('blur');
 
   // Confirm no horizontal overflow at 390px
   const overflow390 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow390).toBeLessThanOrEqual(1);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-glass-write-dark.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-tripo-write-dark.png') });
 
   // Switch to Light theme via Settings sheet
   await page.getByRole('button', { name: 'Open settings' }).click();
@@ -90,7 +90,7 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   await page.waitForTimeout(250);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(450);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-glass-write-light.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-tripo-write-light.png') });
 
   // Switch to Preview tab (dark again)
   await page.getByRole('button', { name: 'Open settings' }).click();
@@ -100,7 +100,7 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
   await page.waitForTimeout(700);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-glass-preview-dark.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-tripo-preview-dark.png') });
 
   // Check 320px width for zero horizontal overflow
   await page.getByRole('button', { name: 'Write', exact: true }).click();
@@ -113,14 +113,14 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
   await page.waitForTimeout(700);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-glass-dark.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-tripo-dark.png') });
 
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.waitForTimeout(200);
   await page.getByRole('radio', { name: 'Light' }).click();
   await page.keyboard.press('Escape');
   await page.waitForTimeout(500);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-glass-light.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-tripo-light.png') });
 
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });

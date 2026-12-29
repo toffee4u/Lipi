@@ -9,7 +9,7 @@ import {
   FolderOpen,
   ChevronRight,
   Settings,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 import { INK_PROFILES, HUMANIZATION_PRESETS } from '../core/config.js';
 import { DEFAULT_PAPER_EFFECTS, getPaperPreset } from '../engines/paper-engine/presets.js';
