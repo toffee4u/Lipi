@@ -73,6 +73,136 @@ textarea:focus-visible,
   width: 100vw;
   overflow: hidden;
   background: var(--bg-app);
+  position: relative;
+}
+
+/* ---------- Full-Screen Botanical Litchi Leaf Ambient Animation ---------- */
+.lipi-botanical-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lipi-sprig {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.lipi-sprig-tl {
+  top: -12px;
+  left: -16px;
+  width: 175px;
+  height: 145px;
+  transform-origin: 8px 18px;
+  animation: lipiSwayA 14s ease-in-out infinite;
+}
+
+.lipi-sprig-tr {
+  top: -6px;
+  right: -12px;
+  width: 136px;
+  height: 108px;
+  transform-origin: 128px 12px;
+  animation: lipiSwayB 16s ease-in-out infinite;
+}
+
+.lipi-sprig-br {
+  right: -14px;
+  bottom: 44px;
+  width: 170px;
+  height: 142px;
+  transform-origin: 168px 130px;
+  animation: lipiSwayA 15s ease-in-out infinite reverse;
+}
+
+.lipi-drift-leaf {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.lipi-drift-v1 {
+  animation-name: lipiLeafDrift1;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.lipi-drift-v2 {
+  animation-name: lipiLeafDrift2;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.lipi-drift-v3 {
+  animation-name: lipiLeafDrift3;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes lipiSwayA {
+  0%, 100% { transform: rotate(-1.6deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(2.4deg) translate3d(3px, 2px, 0); }
+}
+
+@keyframes lipiSwayB {
+  0%, 100% { transform: rotate(2.0deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(-2.2deg) translate3d(-3px, 2px, 0); }
+}
+
+@keyframes lipiLeafDrift1 {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, -24px, 0) rotate(calc(var(--leaf-base-rot) - 18deg)) scale(0.94);
+  }
+  18%, 76% {
+    opacity: var(--leaf-op);
+  }
+  50% {
+    transform: translate3d(26px, 22px, 0) rotate(calc(var(--leaf-base-rot) + 14deg)) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, 68px, 0) rotate(calc(var(--leaf-base-rot) + 38deg)) scale(0.92);
+  }
+}
+
+@keyframes lipiLeafDrift2 {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, -20px, 0) rotate(calc(var(--leaf-base-rot) + 14deg)) scale(0.96);
+  }
+  20%, 78% {
+    opacity: var(--leaf-op);
+  }
+  50% {
+    transform: translate3d(-24px, 24px, 0) rotate(calc(var(--leaf-base-rot) - 22deg)) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(14px, 64px, 0) rotate(calc(var(--leaf-base-rot) - 42deg)) scale(0.94);
+  }
+}
+
+@keyframes lipiLeafDrift3 {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 16px, 0) rotate(calc(var(--leaf-base-rot) - 12deg)) scale(0.92);
+  }
+  22%, 76% {
+    opacity: var(--leaf-op);
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0) rotate(calc(var(--leaf-base-rot) + 18deg)) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38px, 14px, 0) rotate(calc(var(--leaf-base-rot) + 34deg)) scale(0.95);
+  }
 }
 
 /* ---------- Top Navigation & Botanical Header Vine ---------- */
@@ -84,12 +214,13 @@ textarea:focus-visible,
   justify-content: space-between;
   gap: 10px;
   padding: 0 14px 4px;
-  background: var(--bg-app);
+  background: transparent;
   position: relative;
   z-index: 30;
 }
 
-.lipi-header-vine {
+.lipi-header-vine,
+.lipi-header-vine-marks {
   position: absolute;
   left: 0;
   right: 0;
@@ -98,6 +229,10 @@ textarea:focus-visible,
   height: 18px;
   pointer-events: none;
   z-index: 3;
+}
+
+.lipi-header-vine-marks {
+  z-index: 4;
 }
 
 .lipi-brand {
@@ -371,6 +506,7 @@ textarea:focus-visible,
   display: flex;
   overflow: hidden;
   position: relative;
+  z-index: 2;
 }
 
 .lipi-sidebar {
@@ -452,7 +588,7 @@ textarea:focus-visible,
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--bg-app);
+  background: transparent;
   overflow: hidden;
 }
 
@@ -464,7 +600,7 @@ textarea:focus-visible,
   justify-content: space-between;
   padding: 4px 12px 0;
   gap: 8px;
-  background: var(--bg-app);
+  background: transparent;
 }
 
 .lipi-segmented {
@@ -727,16 +863,67 @@ textarea:focus-visible,
 .lipi-editor-meta-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 9px 14px 2px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px 2px;
   flex-shrink: 0;
+}
+
+.lipi-undo-redo-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lipi-mobile-fmt-strip {
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.lipi-mobile-fmt-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.lipi-fmt-pill {
+  height: 33px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform 110ms ease;
+}
+
+.lipi-fmt-pill svg {
+  color: var(--text-secondary);
+}
+
+.lipi-fmt-pill:active {
+  transform: scale(0.95);
+  background: var(--selection-bg);
+  border-color: var(--primary);
 }
 
 .lipi-char-count {
   font-size: 12.5px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.lipi-mobile-words {
+  display: none;
 }
 
 .lipi-editor-tip {
@@ -838,7 +1025,7 @@ textarea:focus-visible,
   flex: 1;
   min-height: 0;
   overflow: auto;
-  background: var(--bg-canvas-well);
+  background: var(--canvas-well-tint);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -1320,6 +1507,8 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   border-top: 1px solid var(--border-subtle);
   font-size: 11.5px;
   color: var(--text-secondary);
+  position: relative;
+  z-index: 5;
 }
 
 .lipi-status-group {
@@ -2157,30 +2346,49 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
 
   .lipi-editor-tip.show-mobile {
     display: block !important;
+    margin: 2px 16px 6px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .lipi-mobile-fmt-strip.show-mobile {
+    display: flex !important;
+    justify-content: flex-start;
+    padding: 0 12px 8px;
+  }
+
+  .lipi-mobile-words {
+    display: inline;
   }
 
   .lipi-mobile-cta-wrap.show-mobile {
     display: flex !important;
+    padding: 0 0 2px;
   }
 
   .lipi-topbar {
-    height: 60px;
-    padding: 4px 16px 6px;
+    height: 58px;
+    padding: 4px 16px 4px;
   }
 
   .lipi-brand-logo {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .lipi-wordmark {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .lipi-panes {
-    padding: 10px 14px 8px;
+    padding: 8px 12px 18px;
     flex-direction: column;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lipi-write-shell {
+    gap: 10px;
   }
 
   .lipi-card {
@@ -2189,26 +2397,111 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   }
 
   .lipi-editor-card {
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
 
   .lipi-writing-head {
-    padding: 14px 16px 6px;
+    padding: 12px 15px 4px;
+  }
+
+  .lipi-writing-emblem {
+    width: 36px;
+    height: 36px;
   }
 
   .lipi-writing-title {
-    font-size: 22px;
+    font-size: 21px;
+  }
+
+  .lipi-wave-divider {
+    margin: 0 14px 3px;
+    height: 9px;
   }
 
   .lipi-editorial-actions {
-    gap: 20px;
-    padding: 4px 14px 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 4px 14px 8px;
+  }
+
+  .lipi-action-pill-mobile {
+    height: 38px;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .lipi-action-pill-mobile:active {
+    background: var(--selection-bg);
+    border-color: var(--primary);
+  }
+
+  .lipi-editor-well {
+    min-height: 220px;
+    margin: 0 12px;
+    border-radius: 16px;
   }
 
   .lipi-textarea {
-    font-size: 15.5px;
-    line-height: 1.7;
-    padding: 16px 18px;
+    min-height: 210px;
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 14px 15px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lipi-touch-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+  }
+
+  .lipi-support-box {
+    margin: 4px 12px 0;
+    padding: 6px 10px;
+    border-radius: 13px;
+    gap: 0;
+  }
+
+  .lipi-support-links {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .lipi-support-links .lipi-text-action {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .lipi-generate-cta {
+    height: 46px;
+    padding: 0 28px;
+    font-size: 14.5px;
+  }
+
+  .lipi-sprig-tl {
+    width: 140px;
+    height: 118px;
+    top: -10px;
+    left: -14px;
+  }
+
+  .lipi-sprig-tr {
+    width: 104px;
+    height: 82px;
+  }
+
+  .lipi-sprig-br {
+    width: 138px;
+    height: 114px;
+    bottom: 58px;
   }
 
   .lipi-canvas-toolbar {
@@ -2226,29 +2519,42 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
     padding: 12px;
   }
 
+  /* Organic curved bottom nav — ZERO straight border line, vine tucked low & matching top */
   .lipi-mobile-nav-shell {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    background: var(--bg-app);
+    background: transparent;
+    position: relative;
+    z-index: 25;
+    margin-top: -12px;
   }
 
-  .lipi-nav-vine {
+  .lipi-nav-wave-bg,
+  .lipi-nav-vine-marks {
     display: block;
     width: 100%;
-    height: 18px;
+    height: 22px;
     flex-shrink: 0;
     pointer-events: none;
-    margin-bottom: -2px;
-    position: relative;
+    margin-bottom: -1px;
+  }
+
+  .lipi-nav-vine-marks {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
     z-index: 2;
   }
 
   .lipi-mobile-nav {
     display: block;
     background: var(--bg-nav);
-    border-top: 1px solid var(--border-subtle);
-    padding: 6px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    border-top: none;
+    padding: 4px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    z-index: 3;
   }
 
   .lipi-mobile-nav-inner {
@@ -2312,7 +2618,8 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   }
 
   .lipi-toast {
-    bottom: 86px;
+    top: calc(var(--topbar-h) + 12px);
+    bottom: auto;
     max-width: calc(100vw - 24px);
     text-align: center;
   }
@@ -2327,8 +2634,9 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
     gap: 12px;
   }
 
-  .lipi-text-action {
-    font-size: 12px;
+  .lipi-action-pill-mobile {
+    font-size: 11.5px;
+    padding: 0 8px;
   }
 
   .lipi-writing-title {
@@ -2346,5 +2654,14 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   *::after {
     transition-duration: 0ms !important;
     animation-duration: 0ms !important;
+  }
+
+  .lipi-sprig,
+  .lipi-drift-leaf {
+    animation: none !important;
+  }
+
+  .lipi-drift-leaf {
+    opacity: calc(var(--leaf-op) * 0.7);
   }
 }

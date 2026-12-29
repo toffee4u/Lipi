@@ -27,6 +27,11 @@
   --litchi-muted: #B87B8D;
   --botanical: #8D9C80;
   --botanical-line: #525258;
+  --leaf-fill: #8EA17F;
+  --leaf-stroke: #A7B999;
+  --leaf-vein: #B8C7AB;
+  --leaf-berry: #E7A0B5;
+  --canvas-well-tint: rgba(31, 31, 35, 0.80);
 
   /* Typography Ink — Warm Cream-Ivory */
   --text-primary: #F2EFE5;
@@ -76,6 +81,11 @@
   --litchi-muted: #A96778;
   --botanical: #7A8A6A;
   --botanical-line: #CFC9C0;
+  --leaf-fill: #6D805B;
+  --leaf-stroke: #5A6D49;
+  --leaf-vein: #4C5F3D;
+  --leaf-berry: #CE7E94;
+  --canvas-well-tint: rgba(231, 226, 217, 0.78);
 
   /* Typography Ink — Deep Soft Graphite */
   --text-primary: #343238;

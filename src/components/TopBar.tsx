@@ -169,26 +169,41 @@ export const TopBar: React.FC<TopBarProps> = ({ onSaveNow }) => {
         className="lipi-header-vine"
         viewBox="0 0 1200 18"
         fill="none"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
-          d="M0 11 C190 17, 360 3, 600 10 C840 17, 1020 4, 1200 11"
+          d="M0 10 C190 16, 360 2, 600 9 C840 16, 1020 3, 1200 10"
           stroke="var(--botanical-line)"
           strokeWidth="1.05"
           strokeLinecap="round"
         />
+      </svg>
+      <svg
+        className="lipi-header-vine-marks"
+        viewBox="0 0 420 18"
+        fill="none"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+      >
         <path
-          d="M46 12 C40 5, 31 5, 26 10 C33 14, 40 14, 46 12 Z"
-          fill="var(--botanical)"
+          d="M52 10 C45 3, 35 3, 28 8 C37 12, 45 12, 52 10 Z"
+          fill="var(--leaf-fill)"
+          fillOpacity="0.40"
+          stroke="var(--leaf-stroke)"
+          strokeOpacity="0.55"
+          strokeWidth="0.7"
+        />
+        <circle cx="57" cy="11.5" r="2.1" fill="var(--leaf-berry)" fillOpacity="0.74" />
+        <path
+          d="M348 8 C355 14, 365 15, 372 10 C364 6, 355 6, 348 8 Z"
+          fill="var(--leaf-fill)"
           fillOpacity="0.34"
+          stroke="var(--leaf-stroke)"
+          strokeOpacity="0.50"
+          strokeWidth="0.7"
         />
-        <circle cx="52" cy="14" r="2.0" fill="var(--litchi)" fillOpacity="0.68" />
-        <path
-          d="M1134 8 C1140 14, 1149 15, 1154 10 C1147 6, 1140 6, 1134 8 Z"
-          fill="var(--botanical)"
-          fillOpacity="0.28"
-        />
+        <circle cx="343" cy="9.2" r="1.7" fill="var(--leaf-berry)" fillOpacity="0.60" />
       </svg>
     </header>
   );

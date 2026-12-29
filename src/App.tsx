@@ -3,6 +3,7 @@ import { Code2, SplitSquareHorizontal, Frame, RefreshCw } from 'lucide-react';
 import { useLipiStore } from './store/useLipiStore';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
+import { BotanicalBackdrop } from './components/BotanicalBackdrop';
 import { SourceEditor } from './components/SourceEditor';
 import { PreviewCanvas } from './components/PreviewCanvas';
 import { RightPanel } from './components/RightPanel';
@@ -229,6 +230,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="lipi-app">
+      <BotanicalBackdrop />
       <TopBar onSaveNow={handleSaveNow} />
 
       {recoveryCandidate && (

@@ -194,11 +194,11 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           <path d="M0 7 C52 2, 108 11, 178 6 C248 1, 306 10, 360 5" stroke="var(--border-subtle)" strokeWidth="1.1" />
         </svg>
 
-        {/* Clean unboxed editorial actions row (mirrors reference calm composition) */}
+        {/* Clean mobile-ergonomic editorial actions row */}
         <div className="lipi-editorial-actions" role="toolbar" aria-label="Writing actions">
           <button
             type="button"
-            className="lipi-text-action"
+            className="lipi-text-action lipi-action-pill-mobile"
             onClick={() => fileRef.current?.click()}
             title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
           >
@@ -207,12 +207,32 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </button>
           <button
             type="button"
-            className="lipi-text-action"
+            className="lipi-text-action lipi-action-pill-mobile"
             onClick={() => setActiveModal('find')}
             title="Find and replace"
           >
             <ListFilter size={15} strokeWidth={1.7} />
             <span>Editing tools</span>
+          </button>
+        </div>
+
+        {/* Mobile quick-insert formatting strip (single scrollable thumb-friendly row) */}
+        <div className="lipi-mobile-fmt-strip show-mobile" role="toolbar" aria-label="Quick formatting">
+          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n# Heading\n')}>
+            <Heading size={13} />
+            <span>Heading</span>
+          </button>
+          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n$$ x = y $$\n')}>
+            <Sigma size={13} />
+            <span>Math</span>
+          </button>
+          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret(' ~~wrong~~ ')}>
+            <Strikethrough size={13} />
+            <span>Cut</span>
+          </button>
+          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n---PAGE---\n')}>
+            <SplitSquareHorizontal size={13} />
+            <span>Break</span>
           </button>
         </div>
 
@@ -242,6 +262,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
             onChange={(e) => setSource(e.target.value)}
             placeholder="Begin writing your notes here…"
             spellCheck
+            enterKeyHint="enter"
             aria-label="Document source text"
           />
         </div>
@@ -312,13 +333,16 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
 
         {/* Quiet status & undo/redo line */}
         <div className="lipi-editor-meta-row">
-          <span className="lipi-char-count">{stats.chars} characters</span>
-          <div className="lipi-inline-row-md" style={{ display: 'inline-flex' }}>
-            <button type="button" className="lipi-text-action muted" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
+          <span className="lipi-char-count">
+            <span className="lipi-mobile-words">{stats.words} words · </span>
+            {stats.chars} chars
+          </span>
+          <div className="lipi-undo-redo-group">
+            <button type="button" className="lipi-text-action muted lipi-touch-btn" onClick={undo} disabled={past.length === 0} aria-label="Undo edit">
               <Undo2 size={14} />
               <span>Undo</span>
             </button>
-            <button type="button" className="lipi-text-action muted" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
+            <button type="button" className="lipi-text-action muted lipi-touch-btn" onClick={redo} disabled={future.length === 0} aria-label="Redo edit">
               <Redo2 size={14} />
               <span>Redo</span>
             </button>
@@ -327,19 +351,19 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
 
         {/* Calm writing tip */}
         <p className="lipi-editor-tip show-mobile">
-          Use <code>---PAGE---</code> on its own line for a page break, and <code>~~word~~</code> for a scratch-out.
+          Tip: <code>---PAGE---</code> breaks page · <code>~~word~~</code> cuts text
         </p>
 
         {/* Refined supporting module strip */}
         <div className="lipi-support-box">
-          <div className="lipi-support-status">
+          <div className="lipi-support-status hide-mobile">
             <Package size={13} style={{ color: 'var(--primary)' }} />
             <span>{enabledPackages.length} packages active · Local &amp; offline ready</span>
           </div>
           <div className="lipi-support-links">
             <button type="button" className="lipi-text-action" onClick={() => openPanel('packages')}>
               <Package size={14} />
-              <span>Packages</span>
+              <span>Packages ({enabledPackages.length})</span>
             </button>
             <button
               type="button"

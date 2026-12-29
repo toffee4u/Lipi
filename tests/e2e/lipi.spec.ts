@@ -54,3 +54,69 @@ test('verify 4 real uploaded white papers, 1 clean blank white, and simplified L
   // Zero console errors
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });
+
+test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile writing pad in dark and light themes', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+
+  // Mobile 390x844 Dark
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForSelector('.lipi-botanical-backdrop', { timeout: 15000 });
+  await page.waitForTimeout(700);
+
+  // Confirm 12 drifting leaves + 3 sprigs rendered and no straight top border on bottom nav
+  expect(await page.locator('.lipi-drift-leaf').count()).toBe(12);
+  expect(await page.locator('.lipi-sprig').count()).toBe(3);
+  const navBorderTop = await page.locator('.lipi-mobile-nav').evaluate((el) => getComputedStyle(el).borderTopWidth);
+  expect(navBorderTop).toBe('0px');
+
+  // Confirm no horizontal overflow at 390px
+  const overflow390 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow390).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-botanical-write-dark.png') });
+
+  // Switch to Light theme via Settings sheet
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(250);
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await page.waitForTimeout(250);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-botanical-write-light.png') });
+
+  // Switch to Preview tab (dark again)
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(200);
+  await page.getByRole('radio', { name: 'Dark' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Preview', exact: true }).click();
+  await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-botanical-preview-dark.png') });
+
+  // Check 320px width for zero horizontal overflow
+  await page.getByRole('button', { name: 'Write', exact: true }).click();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.waitForTimeout(300);
+  const overflow320 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow320).toBeLessThanOrEqual(1);
+
+  // Desktop 1440x900 Dark & Light
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-botanical-dark.png') });
+
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  await page.waitForTimeout(200);
+  await page.getByRole('radio', { name: 'Light' }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-botanical-light.png') });
+
+  expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
+});
