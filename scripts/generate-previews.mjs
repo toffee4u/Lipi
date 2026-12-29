@@ -4,9 +4,7 @@ import { resolve } from 'node:path';
 
 const URL = 'http://127.0.0.1:5173/';
 const DIAG_DIR = resolve(process.cwd(), 'public/textures/diagrams');
-const TPL_DIR = resolve(process.cwd(), 'public/textures/templates');
 mkdirSync(DIAG_DIR, { recursive: true });
-mkdirSync(TPL_DIR, { recursive: true });
 
 const saveDataUrl = (dataUrl, filePath) => {
   const b64 = dataUrl.split(',')[1];
@@ -146,57 +144,6 @@ for (const r of diagResults) {
   }
 }
 console.log(`Diagrams done: ${diagResults.length} total, ${blankDiag} warnings.`);
-
-console.log('Generating REAL rendered Template previews...');
-const tplResults = await page.evaluate(async () => {
-  const { LIPI_TEMPLATES } = await import('/src/data/templates.ts');
-  const { renderLipiDocument } = await import('/src/engines/rendering-engine/bridge.ts');
-  const { createInitialDocument } = await import('/src/store/useLipiStore.ts');
-  const { ensureFontLoaded } = await import('/src/engines/handwriting-engine/provider.ts');
-
-  const results = [];
-  for (const tpl of LIPI_TEMPLATES) {
-    try {
-      await ensureFontLoaded(tpl.fontFamily);
-      await document.fonts.ready;
-      const doc = createInitialDocument();
-      doc.title = tpl.title;
-      doc.source = tpl.content;
-      doc.handwriting.fontFamily = tpl.fontFamily;
-      doc.paper.presetId = tpl.paperId;
-      doc.paper.sizeId = tpl.pageSize || 'a4';
-      doc.ink.profileKey = tpl.inkKey;
-      doc.paperEffects = {
-        ...doc.paperEffects,
-        bgFrameEnabled: false,
-        cameraEnabled: false,
-        nightLight: 0,
-      };
-      const out = renderLipiDocument(doc, { performanceMode: true, cleanPrintable: true, renderObjects: false });
-      const cv = out.pages[0]?.canvas;
-      if (!cv) {
-        results.push({ id: tpl.id, ok: false, error: 'no canvas' });
-        continue;
-      }
-      const thumb = document.createElement('canvas');
-      thumb.width = 270;
-      thumb.height = Math.round((270 * cv.height) / Math.max(1, cv.width));
-      const tctx = thumb.getContext('2d');
-      tctx.fillStyle = '#ffffff';
-      tctx.fillRect(0, 0, thumb.width, thumb.height);
-      tctx.drawImage(cv, 0, 0, thumb.width, thumb.height);
-      results.push({ id: tpl.id, ok: true, dataUrl: thumb.toDataURL('image/png') });
-    } catch (err) {
-      results.push({ id: tpl.id, ok: false, error: String(err) });
-    }
-  }
-  return results;
-});
-
-for (const r of tplResults) {
-  if (r.dataUrl) saveDataUrl(r.dataUrl, resolve(TPL_DIR, `${r.id}.png`));
-  console.log(`  [${r.ok ? 'OK' : 'ERR'}] tpl ${r.id} ${r.error ?? ''}`);
-}
 
 await browser.close();
 console.log('ALL DONE!');

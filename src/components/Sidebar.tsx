@@ -7,9 +7,6 @@ import {
   Sigma,
   Layers,
   Sparkles,
-  BookTemplate,
-  Package,
-  FolderOpen,
   Settings,
   ChevronsLeft,
   ChevronsRight,
@@ -24,9 +21,6 @@ const NAV_ITEMS: Array<{ id: NavSection; label: string; icon: React.ComponentTyp
   { id: 'mathematics', label: 'Mathematics', icon: Sigma },
   { id: 'elements', label: 'Elements', icon: Layers },
   { id: 'humanization', label: 'Humanization', icon: Sparkles },
-  { id: 'templates', label: 'Templates', icon: BookTemplate },
-  { id: 'packages', label: 'Packages', icon: Package },
-  { id: 'projects', label: 'Projects', icon: FolderOpen },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 

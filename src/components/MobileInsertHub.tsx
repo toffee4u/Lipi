@@ -5,11 +5,8 @@ import {
   Code2,
   Sigma,
   Layers,
-  BookTemplate,
-  Package,
   Sparkles,
   ChevronRight,
-  FolderOpen,
 } from './icons';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 
@@ -19,12 +16,9 @@ const INSERT_ITEMS: Array<{
   desc: string;
   icon: React.ComponentType<{ size?: number }>;
 }> = [
-  { id: 'diagrams', label: 'Diagrams & B.Tech Library', desc: '47 subject-wise diagrams, prompts & SVG', icon: Shapes },
-  { id: 'mathematics', label: 'Mathematics & Equations', desc: 'KaTeX LaTeX builder & templates', icon: Sigma },
+  { id: 'diagrams', label: 'Diagrams & B.Tech Library', desc: '54 subject-wise diagrams with real previews', icon: Shapes },
+  { id: 'mathematics', label: 'Mathematics & Equations', desc: 'KaTeX LaTeX builder & B.Tech formulas', icon: Sigma },
   { id: 'elements', label: 'Elements & Layers', desc: 'Images, shapes, locking & ordering', icon: Layers },
-  { id: 'templates', label: 'Templates', desc: '16 editable notebook & study layouts', icon: BookTemplate },
-  { id: 'packages', label: 'Packages', desc: 'Enable or browse syntax modules', icon: Package },
-  { id: 'projects', label: 'Pages & Projects', desc: 'Add pages, reorder & local saves', icon: FolderOpen },
 ];
 
 export const MobileInsertHub: React.FC = () => {
@@ -34,7 +28,7 @@ export const MobileInsertHub: React.FC = () => {
     <section className="lipi-mobile-hub" aria-label="Insert diagrams, equations, and elements">
       <div className="lipi-hub-head">
         <h1 className="lipi-hub-title">Insert</h1>
-        <p className="lipi-hub-subtitle">Add diagrams, equations, templates, or manage pages</p>
+        <p className="lipi-hub-subtitle">Add diagrams, equations, or canvas elements</p>
       </div>
 
       {/* Primary Quick Creation Row */}

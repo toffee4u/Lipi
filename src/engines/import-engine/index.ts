@@ -1,14 +1,29 @@
 /**
  * Lipi Client-Side Document Importer
- * Supports TXT, Markdown, Lipi notes (with frontmatter), Lipi Document JSON,
+ * Supports TXT, Markdown (with optional YAML frontmatter), Lipi Document JSON,
  * Diagram JSON, sanitized SVG, PNG/JPG images, DOCX (via mammoth), and PDF text extraction
  * (via pdfjs-dist, explicitly distinguishing extractable text vs scanned/image-only PDFs).
  */
 
-import { splitFrontmatter } from '../../../shared/note-format.mjs';
 import { validateDiagramJson, type LipiDiagram } from '../../schemas/diagramSchema';
 import { validateDocumentJson, type LipiDocument } from '../../schemas/documentSchema';
 import { sanitizeSvg } from '../diagram-engine/svgSanitizer';
+
+function splitFrontmatter(raw: string): {
+  hasFrontmatter: boolean;
+  meta: Record<string, string>;
+  body: string;
+  errors: Array<{ message: string }>;
+} {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { hasFrontmatter: false, meta: {}, body: raw, errors: [] };
+  const meta: Record<string, string> = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const idx = line.indexOf(':');
+    if (idx > 0) meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+  }
+  return { hasFrontmatter: true, meta, body: m[2], errors: [] };
+}
 
 export type ImportResult =
   | { kind: 'text'; filename: string; text: string; meta?: Record<string, unknown>; warnings: string[] }

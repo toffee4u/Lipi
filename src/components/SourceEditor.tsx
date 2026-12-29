@@ -10,7 +10,6 @@ import {
   Strikethrough,
   Sigma,
   SplitSquareHorizontal,
-  Package,
   Sparkles,
   Eye,
   AlertTriangle,
@@ -40,7 +39,6 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
     redo,
     past,
     future,
-    enabledPackages,
     setActiveNav,
     setRightPanelOpen,
     setActiveModal,
@@ -141,7 +139,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
     }
   };
 
-  const openPanel = (section: 'packages' | 'mathematics' | 'diagrams') => {
+  const openPanel = (section: 'mathematics' | 'diagrams') => {
     if (window.innerWidth < 1024) setMobileSheet(section);
     else {
       setActiveNav(section);
@@ -356,14 +354,10 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
 
         {/* Refined supporting module strip */}
         <div className="lipi-support-box">
-          <div className="lipi-support-status hide-mobile">
-            <Package size={13} style={{ color: 'var(--primary)' }} />
-            <span>{enabledPackages.length} packages active · Local &amp; offline ready</span>
-          </div>
           <div className="lipi-support-links">
-            <button type="button" className="lipi-text-action" onClick={() => openPanel('packages')}>
-              <Package size={14} />
-              <span>Packages ({enabledPackages.length})</span>
+            <button type="button" className="lipi-text-action" onClick={() => openPanel('diagrams')}>
+              <Sigma size={14} />
+              <span>B.Tech Diagrams</span>
             </button>
             <button
               type="button"

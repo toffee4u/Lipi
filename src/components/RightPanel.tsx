@@ -7,13 +7,10 @@ import { DiagramsPanel } from './panels/DiagramsPanel';
 import { MathPanel } from './panels/MathPanel';
 import { ElementsPanel } from './panels/ElementsPanel';
 import { HumanizationPanel } from './panels/HumanizationPanel';
-import { TemplatesPanel } from './panels/TemplatesPanel';
-import { PackagesPanel } from './panels/PackagesPanel';
-import { ProjectsPanel } from './panels/ProjectsPanel';
 import { SettingsPanel } from './panels/SettingsPanel';
 
 interface RightPanelProps {
-  onSaveNow: () => Promise<void>;
+  onSaveNow?: () => Promise<void>;
   overrideSection?: NavSection;
   onClose?: () => void;
 }
@@ -26,13 +23,10 @@ const TITLES: Record<NavSection, string> = {
   mathematics: 'Mathematics',
   elements: 'Elements & Layers',
   humanization: 'Humanization & Corrections',
-  templates: 'Templates',
-  packages: 'Packages',
-  projects: 'Projects & Pages',
   settings: 'Settings',
 };
 
-export const RightPanel: React.FC<RightPanelProps> = ({ onSaveNow, overrideSection, onClose }) => {
+export const RightPanel: React.FC<RightPanelProps> = ({ overrideSection, onClose }) => {
   const { activeNav, rightPanelOpen, setRightPanelOpen } = useLipiStore();
   const section = overrideSection || activeNav;
   if (!overrideSection && !rightPanelOpen) return null;
@@ -44,9 +38,6 @@ export const RightPanel: React.FC<RightPanelProps> = ({ onSaveNow, overrideSecti
       case 'mathematics': return <MathPanel />;
       case 'elements': return <ElementsPanel />;
       case 'humanization': return <HumanizationPanel />;
-      case 'templates': return <TemplatesPanel />;
-      case 'packages': return <PackagesPanel />;
-      case 'projects': return <ProjectsPanel onSaveNow={onSaveNow} />;
       case 'settings': return <SettingsPanel />;
       case 'handwriting':
       case 'workspace':

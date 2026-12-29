@@ -125,7 +125,7 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });
 
-test('verify real B.Tech diagram & template galleries, packages, mobile settings margins, and clean logo area', async ({ page }) => {
+test('verify real B.Tech diagram gallery, mobile settings margins, and clean logo area', async ({ page }) => {
   const consoleErrors: string[] = [];
   page.on('pageerror', (err) => consoleErrors.push(err.message));
   page.on('console', (msg) => {
@@ -136,7 +136,7 @@ test('verify real B.Tech diagram & template galleries, packages, mobile settings
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-clean-logo-dark.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-final-dark.png') });
 
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.waitForTimeout(300);
@@ -144,36 +144,30 @@ test('verify real B.Tech diagram & template galleries, packages, mobile settings
   expect(sheetRect).not.toBeNull();
   expect(sheetRect!.x).toBeGreaterThanOrEqual(12);
   expect(390 - (sheetRect!.x + sheetRect!.width)).toBeGreaterThanOrEqual(12);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-settings-margins-dark.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-settings-final.png') });
 
   // Switch to light mode & inspect clean alabaster palette
   await page.getByRole('radio', { name: 'Light' }).click();
   await page.keyboard.press('Escape');
   await page.waitForTimeout(450);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-clean-logo-light.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-final-light.png') });
 
-  // Desktop 1440x900 — B.Tech Diagrams gallery, Templates gallery, Packages
+  // Desktop 1440x900 — confirm Templates/Packages/Projects removed & B.Tech Diagrams gallery has 54 previews
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).click();
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
 
+  expect(await page.getByRole('button', { name: 'Templates', exact: true }).count()).toBe(0);
+  expect(await page.getByRole('button', { name: 'Packages', exact: true }).count()).toBe(0);
+  expect(await page.getByRole('button', { name: 'Projects', exact: true }).count()).toBe(0);
+
   await page.getByRole('button', { name: 'Diagrams', exact: true }).click();
   await page.waitForTimeout(500);
   const diagImgs = await page.locator('.diagram-preview-thumb').count();
   expect(diagImgs).toBe(54);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-btech-gallery.png') });
-
-  await page.getByRole('button', { name: 'Templates', exact: true }).click();
-  await page.waitForTimeout(500);
-  const tplImgs = await page.locator('.diagram-preview-thumb').count();
-  expect(tplImgs).toBe(16);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-templates-gallery.png') });
-
-  await page.getByRole('button', { name: 'Packages', exact: true }).click();
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-packages-clean.png') });
+  await page.screenshot({ path: resolve(SHOT_DIR, 'desktop-final-diagrams.png') });
 
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });

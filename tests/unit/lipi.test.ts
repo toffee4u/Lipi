@@ -25,8 +25,6 @@ import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../src/schemas/di
 import { SAMPLE_FULL_DOCUMENT_JSON, validateDocumentJson } from '../../src/schemas/documentSchema';
 import { resolveAnchorPoint, exportDiagramToSvg } from '../../src/engines/diagram-engine/jsonRenderer';
 import { sanitizeSvg } from '../../src/engines/diagram-engine/svgSanitizer';
-import { LIPI_TEMPLATES } from '../../src/data/templates';
-import { LIPI_PACKAGES } from '../../src/data/packages';
 import {
   BTECH_DIAGRAMS,
   BTECH_SUBJECTS,
@@ -308,12 +306,13 @@ describe('Lipi JSON Schemas, Anchor Updates & SVG Security', () => {
   });
 });
 
-describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
-  it('provides 16+ editable templates, 12+ packages, and validated B.Tech subject diagrams', () => {
-    expect(LIPI_TEMPLATES.length).toBeGreaterThanOrEqual(15);
-    expect(LIPI_PACKAGES.length).toBeGreaterThanOrEqual(12);
-    expect(BTECH_SUBJECTS.length).toBeGreaterThanOrEqual(10);
-    expect(BTECH_DIAGRAMS.length).toBeGreaterThanOrEqual(30);
+describe('Lipi B.Tech Diagrams, Assets & UI Guards', () => {
+  it('provides 54 validated B.Tech subject diagrams with real PNG previews and zero watermarks', () => {
+    expect(BTECH_SUBJECTS.length).toBeGreaterThanOrEqual(12);
+    expect(BTECH_DIAGRAMS.length).toBeGreaterThanOrEqual(54);
+    for (const entry of BTECH_DIAGRAMS) {
+      expect(existsSync(resolve(ROOT, `public/textures/diagrams/${entry.id}.png`)), `missing preview for ${entry.id}`).toBe(true);
+    }
     expect(SKETCH_AI_PROMPT).toContain('[sketch:');
     expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');
     expect(SKETCH_AI_PROMPT.toLowerCase()).not.toContain('lipi');

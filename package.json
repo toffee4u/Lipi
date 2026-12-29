@@ -3,25 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Lipi — Make Digital Feel Human. Professional Handwriting & Scientific Document Creation Studio built on Lipi.",
+  "description": "Lipi — Make Digital Feel Human. Handwriting & Scientific Document Studio.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 4173",
-    "serve:legacy": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "verify": "node scripts/verify-waves.mjs && node scripts/verify-sketch.mjs && node scripts/verify-spatial.mjs && node scripts/verify-skill.mjs",
-    "verify:sketch": "node scripts/verify-sketch.mjs",
-    "verify:spatial": "node scripts/verify-spatial.mjs",
-    "verify:skill": "node scripts/verify-skill.mjs",
-    "verify:notes": "node scripts/verify-notes.mjs && node scripts/verify-mcp.mjs",
-    "mcp": "node mcp/server.mjs",
-    "notes": "node scripts/notes-cli.mjs",
-    "notes:index": "node scripts/build-notes-index.mjs",
-    "fetch:fonts": "node scripts/fetch-fonts.mjs"
+    "fetch:fonts": "node scripts/fetch-fonts.mjs",
+    "generate:previews": "node scripts/generate-previews.mjs"
   },
   "engines": {
     "node": ">=18"

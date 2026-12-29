@@ -23,7 +23,7 @@ export const SettingsPanel: React.FC = () => {
           ))}
         </div>
         <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0 }}>
-          Botanical editorial matte stationery palette — zero neon, zero glow, zero glass effects.
+          Obsidian dark &amp; alabaster light palette with liquid glass controls.
         </p>
       </div>
 
@@ -60,8 +60,7 @@ export const SettingsPanel: React.FC = () => {
       <div className="section-group" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
         <p className="section-group-title">About Lipi</p>
         <div><strong>Lipi</strong> — Make Digital Feel Human.</div>
-        <div>Built on the open-source Lipi rendering engine (MIT © 2026 Toffee 4u @toffee4u).</div>
-        <div>UI inspired by Lipi (design inspiration only; no AGPL code reused).</div>
+        <div>© 2026 Lipi. Open-source notices in LICENSE &amp; THIRD_PARTY_NOTICES.md.</div>
       </div>
     </div>
   );

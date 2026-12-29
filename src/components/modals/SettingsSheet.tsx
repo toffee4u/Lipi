@@ -234,7 +234,7 @@ export const SettingsSheet: React.FC = () => {
                 Lipi — Make Digital Feel Human.
               </div>
               <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
-                Rendering foundation: Lipi (MIT © 2026 Toffee 4u @toffee4u).
+                © 2026 Lipi. Open-source notices in LICENSE &amp; THIRD_PARTY_NOTICES.md.
               </div>
             </div>
           </div>

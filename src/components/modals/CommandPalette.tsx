@@ -53,11 +53,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onSaveNow }) => 
       { id: 'nav-math', label: 'Open Equation Editor (KaTeX)', hint: 'Panel', run: () => { setActiveNav('mathematics'); setRightPanelOpen(true); } },
       { id: 'nav-diag', label: 'Open Diagrams & Sketch Library', hint: 'Panel', run: () => { setActiveNav('diagrams'); setRightPanelOpen(true); } },
       { id: 'nav-elem', label: 'Open Elements & Layers', hint: 'Panel', run: () => { setActiveNav('elements'); setRightPanelOpen(true); } },
-      { id: 'nav-tpl', label: 'Browse Editable Templates', hint: 'Panel', run: () => { setActiveNav('templates'); setRightPanelOpen(true); } },
-      { id: 'nav-pkg', label: 'Browse Lipi Packages', hint: 'Panel', run: () => { setActiveNav('packages'); setRightPanelOpen(true); } },
-      { id: 'nav-proj', label: 'Manage Saved Projects', hint: 'Panel', run: () => { setActiveNav('projects'); setRightPanelOpen(true); } },
-      { id: 'theme-dark', label: 'Switch Theme: Dark Matte', hint: 'Theme', run: () => setTheme('dark') },
-      { id: 'theme-light', label: 'Switch Theme: Light Stationery', hint: 'Theme', run: () => setTheme('light') },
+      { id: 'theme-dark', label: 'Switch Theme: Dark Obsidian', hint: 'Theme', run: () => setTheme('dark') },
+      { id: 'theme-light', label: 'Switch Theme: Light Alabaster', hint: 'Theme', run: () => setTheme('light') },
       { id: 'shortcuts', label: 'View Keyboard Shortcuts', hint: 'Help', run: () => setActiveModal('shortcuts') },
     ],
     [onSaveNow, setActiveModal, regenerateSeed, addPage, undo, redo, setEditMode, setActiveNav, setRightPanelOpen, setTheme]

@@ -6,7 +6,6 @@ import {
   Eye,
   FileText,
   Sparkles,
-  FolderOpen,
   ChevronRight,
   Settings,
 } from './icons';
@@ -26,9 +25,8 @@ const STYLE_ROWS: Array<{
   icon: React.ComponentType<{ size?: number }>;
 }> = [
   { id: 'handwriting', label: 'Handwriting & Ink', desc: 'Trending, Math & Symbol pairing, uploads', icon: PenLine },
-  { id: 'paper', label: 'Paper & Realism Studio', desc: '2K papers, backgrounds, folds, light & camera', icon: FileText },
+  { id: 'paper', label: 'Paper & Realism Studio', desc: 'Real A4 sheets, backgrounds, folds, light & camera', icon: FileText },
   { id: 'humanization', label: 'Humanization & Corrections', desc: 'Drift, slant, pressure, word cuts & rewrites', icon: Sparkles },
-  { id: 'projects', label: 'Pages & Projects', desc: 'Saved notebooks, backup & page order', icon: FolderOpen },
 ];
 
 const QUICK_INK_KEYS = ['ballpoint_blue', 'ballpoint_black', 'gel_navy', 'fountain_pen', 'mechanical_pencil', 'crimson'];
@@ -277,7 +275,7 @@ export const MobileSheet: React.FC<MobileShellProps> = ({ onSaveNow }) => {
   if (!mobileSheet) return null;
   const navSections: NavSection[] = [
     'workspace', 'handwriting', 'paper', 'diagrams', 'mathematics',
-    'elements', 'humanization', 'templates', 'packages', 'projects', 'settings',
+    'elements', 'humanization', 'settings',
   ];
   const isNav = navSections.includes(mobileSheet as NavSection);
   if (!isNav) return null;

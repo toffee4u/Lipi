@@ -10,7 +10,6 @@ import { DEFAULT_PAPER_EFFECTS } from '../engines/paper-engine/presets.js';
 import { DEFAULT_CORRECTION_SETTINGS } from '../engines/correction-engine/index.js';
 import type { LipiDocument, LipiCanvasObject, LipiCorrectionObject } from '../schemas/documentSchema';
 import type { LipiDiagram } from '../schemas/diagramSchema';
-import { LIPI_PACKAGES } from '../data/packages';
 
 export type NavSection =
   | 'workspace'
@@ -20,9 +19,6 @@ export type NavSection =
   | 'mathematics'
   | 'elements'
   | 'humanization'
-  | 'templates'
-  | 'packages'
-  | 'projects'
   | 'settings';
 
 export type EditMode = 'source' | 'split' | 'canvas';
@@ -189,11 +185,8 @@ interface LipiState {
   renderNonce: number;
 
   // Preferences
-  enabledPackages: string[];
   favoriteFonts: string[];
   recentFonts: string[];
-  favoriteTemplates: string[];
-  customTemplates: Array<{ id: string; title: string; content: string; fontFamily: string; paperId: string; inkKey: string }>;
   customPaperPresets: Array<{ id: string; name: string; bgColor: string; lineColor: string; marginColor: string; lineSpacing: number }>;
   customRealismPresets: Array<{ id: string; name: string; paperId: string; effects: Record<string, string | number | boolean> }>;
 
@@ -271,11 +264,7 @@ interface LipiState {
   setSaveStatus: (s: LipiState['saveStatus']) => void;
 
   // Prefs
-  togglePackage: (id: string) => void;
   toggleFavoriteFont: (family: string) => void;
-  toggleFavoriteTemplate: (id: string) => void;
-  saveCustomTemplate: (tpl: { title: string; content: string }) => void;
-  deleteCustomTemplate: (id: string) => void;
   saveCustomPaperPreset: (preset: { name: string; bgColor: string; lineColor: string; marginColor: string; lineSpacing: number }) => void;
   saveCustomRealismPreset: (preset: { name: string; paperId: string; effects: Record<string, string | number | boolean> }) => void;
 }
@@ -339,11 +328,8 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   livePreview: true,
   renderNonce: 0,
 
-  enabledPackages: readLocalPref<string[]>('lipi-packages', LIPI_PACKAGES.map((p) => p.id)),
   favoriteFonts: readLocalPref<string[]>('lipi-fav-fonts', ['Caveat', 'Edu AU VIC WA NT Hand', 'Cedarville Cursive', 'Kalam']),
   recentFonts: readLocalPref<string[]>('lipi-recent-fonts', ['Caveat', 'Edu AU VIC WA NT Hand', 'Kalam']),
-  favoriteTemplates: readLocalPref<string[]>('lipi-fav-templates', []),
-  customTemplates: readLocalPref('lipi-custom-templates', []),
   customPaperPresets: readLocalPref('lipi-custom-papers', []),
   customRealismPresets: readLocalPref('lipi-custom-realism', []),
 
@@ -731,15 +717,6 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   markSaved: (ts) => set({ dirty: false, saveStatus: 'saved', lastSavedAt: ts || new Date().toISOString() }),
   setSaveStatus: (saveStatus) => set({ saveStatus }),
 
-  togglePackage: (id) =>
-    set((s) => {
-      const enabledPackages = s.enabledPackages.includes(id)
-        ? s.enabledPackages.filter((x) => x !== id)
-        : [...s.enabledPackages, id];
-      writeLocalPref('lipi-packages', enabledPackages);
-      return { enabledPackages };
-    }),
-
   toggleFavoriteFont: (family) =>
     set((s) => {
       const favoriteFonts = s.favoriteFonts.includes(family)
@@ -747,37 +724,6 @@ export const useLipiStore = create<LipiState>((set, get) => ({
         : [...s.favoriteFonts, family];
       writeLocalPref('lipi-fav-fonts', favoriteFonts);
       return { favoriteFonts };
-    }),
-
-  toggleFavoriteTemplate: (id) =>
-    set((s) => {
-      const favoriteTemplates = s.favoriteTemplates.includes(id)
-        ? s.favoriteTemplates.filter((x) => x !== id)
-        : [...s.favoriteTemplates, id];
-      writeLocalPref('lipi-fav-templates', favoriteTemplates);
-      return { favoriteTemplates };
-    }),
-
-  saveCustomTemplate: (tpl) =>
-    set((s) => {
-      const entry = {
-        id: `custom-tpl-${Date.now()}`,
-        title: tpl.title || 'My Template',
-        content: tpl.content,
-        fontFamily: s.document.handwriting.fontFamily,
-        paperId: s.document.paper.presetId,
-        inkKey: s.document.ink.profileKey,
-      };
-      const customTemplates = [entry, ...s.customTemplates];
-      writeLocalPref('lipi-custom-templates', customTemplates);
-      return { customTemplates };
-    }),
-
-  deleteCustomTemplate: (id) =>
-    set((s) => {
-      const customTemplates = s.customTemplates.filter((t) => t.id !== id);
-      writeLocalPref('lipi-custom-templates', customTemplates);
-      return { customTemplates };
     }),
 
   saveCustomPaperPreset: (preset) =>
