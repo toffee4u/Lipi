@@ -8,7 +8,7 @@ import { PromptAndExamples } from '../PromptAndExamples';
 export const DiagramsPanel: React.FC = () => {
   const {
     insertIntoSource,
-    addObject,
+    stageObject,
     activePageIndex,
     setActiveModal,
     setEditingDiagram,
@@ -59,7 +59,7 @@ export const DiagramsPanel: React.FC = () => {
   const handleInsertEntry = (entry: (typeof BTECH_DIAGRAMS)[number]) => {
     if (entry.kind === 'json' && entry.diagram) {
       const w = Math.min(540, entry.diagram.width);
-      addObject({
+      stageObject({
         type: 'diagram',
         pageIndex: activePageIndex,
         name: entry.title,
@@ -72,10 +72,11 @@ export const DiagramsPanel: React.FC = () => {
         visible: true,
         diagram: structuredClone(entry.diagram),
       });
+      return;
     } else if (entry.snippet) {
       insertIntoSource(entry.snippet);
+      showToast(`Added "${entry.title}"`, 'success');
     }
-    showToast(`Added "${entry.title}"`, 'success');
     if (window.innerWidth < 1024) {
       setMobileSheet(null);
       setMobileTab('preview');

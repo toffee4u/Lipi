@@ -136,7 +136,7 @@ export function drawSurfaceBorderFrame(ctx, totalW, totalH, _pad, frameType = 'i
  */
 export function drawPaperBackground(ctx, width, height, lineSpacing, topMargin, leftMargin, opts = {}, pageIndex = 0) {
   const pageSeed = pageSeedFor(opts, pageIndex);
-  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_1');
+  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_3');
   const customPaper = opts.paperCustom || {};
   const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
   const isRaw = Boolean(opts.compareRawPaper);
@@ -158,7 +158,14 @@ export function drawPaperBackground(ctx, width, height, lineSpacing, topMargin, 
     const img = getTextureImage(preset.textureUrl);
     if (img) {
       ctx.save();
-      drawImageCover(ctx, img, 0, 0, width, height, pageSeed);
+      // Photo A4 textures match exact 210×297 ratio — draw flush at (0,0) so printed lines & margins never shift!
+      const iw = img.naturalWidth || img.width || 1;
+      const ih = img.naturalHeight || img.height || 1;
+      if (Math.abs(iw / ih - width / height) < 0.02) {
+        ctx.drawImage(img, 0, 0, width, height);
+      } else {
+        drawImageCover(ctx, img, 0, 0, width, height, 0);
+      }
       if (customPaper.bgColor && customPaper.bgColor !== preset.bg) {
         ctx.globalCompositeOperation = 'multiply';
         ctx.globalAlpha = 0.45;
@@ -397,7 +404,7 @@ export function applyLocalNotebookSurfaceEffects(ctx, width, height, opts = {}, 
   if (opts.compareRawPaper || opts.cleanPrintable) return;
   const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
   const pageSeed = pageSeedFor(opts, pageIndex);
-  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_1');
+  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_3');
 
   // Binding curvature inner shadow along left spine
   const bindingCurve = effVal(effects, 'pageCurvature', 'bindingCurvatureOn');

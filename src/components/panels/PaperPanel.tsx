@@ -120,10 +120,23 @@ export const PaperPanel: React.FC = () => {
     setCompareRawPaper(false);
     updateDoc((d) => ({
       ...d,
-      paper: { ...d.paper, presetId: 'real_sheet_1', sizeId: 'a4', orientation: 'portrait', bgColor: undefined },
+      paper: {
+        ...d.paper,
+        presetId: 'real_sheet_3',
+        sizeId: 'a4',
+        orientation: 'portrait',
+        bgColor: undefined,
+        lineColor: undefined,
+        marginColor: undefined,
+        lineSpacing: undefined,
+        marginTop: undefined,
+        marginLeft: undefined,
+        marginRight: undefined,
+        marginBottom: undefined,
+      },
       paperEffects: { ...DEFAULT_PAPER_EFFECTS },
     }));
-    showToast('Reset to Real White A4 defaults.', 'info');
+    showToast('Reset to Soft Shaded Sheet defaults.', 'info');
   };
 
   const handleRandomizePlacement = () => {
@@ -221,7 +234,18 @@ export const PaperPanel: React.FC = () => {
                   setCompareRawPaper(false);
                   updateDoc((d) => ({
                     ...d,
-                    paper: { ...d.paper, presetId: rp.paperId, bgColor: undefined },
+                    paper: {
+                      ...d.paper,
+                      presetId: rp.paperId,
+                      bgColor: undefined,
+                      lineColor: undefined,
+                      marginColor: undefined,
+                      lineSpacing: undefined,
+                      marginTop: undefined,
+                      marginLeft: undefined,
+                      marginRight: undefined,
+                      marginBottom: undefined,
+                    },
                     paperEffects: {
                       ...d.paperEffects,
                       ...(rp.effects as unknown as Record<string, string | number | boolean>),
@@ -308,7 +332,18 @@ export const PaperPanel: React.FC = () => {
                 onClick={() =>
                   updateDoc((d) => ({
                     ...d,
-                    paper: { ...d.paper, presetId: p.id, bgColor: undefined, lineColor: undefined, marginColor: undefined, lineSpacing: p.lineSpacing },
+                    paper: {
+                      ...d.paper,
+                      presetId: p.id,
+                      bgColor: undefined,
+                      lineColor: undefined,
+                      marginColor: undefined,
+                      lineSpacing: undefined,
+                      marginTop: undefined,
+                      marginLeft: undefined,
+                      marginRight: undefined,
+                      marginBottom: undefined,
+                    },
                   }))
                 }
               >

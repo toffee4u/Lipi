@@ -5,7 +5,7 @@ import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../schemas/diagra
 import { renderDiagramToCanvas, exportDiagramToSvg } from '../../engines/diagram-engine/jsonRenderer';
 
 export const JsonDiagramModal: React.FC = () => {
-  const { activeModal, setActiveModal, document: doc, addObject, activePageIndex, showToast } = useLipiStore();
+  const { activeModal, setActiveModal, document: doc, stageObject, activePageIndex } = useLipiStore();
   const [jsonText, setJsonText] = useState(() => JSON.stringify(DIAGRAM_JSON_EXAMPLES[0], null, 2));
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -111,7 +111,7 @@ export const JsonDiagramModal: React.FC = () => {
             disabled={!validation.ok || !validation.data}
             onClick={() => {
               if (!validation.data) return;
-              addObject({
+              stageObject({
                 type: 'diagram',
                 pageIndex: activePageIndex,
                 name: validation.data.title,
@@ -124,7 +124,6 @@ export const JsonDiagramModal: React.FC = () => {
                 visible: true,
                 diagram: validation.data,
               });
-              showToast(`Inserted "${validation.data.title}" onto canvas`, 'success');
               setActiveModal(null);
             }}
           >

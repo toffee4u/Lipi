@@ -7,6 +7,7 @@ import {
   A4_CONSTANTS,
   computeNotebookQuad,
   computeWritableClipPolygon,
+  findEmptyPlacement,
   resolveCornerKey,
 } from '../../src/engines/paper-engine/a4Pipeline';
 import {
@@ -31,7 +32,7 @@ import {
   DIAGRAM_JSON_AI_PROMPT,
   SKETCH_AI_PROMPT,
 } from '../../src/data/btechDiagrams';
-import { DEFAULT_SOURCE } from '../../src/store/useLipiStore';
+import { DEFAULT_SOURCE, createInitialDocument } from '../../src/store/useLipiStore';
 import { getPhysicalMm } from '../../src/engines/export-engine';
 import {
   getAllFonts,
@@ -168,9 +169,76 @@ describe('Lipi Paper Studio & Export Dimensions', () => {
     expect(LIGHTING_PRESETS).toHaveLength(3);
     expect(CAMERA_PRESETS).toHaveLength(7);
     expect(REALISM_PRESETS).toHaveLength(10);
+    expect(createInitialDocument().paper.presetId).toBe('real_sheet_3');
+    expect(DEFAULT_PAPER_EFFECTS.realismPreset).toBe('slightly_used_notebook');
     expect(DEFAULT_PAPER_EFFECTS.bgFrameEnabled).toBe(false);
     expect(DEFAULT_PAPER_EFFECTS.inkBleedThroughOn).toBe(false);
     expect(INK_PROFILES.ballpoint_blue.color.toLowerCase()).toBe('#193c91');
+
+    // Exact measured pixel line coordinates on 2480x3508 photo sheets (mapped to 840x1188 logical A4)
+    const ruledPhoto = PHOTO_PAPER_PRESETS.find((p) => p.id === 'white_ruled_photo')!;
+    expect(ruledPhoto.lineSpacing).toBeCloseTo(39.28, 2);
+    expect(ruledPhoto.marginTop).toBeCloseTo(108.7, 1);
+    expect(ruledPhoto.marginLeft).toBeGreaterThanOrEqual(120);
+
+    const regPhoto = PHOTO_PAPER_PRESETS.find((p) => p.id === 'notebook_register_photo')!;
+    expect(regPhoto.lineSpacing).toBeCloseTo(36.57, 2);
+    expect(regPhoto.marginTop).toBeCloseTo(100.2, 1);
+    expect(regPhoto.marginLeft).toBeGreaterThanOrEqual(92);
+  });
+
+  it('finds empty non-overlapping spots and targets a new blank page when pages are full', () => {
+    const first = findEmptyPlacement({
+      existingObjects: [],
+      width: 220,
+      height: 60,
+      preferredPageIndex: 0,
+      totalPages: 1,
+      contentBottomByPage: { 0: 760 },
+    });
+    expect(first.needsNewPage).toBe(false);
+    expect(first.pageIndex).toBe(0);
+    expect(first.y).toBeGreaterThanOrEqual(772);
+
+    const second = findEmptyPlacement({
+      existingObjects: [{ pageIndex: 0, x: first.x, y: first.y, width: 220, height: 60, visible: true }],
+      width: 220,
+      height: 60,
+      preferredPageIndex: 0,
+      totalPages: 1,
+      contentBottomByPage: { 0: 760 },
+    });
+    expect(second.needsNewPage).toBe(false);
+    const overlaps =
+      second.x < first.x + 220 &&
+      second.x + 220 > first.x &&
+      second.y < first.y + 60 &&
+      second.y + 60 > first.y;
+    expect(overlaps).toBe(false);
+
+    // When preferred page is completely full, spills to next existing empty page
+    const spillover = findEmptyPlacement({
+      existingObjects: [],
+      width: 260,
+      height: 180,
+      preferredPageIndex: 0,
+      totalPages: 2,
+      contentBottomByPage: { 0: 1120, 1: 0 },
+    });
+    expect(spillover.needsNewPage).toBe(false);
+    expect(spillover.pageIndex).toBe(1);
+
+    // When ALL existing pages are full, targets a brand-new blank page without mutating state
+    const newBlank = findEmptyPlacement({
+      existingObjects: [],
+      width: 260,
+      height: 180,
+      preferredPageIndex: 0,
+      totalPages: 1,
+      contentBottomByPage: { 0: 1120 },
+    });
+    expect(newBlank.needsNewPage).toBe(true);
+    expect(newBlank.pageIndex).toBe(1);
   });
 
   it('enforces exact A4 geometry, identical canvas size with background ON/OFF, all 4 corners visible, and folded-corner clipping', () => {

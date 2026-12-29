@@ -68,7 +68,7 @@ export const DiagramEditorModal: React.FC = () => {
     editingDiagramObjectId,
     editingDiagramDraft,
     setEditingDiagram,
-    addObject,
+    stageObject,
     updateObject,
     activePageIndex,
     showToast,
@@ -267,7 +267,7 @@ export const DiagramEditorModal: React.FC = () => {
       showToast(`Updated diagram "${finalDiagram.title}"`, 'success');
     } else {
       const w = Math.min(560, finalDiagram.width);
-      addObject({
+      stageObject({
         type: 'diagram',
         pageIndex: activePageIndex,
         name: finalDiagram.title,
@@ -280,7 +280,6 @@ export const DiagramEditorModal: React.FC = () => {
         visible: true,
         diagram: finalDiagram,
       });
-      showToast(`Added "${finalDiagram.title}" to page`, 'success');
     }
     setEditingDiagram(null, null);
     setActiveModal(null);

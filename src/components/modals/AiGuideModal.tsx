@@ -29,7 +29,7 @@ const DIAGRAM_SCHEMA_TEMPLATE = `{
 }`;
 
 export const AiGuideModal: React.FC = () => {
-  const { activeModal, setActiveModal, replaceDocument, addObject, activePageIndex, document: doc, showToast } = useLipiStore();
+  const { activeModal, setActiveModal, replaceDocument, stageObject, activePageIndex, document: doc, showToast } = useLipiStore();
   const [pasteJson, setPasteJson] = useState('');
   const [validationMsg, setValidationMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -54,7 +54,7 @@ export const AiGuideModal: React.FC = () => {
           setValidationMsg({ ok: false, text: res.errors.join(' | ') });
           return;
         }
-        addObject({
+        stageObject({
           type: 'diagram',
           pageIndex: activePageIndex,
           name: res.data.title,
@@ -67,8 +67,7 @@ export const AiGuideModal: React.FC = () => {
           visible: true,
           diagram: res.data,
         });
-        setValidationMsg({ ok: true, text: `Imported "${res.data.title}" — drag, resize, or edit it on the canvas.` });
-        showToast(`Imported diagram "${res.data.title}"`, 'success');
+        setValidationMsg({ ok: true, text: `Ready to place "${res.data.title}" — move anywhere and confirm.` });
         setActiveModal(null);
       } else {
         const res = validateDocumentJson(parsed);

@@ -23,12 +23,38 @@ import {
   Plus,
   X,
   RotateCw,
+  Check,
 } from './icons';
-import { useLipiStore, type CanvasTool } from '../store/useLipiStore';
+import { useLipiStore, type CanvasTool, type PendingCanvasObject } from '../store/useLipiStore';
 import { renderLipiDocument, clearRenderCaches } from '../engines/rendering-engine/bridge';
+import { renderDiagramToCanvas } from '../engines/diagram-engine/jsonRenderer';
 import { ensureFontLoaded } from '../engines/handwriting-engine/provider';
 import { subscribeTextureLoad } from '../engines/paper-engine/textures';
 import type { LipiCanvasObject } from '../schemas/documentSchema';
+
+const PendingDiagramPreview: React.FC<{ obj: PendingCanvasObject; fallbackFont: string; fallbackInk: string }> = ({
+  obj,
+  fallbackFont,
+  fallbackInk,
+}) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv || !obj.diagram) return;
+    cv.width = Math.max(80, Math.round(obj.width * 2));
+    cv.height = Math.max(60, Math.round(obj.height * 2));
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, obj.width, obj.height);
+    renderDiagramToCanvas(ctx, obj.diagram, 0, 0, obj.width, obj.height, {
+      fontFamily: fallbackFont,
+      strokeColor: fallbackInk,
+      forceDocumentStyle: true,
+    });
+  }, [obj.diagram, obj.width, obj.height, fallbackFont, fallbackInk]);
+  return <canvas ref={ref} style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }} />;
+};
 
 interface PreviewCanvasProps {
   canvasesRef: React.MutableRefObject<HTMLCanvasElement[]>;
@@ -64,6 +90,10 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
     setRenderStats,
     selectedObjectIds,
     selectObjects,
+    pendingObject,
+    updatePendingObject,
+    confirmPendingObject,
+    cancelPendingObject,
     updateObject,
     addObject,
     deleteSelectedObjects,
@@ -103,7 +133,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
   // Drag/resize/rotate/draw state
   const interactionRef = useRef<{
-    kind: 'move' | 'resize' | 'rotate' | 'draw' | 'shape';
+    kind: 'move' | 'resize' | 'rotate' | 'draw' | 'shape' | 'pending-move' | 'pending-resize';
     objectId?: string;
     startClientX: number;
     startClientY: number;
@@ -181,7 +211,16 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
       const container = pageWrapRef.current;
       if (!container) return;
 
-      const out = renderLipiDocument(doc, {
+      // Preview a temporary blank page if a pending element auto-targeted a new empty page.
+      const extraBlankNeeded = pendingObject?.needsNewPage && pendingObject.pageIndex >= doc.pages.length;
+      const docToRender = extraBlankNeeded
+        ? {
+            ...doc,
+            pages: Array.from({ length: pendingObject.pageIndex + 1 }, (_, i) => doc.pages[i] || { id: `preview-pg-${i}`, index: i }),
+          }
+        : doc;
+
+      const out = renderLipiDocument(docToRender, {
         uiTheme: resolvedTheme,
         inspectVariance,
         performanceMode,
@@ -192,6 +231,15 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
         compareRawPaper,
       });
 
+      const contentBounds: Record<number, { contentBottomY: number; pageW: number; pageH: number }> = {};
+      for (const p of out.pages) {
+        contentBounds[p.pageIndex] = {
+          contentBottomY: p.contentBottomY || 0,
+          pageW: p.width,
+          pageH: p.height,
+        };
+      }
+
       canvasesRef.current = out.pages.map((p) => p.canvas);
       setRenderStats({
         pageCount: out.pageCount,
@@ -199,6 +247,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
         wordCount: out.wordCount,
         elapsedMs: out.elapsedMs,
         warnings: out.warnings,
+        contentBounds,
       });
 
       const active = out.pages[Math.min(activePageIndex, out.pages.length - 1)];
@@ -233,7 +282,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
 
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [doc, resolvedTheme, activePageIndex, inspectVariance, performanceMode, renderNonce, fontReadyTick, showThumbnails, compareRawPaper]);
+  }, [doc, resolvedTheme, activePageIndex, inspectVariance, performanceMode, renderNonce, fontReadyTick, showThumbnails, compareRawPaper, pendingObject?.needsNewPage, pendingObject?.pageIndex]);
 
   const toPageCoords = (clientX: number, clientY: number) => {
     const rect = pageWrapRef.current?.getBoundingClientRect();
@@ -334,6 +383,30 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
       const pt = toPageCoords(e.clientX, e.clientY);
       it.points.push({ x: pt.x, y: pt.y, pressure: e.pressure || 0.5 });
       setLiveStroke([...it.points]);
+      return;
+    }
+
+    if (it.kind === 'pending-move' && pendingObject) {
+      const dx = (e.clientX - it.startClientX) * scaleX;
+      const dy = (e.clientY - it.startClientY) * scaleY;
+      let nx = snap(it.origX + dx);
+      let ny = snap(it.origY + dy);
+      const gx = Math.abs(nx + it.origW / 2 - pageDims.w / 2) < 8 ? pageDims.w / 2 : null;
+      const gy = Math.abs(ny + it.origH / 2 - pageDims.h / 2) < 8 ? pageDims.h / 2 : null;
+      if (gx !== null) nx = gx - it.origW / 2;
+      if (gy !== null) ny = gy - it.origH / 2;
+      setGuideLines({ x: gx, y: gy });
+      updatePendingObject({ x: Math.round(nx), y: Math.round(ny) });
+      return;
+    }
+
+    if (it.kind === 'pending-resize' && pendingObject) {
+      const dw = (e.clientX - it.startClientX) * scaleX;
+      const dh = (e.clientY - it.startClientY) * scaleY;
+      updatePendingObject({
+        width: Math.max(24, Math.round(snap(it.origW + dw))),
+        height: Math.max(20, Math.round(snap(it.origH + dh))),
+      });
       return;
     }
 
@@ -744,6 +817,106 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
             );
           })}
 
+          {/* Pending Element Preview Ghost — move anywhere before confirming! */}
+          {pendingObject && pendingObject.pageIndex === activePageIndex && (
+            <div
+              role="group"
+              aria-label={`Pending ${pendingObject.name}`}
+              className="lipi-pending-obj"
+              style={{
+                left: `${((pendingObject.x + pageDims.pad) / pageDims.w) * 100}%`,
+                top: `${((pendingObject.y + pageDims.pad) / pageDims.h) * 100}%`,
+                width: `${Math.max(3, (Math.abs(pendingObject.width) / pageDims.w) * 100)}%`,
+                height: `${Math.max(2.5, (Math.abs(pendingObject.height) / pageDims.h) * 100)}%`,
+              }}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                interactionRef.current = {
+                  kind: 'pending-move',
+                  startClientX: e.clientX,
+                  startClientY: e.clientY,
+                  origX: pendingObject.x,
+                  origY: pendingObject.y,
+                  origW: pendingObject.width,
+                  origH: pendingObject.height,
+                  origRot: pendingObject.rotation,
+                };
+              }}
+              onPointerMove={handleCanvasPointerMove}
+              onPointerUp={handleCanvasPointerUp}
+            >
+              <span className="lipi-pending-tag">
+                {pendingObject.needsNewPage ? `New Pg ${pendingObject.pageIndex + 1} · ` : ''}Drag to position
+              </span>
+              <div className="lipi-pending-obj-inner">
+                {(pendingObject.type === 'text' || pendingObject.type === 'heading') && (
+                  <span style={{
+                    fontFamily: `"${doc.handwriting.fontFamily}", "Kalam", sans-serif`,
+                    fontSize: pendingObject.type === 'heading' ? 20 : 15,
+                    color: pendingObject.color || doc.ink.customColor,
+                    padding: '2px 6px',
+                    whiteSpace: 'pre-wrap',
+                    lineHeight: 1.2,
+                  }}>
+                    {pendingObject.content || pendingObject.name}
+                  </span>
+                )}
+                {pendingObject.type === 'highlight' && (
+                  <div style={{ width: '100%', height: '100%', background: pendingObject.color || '#d4b44a', opacity: pendingObject.opacity ?? 0.35 }} />
+                )}
+                {pendingObject.type === 'shape' && (
+                  <svg viewBox="0 0 100 60" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
+                    {pendingObject.shapeKind === 'circle' ? (
+                      <ellipse cx="50" cy="30" rx="46" ry="26" fill="none" stroke={pendingObject.color || doc.ink.customColor} strokeWidth="2.5" />
+                    ) : pendingObject.shapeKind === 'line' ? (
+                      <line x1="2" y1="30" x2="98" y2="30" stroke={pendingObject.color || doc.ink.customColor} strokeWidth="2.5" />
+                    ) : pendingObject.shapeKind === 'arrow' ? (
+                      <>
+                        <line x1="2" y1="30" x2="92" y2="30" stroke={pendingObject.color || doc.ink.customColor} strokeWidth="2.5" />
+                        <polyline points="80,18 95,30 80,42" fill="none" stroke={pendingObject.color || doc.ink.customColor} strokeWidth="2.5" />
+                      </>
+                    ) : (
+                      <rect x="4" y="4" width="92" height="52" fill="none" stroke={pendingObject.color || doc.ink.customColor} strokeWidth="2.5" />
+                    )}
+                  </svg>
+                )}
+                {pendingObject.type === 'image' && pendingObject.imageSrc && (
+                  <img src={pendingObject.imageSrc} alt={pendingObject.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                )}
+                {pendingObject.type === 'equation' && (
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: pendingObject.color || doc.ink.customColor, padding: 6 }}>
+                    {pendingObject.latex}
+                  </span>
+                )}
+                {pendingObject.type === 'diagram' && pendingObject.diagram && (
+                  <PendingDiagramPreview obj={pendingObject} fallbackFont={doc.handwriting.fontFamily} fallbackInk={doc.ink.customColor} />
+                )}
+              </div>
+              <div
+                className="lipi-resize-handle"
+                title="Drag to resize"
+                aria-label={`Resize pending ${pendingObject.name}`}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+                  interactionRef.current = {
+                    kind: 'pending-resize',
+                    startClientX: e.clientX,
+                    startClientY: e.clientY,
+                    origX: pendingObject.x,
+                    origY: pendingObject.y,
+                    origW: pendingObject.width,
+                    origH: pendingObject.height,
+                    origRot: pendingObject.rotation,
+                  };
+                }}
+                onPointerMove={handleCanvasPointerMove}
+                onPointerUp={handleCanvasPointerUp}
+              />
+            </div>
+          )}
+
           {/* Alignment Guides */}
           {guideLines.x !== null && (
             <div style={{ position: 'absolute', left: `${((guideLines.x + pageDims.pad) / pageDims.w) * 100}%`, top: 0, bottom: 0, width: 1, background: 'var(--litchi)', pointerEvents: 'none' }} />
@@ -771,6 +944,26 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({ canvasesRef, style
           )}
         </div>
       </div>
+
+      {/* Always-reachable Pending Placement Confirmation Bar */}
+      {pendingObject && (
+        <div className="lipi-pending-bar" role="status" aria-live="polite">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+            <span className="badge">{pendingObject.needsNewPage ? `New Page ${pendingObject.pageIndex + 1}` : `Page ${pendingObject.pageIndex + 1}`}</span>
+            <span style={{ fontSize: 12, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              Move <strong>{pendingObject.name}</strong> anywhere, then confirm.
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" className="btn btn-sm" onClick={cancelPendingObject}>
+              <X size={12} /> Cancel
+            </button>
+            <button type="button" className="btn btn-sm btn-primary" onClick={confirmPendingObject}>
+              <Check size={12} /> Confirm Add
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Page Navigation Bar */}
       <div className="lipi-editor-footer">

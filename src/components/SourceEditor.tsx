@@ -44,7 +44,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
     setActiveModal,
     setMobileSheet,
     replaceDocument,
-    addObject,
+    stageObject,
     showToast,
     setMobileTab,
   } = useLipiStore();
@@ -98,7 +98,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
         replaceDocument({ ...doc, ...res.document, schemaVersion: 1, type: 'lipi-document' } as typeof doc);
         showToast(`Loaded document "${res.filename}"`, 'success');
       } else if (res.kind === 'diagram-json') {
-        addObject({
+        stageObject({
           type: 'diagram',
           pageIndex: 0,
           name: res.diagram.title,
@@ -111,7 +111,6 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           visible: true,
           diagram: res.diagram,
         });
-        showToast(`Imported JSON diagram "${res.diagram.title}"`, 'success');
       } else if (res.kind === 'svg') {
         const inline = `[DIAGRAM: svg | ${res.svg.replace(/\r?\n/g, ' ')}]`;
         insertAtCaret(`\n\n${inline}\n`);
@@ -119,7 +118,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
       } else if (res.kind === 'image') {
         const maxW = 360;
         const scale = Math.min(1, maxW / Math.max(1, res.width));
-        addObject({
+        stageObject({
           type: 'image',
           pageIndex: 0,
           name: res.filename,
@@ -132,7 +131,6 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           visible: true,
           imageSrc: res.dataUrl,
         });
-        showToast(`Added image "${res.filename}" to Visual Canvas`, 'success');
       }
     } catch (err) {
       showToast((err as Error).message, 'error');

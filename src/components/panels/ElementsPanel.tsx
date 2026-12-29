@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Eye, EyeOff, Lock, Unlock, Trash2, Copy, ArrowUp, ArrowDown, Group, Ungroup,
-  Type, Heading, Square, Circle, Minus, ArrowUpRight, Highlighter, Image as ImgIcon,
+  Type, Heading, Square, Circle, Minus, ArrowUpRight, Highlighter, Image as ImgIcon, Check, X,
 } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
@@ -11,7 +11,11 @@ export const ElementsPanel: React.FC = () => {
     activePageIndex,
     selectedObjectIds,
     selectObjects,
-    addObject,
+    stageObject,
+    pendingObject,
+    updatePendingObject,
+    confirmPendingObject,
+    cancelPendingObject,
     updateObject,
     deleteSelectedObjects,
     duplicateSelectedObjects,
@@ -26,7 +30,6 @@ export const ElementsPanel: React.FC = () => {
     setToolOpacity,
     setEditingDiagram,
     setActiveModal,
-    showToast,
   } = useLipiStore();
 
   const pageObjs = [...doc.objects]
@@ -36,11 +39,11 @@ export const ElementsPanel: React.FC = () => {
   const selected = pageObjs.find((o) => selectedObjectIds.includes(o.id));
 
   const addQuick = (kind: 'text' | 'heading' | 'rect' | 'circle' | 'line' | 'arrow' | 'highlight') => {
-    const base = { pageIndex: activePageIndex, x: 120, y: 180 + pageObjs.length * 14, rotation: 0, locked: false, visible: true };
-    if (kind === 'text') addObject({ ...base, type: 'text', name: 'Text block', width: 220, height: 48, content: 'Editable note', fontSize: 22, color: toolColor });
-    else if (kind === 'heading') addObject({ ...base, type: 'heading', name: 'Heading block', width: 260, height: 52, content: 'Section Heading', fontSize: 30, color: toolColor });
-    else if (kind === 'highlight') addObject({ ...base, type: 'highlight', name: 'Highlighter box', width: 220, height: 28, color: '#d4b44a', opacity: 0.34 });
-    else addObject({ ...base, type: 'shape', name: `${kind} shape`, shapeKind: kind, width: kind === 'line' || kind === 'arrow' ? 160 : 120, height: kind === 'line' || kind === 'arrow' ? 4 : 80, color: toolColor, strokeWidth: 2 });
+    const base = { pageIndex: activePageIndex, x: 120, y: 180, rotation: 0, locked: false, visible: true };
+    if (kind === 'text') stageObject({ ...base, type: 'text', name: 'Text block', width: 220, height: 48, content: 'Editable note', fontSize: 22, color: toolColor });
+    else if (kind === 'heading') stageObject({ ...base, type: 'heading', name: 'Heading block', width: 260, height: 52, content: 'Section Heading', fontSize: 30, color: toolColor });
+    else if (kind === 'highlight') stageObject({ ...base, type: 'highlight', name: 'Highlighter box', width: 220, height: 28, color: '#d4b44a', opacity: 0.34 });
+    else stageObject({ ...base, type: 'shape', name: `${kind} shape`, shapeKind: kind, width: kind === 'line' || kind === 'arrow' ? 160 : 120, height: kind === 'line' || kind === 'arrow' ? 24 : 80, color: toolColor, strokeWidth: 2 });
   };
 
   const handleImageAdd = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -54,8 +57,7 @@ export const ElementsPanel: React.FC = () => {
       img.onload = () => {
         const w = Math.min(340, img.naturalWidth || 260);
         const h = Math.round((w * (img.naturalHeight || 180)) / Math.max(1, img.naturalWidth || 260));
-        addObject({ type: 'image', pageIndex: activePageIndex, name: file.name, x: 120, y: 200, width: w, height: h, rotation: 0, locked: false, visible: true, imageSrc: dataUrl });
-        showToast(`Added "${file.name}"`, 'success');
+        stageObject({ type: 'image', pageIndex: activePageIndex, name: file.name, x: 120, y: 200, width: w, height: h, rotation: 0, locked: false, visible: true, imageSrc: dataUrl });
       };
       img.src = dataUrl;
     };
@@ -64,6 +66,40 @@ export const ElementsPanel: React.FC = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {pendingObject && (
+        <div className="lipi-pending-card" role="status" aria-live="polite">
+          <div className="field-row">
+            <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>
+              Confirm: {pendingObject.name}
+            </span>
+            <span className="badge">
+              {pendingObject.needsNewPage ? `New Pg ${pendingObject.pageIndex + 1}` : `Pg ${pendingObject.pageIndex + 1}`}
+            </span>
+          </div>
+          <p style={{ margin: 0, fontSize: 11, color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+            Placed in an empty spot with no overlap. Drag the preview anywhere on the page before confirming.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div className="field">
+              <span className="field-label">X</span>
+              <input type="number" className="input" value={Math.round(pendingObject.x)} onChange={(e) => updatePendingObject({ x: Number(e.target.value) })} />
+            </div>
+            <div className="field">
+              <span className="field-label">Y</span>
+              <input type="number" className="input" value={Math.round(pendingObject.y)} onChange={(e) => updatePendingObject({ y: Number(e.target.value) })} />
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <button type="button" className="btn btn-sm btn-primary" onClick={confirmPendingObject}>
+              <Check size={12} /> Confirm Add
+            </button>
+            <button type="button" className="btn btn-sm" onClick={cancelPendingObject}>
+              <X size={12} /> Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Add Elements */}
       <div className="section-group">
         <p className="section-group-title">Insert Element</p>

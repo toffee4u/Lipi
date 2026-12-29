@@ -443,7 +443,7 @@ export function drawProjectedQuadImage(
   ctx: CanvasRenderingContext2D,
   src: HTMLCanvasElement,
   corners: [Point2D, Point2D, Point2D, Point2D],
-  strips = 64
+  strips = 96
 ) {
   const [tl, tr, br, bl] = corners;
   const sw = src.width;
@@ -460,6 +460,8 @@ export function drawProjectedQuadImage(
   }
 
   ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   for (let i = 0; i < strips; i++) {
     const t0 = i / strips;
     const t1 = (i + 1) / strips;
@@ -469,7 +471,7 @@ export function drawProjectedQuadImage(
 
     const sy0 = t0 * sh;
     const shStrip = (t1 - t0) * sh;
-    const dyOverlap = 1.015; // prevents hairline seams between strips
+    const dyOverlap = i === strips - 1 ? 1.0 : 1.02; // prevent seams without spilling past bottom edge
 
     const a = (pTR.x - pTL.x) / sw;
     const b = (pTR.y - pTL.y) / sw;
@@ -478,15 +480,16 @@ export function drawProjectedQuadImage(
 
     ctx.save();
     ctx.transform(a, b, c, d, pTL.x, pTL.y);
-    ctx.drawImage(src, 0, sy0, sw, Math.max(1, shStrip + 0.8), 0, 0, sw, shStrip + 0.8);
+    ctx.drawImage(src, 0, sy0, sw, Math.max(1, shStrip + (i === strips - 1 ? 0 : 0.9)), 0, 0, sw, shStrip + (i === strips - 1 ? 0 : 0.9));
     ctx.restore();
   }
   ctx.restore();
 }
 
 /**
- * Applies gentle physical surface curvature / natural bending directly across the combined
- * (paper + ruling + clipped handwriting) notebook canvas so lines and ink bend together harmoniously!
+ * Applies ultra-gentle physical surface curvature directly across the combined
+ * (paper + ruling + clipped handwriting) notebook canvas while anchoring outer
+ * borders cleanly so bed/table edges never look sawtoothed or torn!
  */
 export function applyCombinedSurfaceDeformation(
   notebookCanvas: HTMLCanvasElement,
@@ -496,7 +499,7 @@ export function applyCombinedSurfaceDeformation(
 ) {
   const bend = effects.paperBendingOn !== false ? Number(effects.paperBending ?? 0) : 0;
   const curve = effects.bindingCurvatureOn !== false ? Number(effects.pageCurvature ?? 0) : 0;
-  if (bend < 0.04 && curve < 0.08) return;
+  if (bend < 0.06 && curve < 0.14) return;
 
   const w = notebookCanvas.width;
   const h = notebookCanvas.height;
@@ -512,21 +515,139 @@ export function applyCombinedSurfaceDeformation(
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
-  const softMult = material === 'fabric' ? 1.45 : material === 'stone' ? 0.65 : 0.9;
+  const softMult = material === 'fabric' ? 0.95 : material === 'stone' ? 0.45 : 0.65;
   const phase = detHash(91.7, seed) * Math.PI * 2;
-  const strips = 48;
+  const strips = 64;
   const sw = w / strips;
 
   for (let i = 0; i < strips; i++) {
     const u = (i + 0.5) / strips;
-    // Left-edge binding gentle arch + subtle broad sinusoidal surface lift
-    const spineLift = curve > 0.05 ? Math.exp(-u * 5.2) * curve * h * 0.0085 : 0;
-    const midBend = bend > 0.03 ? Math.sin(u * Math.PI + phase * 0.15) * bend * softMult * h * 0.0045 : 0;
+    // Anchor u=0 and u=1 strictly to 0 so outer notebook silhouette stays crisp on bed & table
+    const edgeAnchor = Math.sin(u * Math.PI);
+    const spineLift = curve > 0.14 ? Math.sin(Math.min(1, u * 3.5) * Math.PI) * (1 - u) * curve * h * 0.0028 * edgeAnchor : 0;
+    const midBend = bend > 0.05 ? Math.sin(u * Math.PI + phase * 0.08) * edgeAnchor * bend * softMult * h * 0.0018 : 0;
     const dy = spineLift + midBend;
-    ctx.drawImage(snap, i * sw, 0, sw + 0.9, h, i * sw, dy, sw + 0.9, h - Math.abs(dy) * 0.4);
+    const dstH = h - Math.max(0, dy);
+    ctx.drawImage(snap, i * sw, 0, sw + 0.6, h, i * sw, Math.max(0, dy), sw + 0.6, dstH);
   }
   ctx.restore();
+}
+
+export interface PlacementRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  pageIndex: number;
+  visible?: boolean;
+}
+
+export interface EmptyPlacementResult {
+  pageIndex: number;
+  x: number;
+  y: number;
+  needsNewPage: boolean;
+  overlapped: boolean;
+}
+
+/**
+ * Pure non-overlapping empty-space finder for inserting elements/diagrams/equations.
+ * - First scans the preferred page below any rendered text/diagram content and clear of existing objects.
+ * - Next scans other existing pages for free space.
+ * - If every existing page is occupied, targets a new blank page (`needsNewPage: true`) WITHOUT mutating state.
+ */
+export function findEmptyPlacement(params: {
+  existingObjects: PlacementRect[];
+  width: number;
+  height: number;
+  pageWidth?: number;
+  pageHeight?: number;
+  preferredPageIndex: number;
+  totalPages: number;
+  marginLeft?: number;
+  marginRight?: number;
+  marginTop?: number;
+  marginBottom?: number;
+  gap?: number;
+  step?: number;
+  contentBottomByPage?: Record<number, number>;
+}): EmptyPlacementResult {
+  const pageW = Math.max(240, Number(params.pageWidth ?? A4_CONSTANTS.LOGICAL_W));
+  const pageH = Math.max(320, Number(params.pageHeight ?? A4_CONSTANTS.LOGICAL_H));
+  const gap = Math.max(4, Number(params.gap ?? 12));
+  const step = Math.max(12, Number(params.step ?? 20));
+  const marginLeft = clamp(Number(params.marginLeft ?? 96), 24, pageW * 0.3);
+  const marginRight = clamp(Number(params.marginRight ?? 40), 20, pageW * 0.25);
+  const marginTop = clamp(Number(params.marginTop ?? 96), 24, pageH * 0.25);
+  const marginBottom = clamp(Number(params.marginBottom ?? 52), 20, pageH * 0.2);
+
+  const w = Math.min(Math.max(20, params.width), pageW - marginLeft - marginRight);
+  const h = Math.min(Math.max(16, params.height), pageH - marginTop - marginBottom);
+
+  const minX = marginLeft;
+  const maxX = Math.max(minX, pageW - marginRight - w);
+  const minY = marginTop;
+  const maxY = Math.max(minY, pageH - marginBottom - h);
+
+  const totalPages = Math.max(1, Math.floor(params.totalPages));
+  const pref = clamp(Math.floor(params.preferredPageIndex), 0, totalPages - 1);
+  const pageOrder = [pref];
+  for (let p = 0; p < totalPages; p++) {
+    if (p !== pref) pageOrder.push(p);
+  }
+
+  const overlaps = (
+    x: number,
+    y: number,
+    rw: number,
+    rh: number,
+    o: { x: number; y: number; width: number; height: number }
+  ) =>
+    x < o.x + Math.abs(o.width) + gap &&
+    x + rw + gap > o.x &&
+    y < o.y + Math.abs(o.height) + gap &&
+    y + rh + gap > o.y;
+
+  for (const pIdx of pageOrder) {
+    const obstacles: Array<{ x: number; y: number; width: number; height: number }> = params.existingObjects
+      .filter((o) => o.pageIndex === pIdx && o.visible !== false)
+      .map((o) => ({ x: o.x, y: o.y, width: Math.abs(o.width), height: Math.abs(o.height) }));
+
+    const textBottom = Number(params.contentBottomByPage?.[pIdx] ?? 0);
+    if (textBottom > marginTop) {
+      obstacles.push({
+        x: 0,
+        y: 0,
+        width: pageW,
+        height: Math.min(pageH, textBottom),
+      });
+    }
+
+    for (let y = minY; y <= maxY; y += step) {
+      for (let x = minX; x <= maxX; x += step) {
+        if (!obstacles.some((o) => overlaps(x, y, w, h, o))) {
+          return {
+            pageIndex: pIdx,
+            x: Math.round(x),
+            y: Math.round(y),
+            needsNewPage: false,
+            overlapped: false,
+          };
+        }
+      }
+    }
+  }
+
+  return {
+    pageIndex: totalPages,
+    x: Math.round(minX),
+    y: Math.round(minY),
+    needsNewPage: true,
+    overlapped: false,
+  };
 }
 
 /**

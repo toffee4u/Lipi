@@ -171,3 +171,89 @@ test('verify real B.Tech diagram gallery, mobile settings margins, and clean log
 
   expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
 });
+
+test('verify Soft Shaded default, ruled line alignment, bed/table scenes, and pending element confirm flow', async ({ page }) => {
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForSelector('canvas.lipi-page-canvas', { timeout: 15000 });
+  await page.waitForTimeout(1000);
+
+  // 1. Default paper is Soft Shaded Sheet (real_sheet_3)
+  await expect(page.locator('.lipi-statusbar')).toContainText(/real sheet 3/i);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-soft-shaded.png') });
+
+  // 2. Bed scene (white_ruled_photo + indian_bed)
+  await page.getByRole('button', { name: 'Paper', exact: true }).click();
+  await page.waitForTimeout(250);
+  await page.getByRole('button', { name: 'Indian Bed Notebook' }).click();
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-bed.png') });
+
+  // 3. Table scene (real_sheet_1 + indian_study_desk)
+  await page.getByRole('button', { name: 'Wooden Study Table' }).click();
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-table.png') });
+
+  // 4. Indian College Register (notebook_register_photo)
+  await page.getByRole('button', { name: 'Indian College Register' }).click();
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-register.png') });
+
+  // 5. Indian Ruled Notebook full-page check
+  await page.locator('details.realism-accordion').filter({ hasText: 'Paper & Notebook' }).locator(':scope > summary').click();
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: /Indian Ruled Notebook/i }).click();
+  await page.getByRole('button', { name: 'Indian Bed Notebook' }).click();
+  await page.locator('details.realism-accordion').filter({ hasText: 'Environmental Background' }).locator(':scope > summary').click();
+  await page.waitForTimeout(150);
+  await page.getByLabel('Enable background surface border').uncheck();
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-ruled.png') });
+
+  // 6. Elements confirmation flow — does NOT commit until user confirms!
+  await page.getByRole('button', { name: 'Elements', exact: true }).click();
+  await page.waitForTimeout(250);
+  await expect(page.getByText('Layers (Page 1 · 0)')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Text', exact: true }).click();
+  await page.waitForTimeout(450);
+
+  // Pending preview ghost auto-targets empty New Page 2 (zero overlap with Page 1 content) while STILL 0 committed!
+  await expect(page.locator('.lipi-pending-obj')).toBeVisible();
+  await expect(page.locator('.lipi-pending-bar')).toBeVisible();
+  await expect(page.locator('.lipi-pending-bar')).toContainText('New Page 2');
+  await expect(page.getByText('Layers (Page 2 · 0)')).toBeVisible();
+
+  // Drag the pending ghost smoothly to a custom spot before confirming
+  const ghostBox = await page.locator('.lipi-pending-obj').boundingBox();
+  expect(ghostBox).not.toBeNull();
+  await page.mouse.move(ghostBox!.x + ghostBox!.width / 2, ghostBox!.y + ghostBox!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(ghostBox!.x + ghostBox!.width / 2 + 80, ghostBox!.y + ghostBox!.height / 2 + 120, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-element-pending.png') });
+
+  // Cancel discards pending item & temporary page — returns cleanly to Page 1 with 0 committed objects!
+  await page.locator('.lipi-pending-bar').getByRole('button', { name: 'Cancel' }).click();
+  await page.waitForTimeout(300);
+  await expect(page.locator('.lipi-pending-obj')).toHaveCount(0);
+  await expect(page.getByText('Layers (Page 1 · 0)')).toBeVisible();
+
+  // Stage again and Confirm Add -> commits Heading on Page 2!
+  await page.getByRole('complementary', { name: 'Elements & Layers' }).getByRole('button', { name: 'Heading', exact: true }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.lipi-pending-bar').getByRole('button', { name: 'Confirm Add' }).click();
+  await page.waitForTimeout(500);
+  await expect(page.locator('.lipi-pending-obj')).toHaveCount(0);
+  await expect(page.getByText('Layers (Page 2 · 1)')).toBeVisible();
+  await page.screenshot({ path: resolve(SHOT_DIR, 'after-element-confirmed.png') });
+
+  expect(consoleErrors.filter((e) => !e.includes('favicon'))).toEqual([]);
+});

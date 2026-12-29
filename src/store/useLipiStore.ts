@@ -6,10 +6,16 @@
 
 import { create } from 'zustand';
 import { HUMANIZATION_PRESETS, INK_PROFILES } from '../core/config.js';
-import { DEFAULT_PAPER_EFFECTS } from '../engines/paper-engine/presets.js';
+import { DEFAULT_PAPER_EFFECTS, getPaperPreset } from '../engines/paper-engine/presets.js';
+import { findEmptyPlacement } from '../engines/paper-engine/a4Pipeline';
 import { DEFAULT_CORRECTION_SETTINGS } from '../engines/correction-engine/index.js';
 import type { LipiDocument, LipiCanvasObject, LipiCorrectionObject } from '../schemas/documentSchema';
 import type { LipiDiagram } from '../schemas/diagramSchema';
+
+export interface PendingCanvasObject extends Omit<LipiCanvasObject, 'id' | 'zIndex'> {
+  tempId: string;
+  needsNewPage?: boolean;
+}
 
 export type NavSection =
   | 'workspace'
@@ -98,7 +104,7 @@ export function createInitialDocument(): LipiDocument {
       bleeding: 0.02,
     },
     paper: {
-      presetId: 'real_sheet_1',
+      presetId: 'real_sheet_3',
       sizeId: 'a4',
       orientation: 'portrait',
       showPageNumbers: false,
@@ -169,6 +175,9 @@ interface LipiState {
   renderElapsedMs: number;
   renderWarnings: string[];
   selectedObjectIds: string[];
+  pendingObject: PendingCanvasObject | null;
+  pendingReturnPageIndex: number;
+  pageContentBounds: Record<number, { contentBottomY: number; pageW: number; pageH: number }>;
   clipboard: LipiCanvasObject[];
   activeTool: CanvasTool;
   toolColor: string;
@@ -208,7 +217,7 @@ interface LipiState {
 
   setZoom: (zoom: number) => void;
   setActivePageIndex: (idx: number) => void;
-  setRenderStats: (stats: { pageCount: number; glyphCount: number; wordCount: number; elapsedMs: number; warnings: string[] }) => void;
+  setRenderStats: (stats: { pageCount: number; glyphCount: number; wordCount: number; elapsedMs: number; warnings: string[]; contentBounds?: Record<number, { contentBottomY: number; pageW: number; pageH: number }> }) => void;
   setActiveTool: (tool: CanvasTool) => void;
   setToolColor: (color: string) => void;
   setToolSize: (size: number) => void;
@@ -238,6 +247,10 @@ interface LipiState {
   removeManualCorrection: (id: string) => void;
 
   // Object & Layer operations
+  stageObject: (obj: Omit<LipiCanvasObject, 'id' | 'zIndex'> & { preferredPageIndex?: number }) => void;
+  updatePendingObject: (patch: Partial<PendingCanvasObject>) => void;
+  confirmPendingObject: () => string | null;
+  cancelPendingObject: () => void;
   addObject: (obj: Omit<LipiCanvasObject, 'id' | 'zIndex'> & { id?: string }) => string;
   updateObject: (id: string, patch: Partial<LipiCanvasObject>, coalesce?: boolean) => void;
   deleteSelectedObjects: () => void;
@@ -313,6 +326,9 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   renderElapsedMs: 0,
   renderWarnings: [],
   selectedObjectIds: [],
+  pendingObject: null,
+  pendingReturnPageIndex: 0,
+  pageContentBounds: {},
   clipboard: [],
   activeTool: 'select',
   toolColor: '#193c91',
@@ -358,13 +374,14 @@ export const useLipiStore = create<LipiState>((set, get) => ({
   setZoom: (zoom) => set({ zoom: Math.max(0.35, Math.min(2.5, Number(zoom.toFixed(2)))) }),
   setActivePageIndex: (activePageIndex) => set({ activePageIndex: Math.max(0, activePageIndex) }),
   setRenderStats: (s) =>
-    set({
+    set((prev) => ({
       renderedPageCount: s.pageCount,
       glyphCount: s.glyphCount,
       wordCount: s.wordCount,
       renderElapsedMs: s.elapsedMs,
       renderWarnings: s.warnings,
-    }),
+      pageContentBounds: s.contentBounds ?? prev.pageContentBounds,
+    })),
   setActiveTool: (activeTool) => set({ activeTool }),
   setToolColor: (toolColor) => set({ toolColor }),
   setToolSize: (toolSize) => set({ toolSize }),
@@ -524,6 +541,96 @@ export const useLipiStore = create<LipiState>((set, get) => ({
         manual: d.corrections.manual.filter((c) => c.id !== id),
       },
     })),
+
+  stageObject: (raw) => {
+    const state = get();
+    const doc = state.document;
+    const preset = getPaperPreset(doc.paper.presetId);
+    const preferred = raw.preferredPageIndex ?? state.activePageIndex;
+    const totalPages = Math.max(state.renderedPageCount, doc.pages.length, 1);
+    const bounds = state.pageContentBounds[preferred] || state.pageContentBounds[0];
+    const pageW = bounds?.pageW || 840;
+    const pageH = bounds?.pageH || 1188;
+    const contentBottomByPage: Record<number, number> = {};
+    for (const [k, v] of Object.entries(state.pageContentBounds)) {
+      contentBottomByPage[Number(k)] = v.contentBottomY;
+    }
+
+    const slot = findEmptyPlacement({
+      existingObjects: doc.objects,
+      width: raw.width,
+      height: raw.height,
+      pageWidth: pageW,
+      pageHeight: pageH,
+      preferredPageIndex: preferred,
+      totalPages,
+      marginLeft: doc.paper.marginLeft ?? preset.marginLeft ?? 92,
+      marginRight: doc.paper.marginRight ?? preset.marginRight ?? 40,
+      marginTop: doc.paper.marginTop ?? preset.marginTop ?? 96,
+      marginBottom: doc.paper.marginBottom ?? preset.marginBottom ?? 56,
+      contentBottomByPage,
+    });
+
+    const { preferredPageIndex: _ignored, ...rest } = raw;
+    const tempId = `pending-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    set((s) => ({
+      pendingReturnPageIndex: s.pendingObject ? s.pendingReturnPageIndex : s.activePageIndex,
+      pendingObject: {
+        ...rest,
+        tempId,
+        pageIndex: slot.pageIndex,
+        x: slot.x,
+        y: slot.y,
+        needsNewPage: slot.needsNewPage,
+      },
+      selectedObjectIds: [],
+      activePageIndex: slot.pageIndex,
+      editMode: s.editMode === 'source' ? 'split' : s.editMode,
+    }));
+
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      set({ mobileSheet: null, mobileTab: 'preview' });
+    }
+    state.showToast(
+      slot.needsNewPage
+        ? `Ready on new blank Page ${slot.pageIndex + 1} — move anywhere & confirm.`
+        : `Ready on Page ${slot.pageIndex + 1} — move anywhere & confirm.`,
+      'info'
+    );
+  },
+
+  updatePendingObject: (patch) =>
+    set((s) => (s.pendingObject ? { pendingObject: { ...s.pendingObject, ...patch } } : s)),
+
+  confirmPendingObject: () => {
+    const pending = get().pendingObject;
+    if (!pending) return null;
+    const { tempId: _t, needsNewPage: _n, ...objData } = pending;
+    const id = `obj-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+    get().updateDoc((d) => {
+      while (d.pages.length <= objData.pageIndex) {
+        d.pages.push({ id: `page-${Date.now()}-${d.pages.length}`, index: d.pages.length });
+      }
+      const maxZ = d.objects.reduce((m, o) => Math.max(m, o.zIndex), 0);
+      d.objects.push({ ...objData, id, zIndex: maxZ + 1 });
+      return d;
+    });
+    set({ pendingObject: null, selectedObjectIds: [id], activePageIndex: objData.pageIndex });
+    get().showToast(`Added "${objData.name}" to Page ${objData.pageIndex + 1}.`, 'success');
+    return id;
+  },
+
+  cancelPendingObject: () => {
+    const prev = get().pendingObject;
+    if (!prev) return;
+    const realMaxPage = Math.max(0, get().document.pages.length - 1);
+    const restoreIdx = prev.needsNewPage ? Math.min(get().pendingReturnPageIndex, realMaxPage) : get().activePageIndex;
+    set({
+      pendingObject: null,
+      activePageIndex: Math.max(0, restoreIdx),
+    });
+    get().showToast('Placement cancelled.', 'info');
+  },
 
   addObject: (raw) => {
     const id = raw.id || `obj-${Date.now()}-${Math.floor(Math.random() * 1000)}`;

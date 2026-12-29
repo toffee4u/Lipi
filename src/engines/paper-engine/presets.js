@@ -20,7 +20,7 @@ export const PHYSICAL_PAGE_SIZES = {
 
 /**
  * 7 Photorealistic A4 Notebook Paper Textures (exact 2480 × 3508 px, 300 DPI A4):
- * - 4 real uploaded white A4 sheets (default: `real_sheet_1`)
+ * - 4 real uploaded white A4 sheets (default: `real_sheet_3` — Soft Shaded Sheet)
  * - 3 authentic ruled / college register / math graph sheets
  */
 export const PHOTO_PAPER_PRESETS = [
@@ -127,12 +127,12 @@ export const PHOTO_PAPER_PRESETS = [
     lineColor: 'rgba(112, 156, 198, 0.36)',
     marginColor: 'rgba(202, 92, 102, 0.42)',
     pattern: 'photo',
-    lineSpacing: 34,
+    lineSpacing: 39.28,
     gridSpacing: 20,
-    marginLeft: 92,
-    marginRight: 44,
-    marginTop: 90,
-    marginBottom: 56,
+    marginLeft: 122,
+    marginRight: 40,
+    marginTop: 108.7,
+    marginBottom: 52,
     lineWidth: 0,
     holes: false,
     header: false,
@@ -150,12 +150,12 @@ export const PHOTO_PAPER_PRESETS = [
     lineColor: 'rgba(110, 154, 198, 0.36)',
     marginColor: 'rgba(202, 92, 102, 0.48)',
     pattern: 'photo',
-    lineSpacing: 34,
+    lineSpacing: 36.57,
     gridSpacing: 20,
-    marginLeft: 96,
-    marginRight: 44,
-    marginTop: 94,
-    marginBottom: 56,
+    marginLeft: 94,
+    marginRight: 40,
+    marginTop: 100.2,
+    marginBottom: 66,
     lineWidth: 0,
     holes: false,
     header: false,
@@ -173,12 +173,12 @@ export const PHOTO_PAPER_PRESETS = [
     lineColor: 'rgba(116, 152, 178, 0.34)',
     marginColor: 'rgba(84, 124, 152, 0.42)',
     pattern: 'photo',
-    lineSpacing: 34,
-    gridSpacing: 20,
+    lineSpacing: 29.8,
+    gridSpacing: 14.9,
     marginLeft: 64,
-    marginRight: 42,
-    marginTop: 82,
-    marginBottom: 52,
+    marginRight: 40,
+    marginTop: 74.2,
+    marginBottom: 46,
     lineWidth: 0,
     holes: false,
     header: false,
@@ -233,6 +233,23 @@ export const CAMERA_PRESETS = [
  */
 export const REALISM_PRESETS = [
   {
+    id: 'slightly_used_notebook',
+    name: 'Soft Shaded Sheet',
+    paperId: 'real_sheet_3',
+    effects: {
+      mode: 'realistic', bgFrameEnabled: false, bgVisibility: 0.03,
+      lightingPreset: 'natural_daylight', cameraPreset: 'clean_phone',
+      grainOn: false, grain: 0, minorFoldOn: false, minorFold: 0,
+      cornerFoldOn: false, foldedCorner: 0, wrinklesOn: false, wrinkles: 0,
+      edgeCurlOn: false, edgeCurl: 0, bindingCurvatureOn: true, pageCurvature: 0.06,
+      paperThicknessOn: true, paperThickness: 0.16, paperBendingOn: false, paperBending: 0,
+      edgeImperfectionsOn: false, edgeImperfections: 0,
+      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.14,
+      contactShadow: 0.25, shadowIntensity: 0.15, nightLight: 0, lightTemperature: 0.0, lightBrightness: 0.0,
+      cameraEnabled: true, cameraPerspective: 0.03, sensorNoise: 0.02, vignette: 0.03, rotationDeg: 0,
+    },
+  },
+  {
     id: 'clean_white_a4',
     name: 'Real White A4',
     paperId: 'real_sheet_1',
@@ -254,12 +271,13 @@ export const REALISM_PRESETS = [
     name: 'Indian Bed Notebook',
     paperId: 'white_ruled_photo',
     effects: {
-      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_bed', bgVisibility: 0.032,
+      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_bed', bgVisibility: 0.035,
       lightingPreset: 'warm_household', cameraPreset: 'casual_handheld',
-      randomizationIntensity: 0.72, cornerFoldOn: false, foldedCorner: 0,
-      minorFoldOn: true, minorFold: 0.12, wrinklesOn: true, wrinkles: 0.08,
-      paperBendingOn: true, paperBending: 0.18, contactShadow: 0.34, shadowIntensity: 0.24,
-      lightTemperature: 0.22, nightLight: 0.08, cameraPerspective: 0.12, sensorNoise: 0.08, vignette: 0.12,
+      randomizationIntensity: 0.52, cornerFoldOn: false, foldedCorner: 0,
+      minorFoldOn: true, minorFold: 0.07, wrinklesOn: true, wrinkles: 0.05,
+      bindingCurvatureOn: true, pageCurvature: 0.08, paperThicknessOn: true, paperThickness: 0.22,
+      paperBendingOn: true, paperBending: 0.06, contactShadow: 0.30, shadowIntensity: 0.20,
+      lightTemperature: 0.16, nightLight: 0.04, cameraPerspective: 0.08, sensorNoise: 0.06, vignette: 0.10,
     },
   },
   {
@@ -267,11 +285,12 @@ export const REALISM_PRESETS = [
     name: 'Wooden Study Table',
     paperId: 'real_sheet_1',
     effects: {
-      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_study_desk', bgVisibility: 0.034,
+      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_study_desk', bgVisibility: 0.036,
       lightingPreset: 'natural_daylight', cameraPreset: 'daylight_capture',
-      randomizationIntensity: 0.65, cornerFoldOn: false, foldedCorner: 0,
-      paperThicknessOn: true, paperThickness: 0.34, contactShadow: 0.28, shadowIntensity: 0.24,
-      nightLight: 0, cameraPerspective: 0.08, sensorNoise: 0.05, vignette: 0.10,
+      randomizationIntensity: 0.50, cornerFoldOn: false, foldedCorner: 0,
+      paperBendingOn: false, paperBending: 0, bindingCurvatureOn: true, pageCurvature: 0.06,
+      paperThicknessOn: true, paperThickness: 0.28, contactShadow: 0.26, shadowIntensity: 0.20,
+      nightLight: 0, cameraPerspective: 0.06, sensorNoise: 0.04, vignette: 0.08,
     },
   },
   {
@@ -279,11 +298,12 @@ export const REALISM_PRESETS = [
     name: 'Night Study Session',
     paperId: 'white_ruled_photo',
     effects: {
-      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'dark_wood_desk', bgVisibility: 0.03,
+      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'dark_wood_desk', bgVisibility: 0.034,
       lightingPreset: 'night_study_lamp', cameraPreset: 'night_capture',
-      bindingCurvatureOn: true, pageCurvature: 0.22, cornerFoldOn: false, foldedCorner: 0,
-      contactShadow: 0.36, shadowIntensity: 0.34, nightLight: 0.50, lightTemperature: 0.30,
-      lightBrightness: -0.06, cameraPerspective: 0.10, sensorNoise: 0.18, vignette: 0.22,
+      bindingCurvatureOn: true, pageCurvature: 0.10, cornerFoldOn: false, foldedCorner: 0,
+      paperBendingOn: false, paperBending: 0,
+      contactShadow: 0.34, shadowIntensity: 0.30, nightLight: 0.48, lightTemperature: 0.26,
+      lightBrightness: -0.05, cameraPerspective: 0.08, sensorNoise: 0.14, vignette: 0.20,
     },
   },
   {
@@ -291,10 +311,11 @@ export const REALISM_PRESETS = [
     name: 'Laptop Table Notebook',
     paperId: 'real_sheet_2',
     effects: {
-      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'laptop_table', bgVisibility: 0.032,
+      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'laptop_table', bgVisibility: 0.034,
       lightingPreset: 'natural_daylight', cameraPreset: 'top_down',
-      cornerFoldOn: false, foldedCorner: 0, contactShadow: 0.28, shadowIntensity: 0.22,
-      nightLight: 0, cameraPerspective: 0.06, sensorNoise: 0.04, vignette: 0.08,
+      paperBendingOn: false, paperBending: 0,
+      cornerFoldOn: false, foldedCorner: 0, contactShadow: 0.28, shadowIntensity: 0.20,
+      nightLight: 0, cameraPerspective: 0.05, sensorNoise: 0.04, vignette: 0.08,
     },
   },
   {
@@ -304,21 +325,10 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
       lightingPreset: 'natural_daylight', cameraPreset: 'top_down',
-      bindingCurvatureOn: true, pageCurvature: 0.30, paperThicknessOn: true, paperThickness: 0.50,
+      bindingCurvatureOn: true, pageCurvature: 0.18, paperThicknessOn: true, paperThickness: 0.42,
       showNotebookCover: true, cornerFoldOn: false, foldedCorner: 0,
-      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.20,
-      contactShadow: 0.26, shadowIntensity: 0.20, nightLight: 0, sensorNoise: 0.05,
-    },
-  },
-  {
-    id: 'slightly_used_notebook',
-    name: 'Soft Shaded Sheet',
-    paperId: 'real_sheet_3',
-    effects: {
-      mode: 'realistic', bgFrameEnabled: false,
-      lightingPreset: 'natural_daylight', cameraPreset: 'casual_handheld',
-      cornerFoldOn: false, foldedCorner: 0, minorFoldOn: false, minorFold: 0, wrinklesOn: false, wrinkles: 0,
-      penPressureImpressionsOn: true, penPressureImpressions: 0.20, shadowIntensity: 0.18,
+      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.18,
+      contactShadow: 0.26, shadowIntensity: 0.20, nightLight: 0, sensorNoise: 0.04,
     },
   },
   {
@@ -328,7 +338,7 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
       lightingPreset: 'natural_daylight', cameraPreset: 'clean_phone',
-      cornerFoldOn: false, foldedCorner: 0, bindingCurvatureOn: true, pageCurvature: 0.12,
+      cornerFoldOn: false, foldedCorner: 0, bindingCurvatureOn: true, pageCurvature: 0.08,
       penPressureImpressionsOn: true, penPressureImpressions: 0.14, contactShadow: 0.22, shadowIntensity: 0.14,
       cameraPerspective: 0.02, sensorNoise: 0.02,
     },
@@ -340,15 +350,16 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'light_wood_table', bgVisibility: 0.036,
       lightingPreset: 'warm_household', cameraPreset: 'angled_desk',
-      randomizationIntensity: 0.85, cameraPerspective: 0.24, cornerFoldOn: false, foldedCorner: 0,
-      photographerShadowOn: true, photographerShadow: 0.14, contactShadow: 0.30, shadowIntensity: 0.24,
-      sensorNoise: 0.09, vignette: 0.14,
+      randomizationIntensity: 0.65, cameraPerspective: 0.12, cornerFoldOn: false, foldedCorner: 0,
+      paperBendingOn: false, paperBending: 0,
+      photographerShadowOn: true, photographerShadow: 0.12, contactShadow: 0.28, shadowIntensity: 0.22,
+      sensorNoise: 0.07, vignette: 0.12,
     },
   },
   {
     id: 'ultra_realistic_random',
     name: 'Ultra Realistic Random',
-    paperId: 'real_sheet_1',
+    paperId: 'real_sheet_3',
     isRandomizer: true,
     effects: { mode: 'realistic' },
   },
@@ -409,7 +420,7 @@ export const PAPER_PRESET_MAP = Object.fromEntries(PAPER_PRESETS.map((p) => [p.i
 
 export const DEFAULT_PAPER_EFFECTS = {
   mode: 'realistic',
-  realismPreset: 'clean_white_a4',
+  realismPreset: 'slightly_used_notebook',
 
   bgFrameEnabled: false,
   bgFrameType: 'indian_bed',
@@ -509,5 +520,5 @@ export const DEFAULT_PAPER_EFFECTS = {
 };
 
 export function getPaperPreset(id) {
-  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.real_sheet_1;
+  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.real_sheet_3;
 }

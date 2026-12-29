@@ -21,7 +21,7 @@ export const PromptAndExamples: React.FC<PromptAndExamplesProps> = ({
   layout = 'panel',
   onLoadDiagramJson,
 }) => {
-  const { insertIntoSource, addObject, activePageIndex, showToast } = useLipiStore();
+  const { insertIntoSource, stageObject, activePageIndex, showToast } = useLipiStore();
   const [showSketchPrompt, setShowSketchPrompt] = useState(false);
   const [showDiagramPrompt, setShowDiagramPrompt] = useState(false);
   const [showSketchCode, setShowSketchCode] = useState(false);
@@ -43,7 +43,7 @@ export const PromptAndExamples: React.FC<PromptAndExamplesProps> = ({
       showToast('Loaded PN Junction JSON example into editor.', 'info');
       return;
     }
-    addObject({
+    stageObject({
       type: 'diagram',
       pageIndex: activePageIndex,
       name: DIAGRAM_EXAMPLE_JSON.title,
@@ -56,7 +56,6 @@ export const PromptAndExamples: React.FC<PromptAndExamplesProps> = ({
       visible: true,
       diagram: structuredClone(DIAGRAM_EXAMPLE_JSON),
     });
-    showToast('Added PN Junction example diagram to page.', 'success');
   };
 
   const insertSketchExample = () => {

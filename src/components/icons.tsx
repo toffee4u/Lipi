@@ -76,6 +76,7 @@ import {
   Sun03Icon,
   TextIcon,
   TextStrikethroughIcon,
+  Tick02Icon,
   Undo02Icon,
   UngroupItemsIcon,
   Upload04Icon,
@@ -122,6 +123,7 @@ export const ArrowDown = makeIcon(ArrowDown02Icon);
 export const ArrowUp = makeIcon(ArrowUp02Icon);
 export const ArrowUpRight = makeIcon(ArrowUpRight01Icon);
 export const BookTemplate = makeIcon(LayoutTemplateIcon);
+export const Check = makeIcon(Tick02Icon);
 export const ChevronDown = makeIcon(ArrowDown01Icon);
 export const ChevronLeft = makeIcon(ArrowLeft01Icon);
 export const ChevronRight = makeIcon(ArrowRight01Icon);

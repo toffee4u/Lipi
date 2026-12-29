@@ -43,7 +43,7 @@ const EQUATION_TEMPLATES: Array<{ label: string; subject: Exclude<MathSubject, '
 const SUBJECTS: MathSubject[] = ['All', 'Eng. Math', 'Physics', 'BEE / ECE', 'Chem'];
 
 export const MathPanel: React.FC = () => {
-  const { insertIntoSource, addObject, activePageIndex, setMobileSheet, setMobileTab, showToast } = useLipiStore();
+  const { insertIntoSource, stageObject, activePageIndex, setMobileSheet, setMobileTab, showToast } = useLipiStore();
   const [latex, setLatex] = useState('\\mathcal{L}\\{f(t)\\} = \\int_0^{\\infty} e^{-st} f(t)\\,dt');
   const [subject, setSubject] = useState<MathSubject>('All');
 
@@ -118,7 +118,7 @@ export const MathPanel: React.FC = () => {
           className="btn btn-sm"
           disabled={!rendered.ok}
           onClick={() => {
-            addObject({
+            stageObject({
               type: 'equation',
               pageIndex: activePageIndex,
               name: 'Equation object',
@@ -132,7 +132,6 @@ export const MathPanel: React.FC = () => {
               latex,
               fontSize: 24,
             });
-            showToast('Placed on Visual Canvas.', 'success');
           }}
         >
           Place on Canvas

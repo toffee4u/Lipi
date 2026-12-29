@@ -158,6 +158,7 @@ export interface RenderedPageResult {
   canvas: HTMLCanvasElement;
   notebookQuad?: ReturnType<typeof computeNotebookQuad>;
   writableRect?: { left: number; top: number; right: number; bottom: number };
+  contentBottomY?: number;
 }
 
 export interface RenderDocumentOutput {
@@ -374,10 +375,22 @@ export function renderLipiDocument(
       outPxH = Math.round(H * dpr);
     }
   }
+  const isLinedPaper =
+    paperPreset.pattern === 'ruled' ||
+    paperPreset.pattern === 'cornell' ||
+    paperPreset.pattern === 'exam' ||
+    paperPreset.pattern === 'assignment' ||
+    paperPreset.pattern === 'double_line' ||
+    paperPreset.pattern === 'four_line' ||
+    doc.paper.presetId === 'white_ruled_photo' ||
+    doc.paper.presetId === 'notebook_register_photo' ||
+    doc.paper.presetId === 'math_graph_photo';
+  const baselineOffset = isLinedPaper ? -2.5 : 0;
+
   const lineSpacing = doc.paper.lineSpacing || paperPreset.lineSpacing || 34;
   const topMargin = doc.paper.marginTop ?? paperPreset.marginTop ?? preset.marginTop;
   const bottomLimitY = H - (doc.paper.marginBottom ?? paperPreset.marginBottom ?? preset.marginBottom);
-  const baseFontSize = doc.handwriting.fontFamily === 'Caveat' ? 27 : 23;
+  const baseFontSize = doc.handwriting.fontFamily === 'Caveat' ? (isLinedPaper ? 26 : 27) : 23;
 
   const baseInk = (INK_PROFILES as Record<string, typeof INK_PROFILES.ballpoint_blue>)[doc.ink.profileKey] || INK_PROFILES.ballpoint_blue;
   const renderOpts = {
@@ -446,8 +459,17 @@ export function renderLipiDocument(
     _forceRealistic: Boolean(opts.forceRealisticEffects),
   };
 
+  // Gently dampen vertical bounce on ruled/lined/grid sheets so handwriting sits cleanly on each rule.
+  const wordRenderOpts = isLinedPaper
+    ? {
+        ...renderOpts,
+        baselineDrift: Math.min(0.18, (doc.handwriting.baselineDrift || 0) * 0.22),
+        lineDrift: Math.min(0.12, (doc.handwriting.lineDrift || 0) * 0.14),
+      }
+    : renderOpts;
+
   const marginLeft = doc.paper.marginLeft ?? (paperPreset.marginLeft && cols === 1 ? paperPreset.marginLeft : preset.marginLeft);
-  const marginRight = doc.paper.marginRight ?? preset.marginRight;
+  const marginRight = doc.paper.marginRight ?? (paperPreset.marginRight && cols === 1 ? paperPreset.marginRight : preset.marginRight);
   const colGap = preset.colGap || 26;
 
   const columnBounds = (colIdx: number) => {
@@ -547,7 +569,11 @@ export function renderLipiDocument(
     });
   };
   let spatialMgr = makeSpatialManager(0);
-  const getBaselineY = (lineIdx: number) => topMargin + lineIdx * lineSpacing;
+  const contentBottoms: number[] = [];
+  const markContentBottom = (pageIdx: number, y: number) => {
+    contentBottoms[pageIdx] = Math.max(contentBottoms[pageIdx] || 0, Math.round(y));
+  };
+  const getBaselineY = (lineIdx: number) => topMargin + lineIdx * lineSpacing + baselineOffset;
 
   const advanceToNextColumn = () => {
     if (curColIdx + 1 < cols) {
@@ -657,6 +683,7 @@ export function renderLipiDocument(
       try {
         const usedH = renderHandSketchedDiagram(surface.ctx, surface.rc, spec, placed.x, placed.y, placed.w, charCounterRef, renderOpts);
         if (placed.obstacle) placed.obstacle.h = Math.max(placed.obstacle.h, usedH);
+        markContentBottom(curPageIdx, placed.y + Math.max(usedH, placed.h) + pad);
         if (placed.isRowShelf) {
           pendingShelfBottom = Math.max(pendingShelfBottom || 0, placed.shelfBottom || placed.y + usedH + pad);
         } else if (!placed.isFloating) {
@@ -681,7 +708,8 @@ export function renderLipiDocument(
         const effFs = rawFs * mScale;
         const m = mScale < 1 ? measureMathAST(ast, effFs, lineSpacing) : mRaw;
         curLineIdx += m.linesAbove;
-        renderMathAST(surface.ctx, surface.rc, ast, slot.x1 + Math.max(12, (slot.width - m.width) * 0.24), getBaselineY(curLineIdx), effFs, charCounterRef, renderOpts);
+        renderMathAST(surface.ctx, surface.rc, ast, slot.x1 + Math.max(12, (slot.width - m.width) * 0.24), getBaselineY(curLineIdx), effFs, charCounterRef, wordRenderOpts);
+        markContentBottom(curPageIdx, getBaselineY(curLineIdx + m.linesBelow) + 12);
         curLineIdx += m.linesBelow;
       } catch (err) {
         warnings.push(`Math equation on line ${l + 1} could not parse: ${(err as Error).message}`);
@@ -710,11 +738,13 @@ export function renderLipiDocument(
       .replace(/([(\[{])(\$[^$]+\$)/g, '$1 $2')
       .replace(/(\$[^$]+\$)([)\]},.;:!])/g, '$1 $2');
     const tokens = normalized.match(/(~~[^~]+~~|\$[^$]+\$|\S+)/g) || [];
-    let curX = lineLeft + 10 + (noise.hash(curLineIdx * 31.7 + doc.handwriting.seed) - 0.3) * 8 * doc.handwriting.baselineDrift;
+    const startJitter = (noise.hash(curLineIdx * 31.7 + doc.handwriting.seed) - 0.3) * (isLinedPaper ? 2.5 : 8) * doc.handwriting.baselineDrift;
+    let curX = Math.max(lineLeft + (isLinedPaper ? 8 : 10), lineLeft + 10 + startJitter);
 
     for (let t = 0; t < tokens.length; t++) {
       const tok = tokens[t];
-      const lineSlopeY = ((curX - lineLeft) / Math.max(1, lineRight - lineLeft)) * 4.2 * (noise.hash(curLineIdx * 11.3 + curPageIdx) - 0.42) * doc.handwriting.lineDrift;
+      const slopeScale = isLinedPaper ? 0.1 : 1.0;
+      const lineSlopeY = ((curX - lineLeft) / Math.max(1, lineRight - lineLeft)) * 4.2 * slopeScale * (noise.hash(curLineIdx * 11.3 + curPageIdx) - 0.42) * doc.handwriting.lineDrift;
 
       if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
         try {
@@ -724,12 +754,12 @@ export function renderLipiDocument(
             curLineIdx++;
             ensureVerticalSpace(m.height);
             const ns = getTextSlot();
-            lineLeft = ns.x1; lineRight = ns.x2; curX = lineLeft + 12;
+            lineLeft = ns.x1; lineRight = ns.x2; curX = lineLeft + (isLinedPaper ? 8 : 12);
           }
-          curX = renderMathAST(surface.ctx, surface.rc, ast, curX, getBaselineY(curLineIdx) + lineSlopeY, lineFontSize * 0.92, charCounterRef, renderOpts);
+          curX = renderMathAST(surface.ctx, surface.rc, ast, curX, getBaselineY(curLineIdx) + lineSlopeY, lineFontSize * 0.92, charCounterRef, wordRenderOpts);
           curX += lineFontSize * 0.32;
         } catch {
-          curX += drawHandwrittenWord(surface.ctx, tok, curX, getBaselineY(curLineIdx) + lineSlopeY, lineFontSize, charCounterRef, renderOpts, false);
+          curX += drawHandwrittenWord(surface.ctx, tok, curX, getBaselineY(curLineIdx) + lineSlopeY, lineFontSize, charCounterRef, wordRenderOpts, false);
         }
       } else {
         const isStruck = tok.startsWith('~~') && tok.endsWith('~~') && tok.length > 4;
@@ -740,11 +770,12 @@ export function renderLipiDocument(
           ensureVerticalSpace(lineSpacing);
           const ns = getTextSlot();
           lineLeft = ns.x1; lineRight = ns.x2;
-          curX = lineLeft + 12 + (noise.hash(curLineIdx * 19.3) - 0.5) * 6;
+          curX = lineLeft + (isLinedPaper ? 8 : 12) + (noise.hash(curLineIdx * 19.3) - 0.5) * (isLinedPaper ? 2.5 : 6);
         }
         const wordStartX = curX;
         const wordY = getBaselineY(curLineIdx) + lineSlopeY;
-        const wAdv = drawHandwrittenWord(surface.ctx, cleanWord, wordStartX, wordY, lineFontSize, charCounterRef, renderOpts, isStruck);
+        const wAdv = drawHandwrittenWord(surface.ctx, cleanWord, wordStartX, wordY, lineFontSize, charCounterRef, wordRenderOpts, isStruck);
+        markContentBottom(curPageIdx, wordY + 12);
         wordCount++;
 
         // Non-destructive manual or auto correction overlay
@@ -790,7 +821,7 @@ export function renderLipiDocument(
     }
 
     if (underlineHeading && surface.rc) {
-      const yUnder = getBaselineY(curLineIdx) + 5;
+      const yUnder = getBaselineY(curLineIdx) + (isLinedPaper ? 2.2 : 5);
       surface.rc.line(lineLeft + 8, yUnder, Math.min(lineRight, curX + 10), yUnder, {
         stroke: renderOpts.customInkColor,
         strokeWidth: 1.7,
@@ -940,6 +971,7 @@ export function renderLipiDocument(
         right: W - Math.max(12, Math.min(marginRight * 0.55, 28)),
         bottom: H - Math.max(14, Math.min((H - bottomLimitY) * 0.48, 30)),
       },
+      contentBottomY: contentBottoms[idx] || 0,
     })),
     pageCount: totalPages,
     glyphCount: charCounterRef.count - 1,
