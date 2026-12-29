@@ -102,7 +102,7 @@ export function createInitialDocument(): LipiDocument {
       bleeding: 0.02,
     },
     paper: {
-      presetId: 'classic_white_photo',
+      presetId: 'real_sheet_1',
       sizeId: 'a4',
       orientation: 'portrait',
       showPageNumbers: false,

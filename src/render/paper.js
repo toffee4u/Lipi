@@ -136,7 +136,7 @@ export function drawSurfaceBorderFrame(ctx, totalW, totalH, _pad, frameType = 'i
  */
 export function drawPaperBackground(ctx, width, height, lineSpacing, topMargin, leftMargin, opts = {}, pageIndex = 0) {
   const pageSeed = pageSeedFor(opts, pageIndex);
-  const preset = getPaperPreset(opts.paperStyle || 'classic_white_photo');
+  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_1');
   const customPaper = opts.paperCustom || {};
   const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
   const isRaw = Boolean(opts.compareRawPaper);
@@ -397,7 +397,7 @@ export function applyLocalNotebookSurfaceEffects(ctx, width, height, opts = {}, 
   if (opts.compareRawPaper || opts.cleanPrintable) return;
   const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
   const pageSeed = pageSeedFor(opts, pageIndex);
-  const preset = getPaperPreset(opts.paperStyle || 'classic_white_photo');
+  const preset = getPaperPreset(opts.paperStyle || 'real_sheet_1');
 
   // Binding curvature inner shadow along left spine
   const bindingCurve = effVal(effects, 'pageCurvature', 'bindingCurvatureOn');
@@ -538,46 +538,29 @@ export function applySharedSceneLighting(ctx, width, height, opts = {}) {
   if (opts.compareRawPaper || opts.cleanPrintable) return;
   const effects = { ...DEFAULT_PAPER_EFFECTS, ...(opts.paperEffects || {}) };
 
-  const lightDir = ((Number(effects.lightDirection ?? 325) - 90) * Math.PI) / 180;
-  const falloff = Math.max(0, Number(effects.lightFalloff ?? 0.12));
-  const highlight = Math.max(0, Number(effects.highlightIntensity ?? 0.18));
-  const intensity = Math.max(0.4, Math.min(1.5, Number(effects.lightIntensity ?? 1.0)));
-
-  // Soft directional illumination & falloff (Window-Side / Morning Sunlight / Room LED)
-  if (falloff > 0.03) {
-    const fx = width * (0.5 + Math.cos(lightDir) * 0.28);
-    const fy = height * (0.5 + Math.sin(lightDir) * 0.28);
-    const lamp = ctx.createRadialGradient(fx, fy, width * 0.14, width * 0.5, height * 0.52, Math.max(width, height) * 0.88);
-    lamp.addColorStop(0, `rgba(255, 253, 248, ${Math.min(0.14, highlight * 0.30 * intensity)})`);
-    lamp.addColorStop(0.58, `rgba(24, 24, 30, ${falloff * 0.12})`);
-    lamp.addColorStop(1, `rgba(14, 16, 24, ${Math.min(0.44, falloff * 0.30)})`);
-    ctx.fillStyle = lamp;
-    ctx.fillRect(0, 0, width, height);
-  }
-
-  // Color temperature + white balance shift
-  const temp = Number(effects.lightTemperature ?? 0) + Number(effects.whiteBalance ?? 0);
+  // Subtle warmth tint (Warm Room Light / Night Study Lamp)
+  const temp = Number(effects.lightTemperature ?? 0);
   if (Math.abs(temp) > 0.025) {
     ctx.save();
     ctx.fillStyle = temp > 0
-      ? `rgba(255, 212, 148, ${Math.min(0.16, temp * 0.22)})`
-      : `rgba(156, 198, 248, ${Math.min(0.16, Math.abs(temp) * 0.22)})`;
+      ? `rgba(255, 212, 148, ${Math.min(0.14, temp * 0.22)})`
+      : `rgba(156, 198, 248, ${Math.min(0.14, Math.abs(temp) * 0.22)})`;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
   }
 
-  // Exposure + brightness + ambient shift
-  const expShift = Number(effects.lightExposure ?? 0) + Number(effects.lightBrightness ?? 0) + Number(effects.ambientBrightness ?? 0) * 0.6;
-  if (Math.abs(expShift) > 0.02) {
+  // Simple Brightness adjustment
+  const br = Number(effects.lightBrightness ?? 0);
+  if (Math.abs(br) > 0.02) {
     ctx.save();
-    ctx.fillStyle = expShift > 0
-      ? `rgba(255, 255, 252, ${Math.min(0.20, expShift * 0.38)})`
-      : `rgba(12, 14, 18, ${Math.min(0.28, Math.abs(expShift) * 0.48)})`;
+    ctx.fillStyle = br > 0
+      ? `rgba(255, 255, 252, ${Math.min(0.20, br * 0.42)})`
+      : `rgba(12, 14, 18, ${Math.min(0.28, Math.abs(br) * 0.50)})`;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
   }
 
-  // Refined Night Study Lamp (warm soft desk lamp cone, crisp readable blue ink, no heavy orange cast)
+  // Night Study Lamp cone (warm desk lamp falloff, crisp readable blue ink)
   const nl = Number(effects.nightLight ?? 0);
   if (nl > 0.03) {
     ctx.save();

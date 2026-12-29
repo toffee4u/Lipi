@@ -259,7 +259,7 @@ Mean resistance: $R \\approx 99.9\\,\\Omega$. Graph of $V$ vs $I$ is a straight 
     description: 'Warm cream paper with relaxed everyday handwriting.',
     fontFamily: 'La Belle Aurore',
     inkKey: 'fountain_pen',
-    paperId: 'cream_paper',
+    paperId: 'real_sheet_1',
     pageSize: 'a5',
     content: `# Sunday Evening Notes
 

@@ -146,11 +146,15 @@ describe('Lipi Core Handwriting, Ink & Determinism', () => {
 });
 
 describe('Lipi Paper Studio & Export Dimensions', () => {
-  it('provides 7 A4 300-DPI photo papers, 11+ backgrounds, 10 lighting modes, 7 camera presets, and 10 realism presets', () => {
+  it('provides 4 real uploaded white sheets + 3 ruled/register/graph photo papers, 1 plain blank white, 11+ backgrounds, and 3 essential lighting modes', () => {
     expect(PHOTO_PAPER_PRESETS).toHaveLength(7);
-    expect(PAPER_PRESETS.length).toBeGreaterThanOrEqual(41);
+    const plainOnes = PAPER_PRESETS.filter((p) => p.category === 'plain');
+    expect(plainOnes.map((p) => p.id)).toEqual(['blank_a4']);
     const ids = new Set(PAPER_PRESETS.map((p) => p.id));
     expect(ids.size).toBe(PAPER_PRESETS.length);
+    for (const id of ['real_sheet_1', 'real_sheet_2', 'real_sheet_3', 'real_sheet_4']) {
+      expect(ids.has(id)).toBe(true);
+    }
     for (const p of PHOTO_PAPER_PRESETS) {
       expect(existsSync(resolve(ROOT, 'public', p.textureUrl.replace(/^\//, '')))).toBe(true);
       expect(existsSync(resolve(ROOT, 'public', p.thumbUrl.replace(/^\//, '')))).toBe(true);
@@ -163,7 +167,7 @@ describe('Lipi Paper Studio & Export Dimensions', () => {
       if (bg.thumbUrl) expect(existsSync(resolve(ROOT, 'public', bg.thumbUrl.replace(/^\//, '')))).toBe(true);
     }
 
-    expect(LIGHTING_PRESETS).toHaveLength(10);
+    expect(LIGHTING_PRESETS).toHaveLength(3);
     expect(CAMERA_PRESETS).toHaveLength(7);
     expect(REALISM_PRESETS).toHaveLength(10);
     expect(DEFAULT_PAPER_EFFECTS.bgFrameEnabled).toBe(false);

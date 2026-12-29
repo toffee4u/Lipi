@@ -1,8 +1,7 @@
 /**
- * Lipi Photorealistic A4 Notebook Studio — 7 A4 300-DPI Photo Papers + 34 Procedural Papers,
- * 11 Photographic Environmental Backgrounds (+ custom upload, disabled by default),
- * 10 Lighting Modes, 7 Camera Presets, 10 A4 Realism Presets & Physical Dimensions.
- * Pure ES module (no DOM required) shared by renderer, UI, tests, and exports.
+ * Lipi Photorealistic A4 Notebook Studio — 4 User Real White A4 Sheets + 3 Ruled/Register/Graph Photo Sheets,
+ * 1 Clean Blank White Page + Non-White Procedural Papers, 11 Environmental Backgrounds (+ custom upload),
+ * 3 Essential Lighting Modes, 7 Camera Presets & 10 A4 Realism Presets.
  */
 
 export const PHYSICAL_PAGE_SIZES = {
@@ -20,18 +19,88 @@ export const PHYSICAL_PAGE_SIZES = {
 };
 
 /**
- * 7 Photorealistic A4 Notebook Paper Textures (exact 2480 × 3508 px, 300 DPI A4).
- * Classic White Notebook Paper is the default.
+ * 7 Photorealistic A4 Notebook Paper Textures (exact 2480 × 3508 px, 300 DPI A4):
+ * - 4 real uploaded white A4 sheets (default: `real_sheet_1`)
+ * - 3 authentic ruled / college register / math graph sheets
  */
 export const PHOTO_PAPER_PRESETS = [
   {
-    id: 'classic_white_photo',
-    name: 'Classic White Notebook',
+    id: 'real_sheet_1',
+    name: 'Real White Sheet 1 (Soft Fold)',
     category: 'photo',
-    bg: '#f7f6f2',
-    textureUrl: '/textures/papers/classic-white.jpg',
-    thumbUrl: '/textures/thumbs/paper-classic-white.jpg',
-    desc: 'Clean Indian white blank notebook sheet with fine fibers',
+    bg: '#f2f2f3',
+    textureUrl: '/textures/papers/real-sheet-1.jpg',
+    thumbUrl: '/textures/thumbs/paper-real-sheet-1.jpg',
+    desc: 'Crisp natural white A4 sheet with a subtle center fold',
+    lineColor: 'transparent',
+    marginColor: 'transparent',
+    pattern: 'photo',
+    lineSpacing: 34,
+    gridSpacing: 20,
+    marginLeft: 76,
+    marginRight: 44,
+    marginTop: 84,
+    marginBottom: 56,
+    lineWidth: 0,
+    holes: false,
+    header: false,
+    realNotebook: true,
+    photoBacked: true,
+  },
+  {
+    id: 'real_sheet_2',
+    name: 'Real White Sheet 2 (Light Crease)',
+    category: 'photo',
+    bg: '#e5e6eb',
+    textureUrl: '/textures/papers/real-sheet-2.jpg',
+    thumbUrl: '/textures/thumbs/paper-real-sheet-2.jpg',
+    desc: 'Cool daylight white A4 sheet with organic creases',
+    lineColor: 'transparent',
+    marginColor: 'transparent',
+    pattern: 'photo',
+    lineSpacing: 34,
+    gridSpacing: 20,
+    marginLeft: 76,
+    marginRight: 44,
+    marginTop: 84,
+    marginBottom: 56,
+    lineWidth: 0,
+    holes: false,
+    header: false,
+    realNotebook: true,
+    photoBacked: true,
+  },
+  {
+    id: 'real_sheet_3',
+    name: 'Real White Sheet 3 (Soft Shade)',
+    category: 'photo',
+    bg: '#c9cacd',
+    textureUrl: '/textures/papers/real-sheet-3.jpg',
+    thumbUrl: '/textures/thumbs/paper-real-sheet-3.jpg',
+    desc: 'Dimmed overcast natural A4 sheet with gentle bends',
+    lineColor: 'transparent',
+    marginColor: 'transparent',
+    pattern: 'photo',
+    lineSpacing: 34,
+    gridSpacing: 20,
+    marginLeft: 76,
+    marginRight: 44,
+    marginTop: 84,
+    marginBottom: 56,
+    lineWidth: 0,
+    holes: false,
+    header: false,
+    realNotebook: true,
+    photoBacked: true,
+  },
+  {
+    id: 'real_sheet_4',
+    name: 'Real White Sheet 4 (Wrinkled)',
+    category: 'photo',
+    bg: '#e8e8ea',
+    textureUrl: '/textures/papers/real-sheet-4.jpg',
+    thumbUrl: '/textures/thumbs/paper-real-sheet-4.jpg',
+    desc: 'Everyday handled white A4 sheet with soft wrinkles',
     lineColor: 'transparent',
     marginColor: 'transparent',
     pattern: 'photo',
@@ -63,52 +132,6 @@ export const PHOTO_PAPER_PRESETS = [
     marginLeft: 92,
     marginRight: 44,
     marginTop: 90,
-    marginBottom: 56,
-    lineWidth: 0,
-    holes: false,
-    header: false,
-    realNotebook: true,
-    photoBacked: true,
-  },
-  {
-    id: 'premium_blank_photo',
-    name: 'Premium Blank White Paper',
-    category: 'photo',
-    bg: '#fafafa',
-    textureUrl: '/textures/papers/premium-blank.jpg',
-    thumbUrl: '/textures/thumbs/paper-premium-blank.jpg',
-    desc: 'Smooth assignment sheet with fine natural grain',
-    lineColor: 'transparent',
-    marginColor: 'transparent',
-    pattern: 'photo',
-    lineSpacing: 34,
-    gridSpacing: 20,
-    marginLeft: 76,
-    marginRight: 44,
-    marginTop: 84,
-    marginBottom: 56,
-    lineWidth: 0,
-    holes: false,
-    header: false,
-    realNotebook: true,
-    photoBacked: true,
-  },
-  {
-    id: 'slightly_used_photo',
-    name: 'Slightly Used Notebook',
-    category: 'photo',
-    bg: '#f3f1ea',
-    textureUrl: '/textures/papers/slightly-used.jpg',
-    thumbUrl: '/textures/thumbs/paper-slightly-used.jpg',
-    desc: 'Minor wrinkles, pressure marks & soft everyday wear',
-    lineColor: 'transparent',
-    marginColor: 'transparent',
-    pattern: 'photo',
-    lineSpacing: 34,
-    gridSpacing: 20,
-    marginLeft: 76,
-    marginRight: 44,
-    marginTop: 84,
     marginBottom: 56,
     lineWidth: 0,
     holes: false,
@@ -162,34 +185,11 @@ export const PHOTO_PAPER_PRESETS = [
     realNotebook: true,
     photoBacked: true,
   },
-  {
-    id: 'off_white_photo',
-    name: 'Natural Off-White Notebook',
-    category: 'photo',
-    bg: '#f3efe4',
-    textureUrl: '/textures/papers/off-white.jpg',
-    thumbUrl: '/textures/thumbs/paper-off-white.jpg',
-    desc: 'Very subtle warm white paper with clean natural fibers',
-    lineColor: 'transparent',
-    marginColor: 'transparent',
-    pattern: 'photo',
-    lineSpacing: 34,
-    gridSpacing: 20,
-    marginLeft: 76,
-    marginRight: 44,
-    marginTop: 84,
-    marginBottom: 56,
-    lineWidth: 0,
-    holes: false,
-    header: false,
-    realNotebook: true,
-    photoBacked: true,
-  },
 ];
 
 /**
- * 10+ Realistic Environmental Backgrounds rendered BEHIND the uniformly scaled A4 notebook.
- * Complete output stays EXACTLY A4 (`210 × 297 mm`). Disabled by default (`bgFrameEnabled: false`).
+ * 11 Environmental Backgrounds rendered BEHIND the uniformly scaled A4 notebook.
+ * Complete output stays EXACTLY A4 (`210 × 297 mm`). Disabled by default.
  */
 export const BACKGROUND_FRAME_PRESETS = [
   { id: 'indian_bed', name: 'Indian Floral Bedsheet', desc: 'Cotton bedsheet with muted Jaipuri block print', swatch: '#d8c9bc', textureUrl: '/textures/backgrounds/indian-bed.jpg', thumbUrl: '/textures/thumbs/bg-indian-bed.jpg' },
@@ -207,19 +207,12 @@ export const BACKGROUND_FRAME_PRESETS = [
 ];
 
 /**
- * 10 Realistic Lighting Presets (affecting paper, ink, folds & environmental background consistently).
+ * 3 Clean Essential Lighting Modes (removed redundant 7 presets).
  */
 export const LIGHTING_PRESETS = [
-  { id: 'natural_daylight', name: 'Natural Daylight', swatch: '#f6f6f2', brightness: 0.0, contrast: 0.04, exposure: 0.0, temp: 0.02, wb: 0.0, dir: 325, intensity: 1.0, falloff: 0.12, ambient: 0.0, highlight: 0.18, shadow: 0.15, night: 0 },
-  { id: 'morning_sunlight', name: 'Morning Sunlight', swatch: '#fff1d4', brightness: 0.05, contrast: 0.07, exposure: 0.05, temp: 0.24, wb: 0.06, dir: 300, intensity: 1.05, falloff: 0.22, ambient: 0.02, highlight: 0.26, shadow: 0.24, night: 0 },
-  { id: 'window_side', name: 'Window-Side Daylight', swatch: '#e8eff7', brightness: 0.02, contrast: 0.06, exposure: 0.02, temp: -0.08, wb: -0.04, dir: 270, intensity: 1.0, falloff: 0.44, ambient: -0.04, highlight: 0.24, shadow: 0.28, night: 0 },
-  { id: 'indoor_led', name: 'White LED Room', swatch: '#f3f5f8', brightness: 0.03, contrast: 0.04, exposure: 0.03, temp: -0.05, wb: -0.02, dir: 350, intensity: 1.0, falloff: 0.10, ambient: 0.03, highlight: 0.14, shadow: 0.14, night: 0 },
-  { id: 'warm_household', name: 'Warm Indian Household', swatch: '#f6e4c6', brightness: -0.01, contrast: 0.04, exposure: -0.01, temp: 0.26, wb: 0.08, dir: 315, intensity: 0.96, falloff: 0.26, ambient: -0.02, highlight: 0.18, shadow: 0.22, night: 0.10 },
-  { id: 'night_study_lamp', name: 'Night Study Lamp', swatch: '#e6b873', brightness: -0.06, contrast: 0.10, exposure: -0.05, temp: 0.34, wb: 0.10, dir: 42, intensity: 1.0, falloff: 0.58, ambient: -0.10, highlight: 0.30, shadow: 0.36, night: 0.50 },
-  { id: 'cool_fluorescent', name: 'Cool Fluorescent', swatch: '#e4f0ee', brightness: 0.02, contrast: 0.05, exposure: 0.02, temp: -0.22, wb: -0.08, dir: 0, intensity: 1.0, falloff: 0.12, ambient: 0.02, highlight: 0.14, shadow: 0.12, night: 0 },
-  { id: 'soft_evening', name: 'Evening Indoor', swatch: '#ded6c8', brightness: -0.07, contrast: 0.03, exposure: -0.06, temp: 0.18, wb: 0.05, dir: 245, intensity: 0.90, falloff: 0.42, ambient: -0.06, highlight: 0.14, shadow: 0.28, night: 0.08 },
-  { id: 'smartphone_flash', name: 'Smartphone Flash', swatch: '#ffffff', brightness: 0.07, contrast: 0.12, exposure: 0.08, temp: -0.02, wb: 0.0, dir: 0, intensity: 1.12, falloff: 0.50, ambient: -0.04, highlight: 0.34, shadow: 0.32, night: 0 },
-  { id: 'custom_lighting', name: 'Custom Lighting', swatch: '#d6d0c6', brightness: 0.0, contrast: 0.04, exposure: 0.0, temp: 0.0, wb: 0.0, dir: 325, intensity: 1.0, falloff: 0.18, ambient: 0.0, highlight: 0.18, shadow: 0.18, night: 0 },
+  { id: 'natural_daylight', name: 'Natural Daylight', swatch: '#f6f6f2', brightness: 0.0, temp: 0.0, shadow: 0.15, night: 0 },
+  { id: 'warm_household', name: 'Warm Room Light', swatch: '#f6e4c6', brightness: -0.01, temp: 0.22, shadow: 0.22, night: 0.08 },
+  { id: 'night_study_lamp', name: 'Night Study Lamp', swatch: '#e6b873', brightness: -0.06, temp: 0.30, shadow: 0.34, night: 0.50 },
 ];
 
 /**
@@ -236,23 +229,23 @@ export const CAMERA_PRESETS = [
 ];
 
 /**
- * 10 One-Click A4 Realism Presets (Section 12).
+ * 10 One-Click A4 Realism Presets (mapped to the 4 real uploaded white sheets + ruled/register/graph).
  */
 export const REALISM_PRESETS = [
   {
     id: 'clean_white_a4',
-    name: 'Clean White A4',
-    paperId: 'classic_white_photo',
+    name: 'Real White A4',
+    paperId: 'real_sheet_1',
     effects: {
       mode: 'realistic', bgFrameEnabled: false, bgVisibility: 0.03,
       lightingPreset: 'natural_daylight', cameraPreset: 'clean_phone',
-      grainOn: true, grain: 0.12, minorFoldOn: true, minorFold: 0.10,
-      cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'top-right',
-      wrinklesOn: true, wrinkles: 0.06, edgeCurlOn: true, edgeCurl: 0.08,
-      bindingCurvatureOn: true, pageCurvature: 0.12, paperThicknessOn: true, paperThickness: 0.20,
-      paperBendingOn: true, paperBending: 0.08, edgeImperfectionsOn: true, edgeImperfections: 0.06,
-      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.14,
-      contactShadow: 0.25, shadowIntensity: 0.15, nightLight: 0, lightTemperature: 0.02, lightFalloff: 0.12,
+      grainOn: false, grain: 0, minorFoldOn: false, minorFold: 0,
+      cornerFoldOn: false, foldedCorner: 0, wrinklesOn: false, wrinkles: 0,
+      edgeCurlOn: false, edgeCurl: 0, bindingCurvatureOn: true, pageCurvature: 0.06,
+      paperThicknessOn: true, paperThickness: 0.16, paperBendingOn: false, paperBending: 0,
+      edgeImperfectionsOn: false, edgeImperfections: 0,
+      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.12,
+      contactShadow: 0.25, shadowIntensity: 0.15, nightLight: 0, lightTemperature: 0.0, lightBrightness: 0.0,
       cameraEnabled: true, cameraPerspective: 0.03, sensorNoise: 0.02, vignette: 0.03, rotationDeg: 0,
     },
   },
@@ -263,23 +256,22 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_bed', bgVisibility: 0.032,
       lightingPreset: 'warm_household', cameraPreset: 'casual_handheld',
-      randomizationIntensity: 0.72, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'bottom-right',
-      minorFoldOn: true, minorFold: 0.20, wrinklesOn: true, wrinkles: 0.14,
-      paperBendingOn: true, paperBending: 0.22, contactShadow: 0.34, shadowIntensity: 0.24,
-      lightTemperature: 0.22, nightLight: 0.06, cameraPerspective: 0.12, sensorNoise: 0.08, vignette: 0.12,
+      randomizationIntensity: 0.72, cornerFoldOn: false, foldedCorner: 0,
+      minorFoldOn: true, minorFold: 0.12, wrinklesOn: true, wrinkles: 0.08,
+      paperBendingOn: true, paperBending: 0.18, contactShadow: 0.34, shadowIntensity: 0.24,
+      lightTemperature: 0.22, nightLight: 0.08, cameraPerspective: 0.12, sensorNoise: 0.08, vignette: 0.12,
     },
   },
   {
     id: 'wooden_study_table',
     name: 'Wooden Study Table',
-    paperId: 'classic_white_photo',
+    paperId: 'real_sheet_1',
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_study_desk', bgVisibility: 0.034,
-      lightingPreset: 'window_side', cameraPreset: 'daylight_capture',
-      randomizationIntensity: 0.65, minorFoldOn: true, minorFold: 0.16, wrinklesOn: true, wrinkles: 0.12,
-      edgeCurlOn: true, edgeCurl: 0.16, paperThicknessOn: true, paperThickness: 0.36,
-      contactShadow: 0.28, shadowIntensity: 0.28, shadowDirection: 285, lightDirection: 270,
-      lightFalloff: 0.40, nightLight: 0, cameraPerspective: 0.08, sensorNoise: 0.06, vignette: 0.10,
+      lightingPreset: 'natural_daylight', cameraPreset: 'daylight_capture',
+      randomizationIntensity: 0.65, cornerFoldOn: false, foldedCorner: 0,
+      paperThicknessOn: true, paperThickness: 0.34, contactShadow: 0.28, shadowIntensity: 0.24,
+      nightLight: 0, cameraPerspective: 0.08, sensorNoise: 0.05, vignette: 0.10,
     },
   },
   {
@@ -289,22 +281,20 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'dark_wood_desk', bgVisibility: 0.03,
       lightingPreset: 'night_study_lamp', cameraPreset: 'night_capture',
-      bindingCurvatureOn: true, pageCurvature: 0.24, minorFoldOn: true, minorFold: 0.18,
-      contactShadow: 0.36, shadowIntensity: 0.36, nightLight: 0.50, lightTemperature: 0.34,
-      lightFalloff: 0.58, lightBrightness: -0.06, lightContrast: 0.10,
-      cameraPerspective: 0.10, sensorNoise: 0.20, vignette: 0.22,
+      bindingCurvatureOn: true, pageCurvature: 0.22, cornerFoldOn: false, foldedCorner: 0,
+      contactShadow: 0.36, shadowIntensity: 0.34, nightLight: 0.50, lightTemperature: 0.30,
+      lightBrightness: -0.06, cameraPerspective: 0.10, sensorNoise: 0.18, vignette: 0.22,
     },
   },
   {
     id: 'laptop_table_notebook',
     name: 'Laptop Table Notebook',
-    paperId: 'premium_blank_photo',
+    paperId: 'real_sheet_2',
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'laptop_table', bgVisibility: 0.032,
-      lightingPreset: 'indoor_led', cameraPreset: 'top_down',
-      edgeCurlOn: true, edgeCurl: 0.22, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'top-right',
-      contactShadow: 0.28, shadowIntensity: 0.22, nightLight: 0, lightTemperature: -0.04,
-      cameraPerspective: 0.06, sensorNoise: 0.05, vignette: 0.08,
+      lightingPreset: 'natural_daylight', cameraPreset: 'top_down',
+      cornerFoldOn: false, foldedCorner: 0, contactShadow: 0.28, shadowIntensity: 0.22,
+      nightLight: 0, cameraPerspective: 0.06, sensorNoise: 0.04, vignette: 0.08,
     },
   },
   {
@@ -313,63 +303,57 @@ export const REALISM_PRESETS = [
     paperId: 'notebook_register_photo',
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
-      lightingPreset: 'indoor_led', cameraPreset: 'top_down',
-      bindingCurvatureOn: true, pageCurvature: 0.34, paperThicknessOn: true, paperThickness: 0.56,
-      showNotebookCover: true, minorFoldOn: true, minorFold: 0.20, wrinklesOn: true, wrinkles: 0.12,
-      inkBleedThroughOn: true, inkBleedThrough: 0.18, penPressureImpressionsOn: true, penPressureImpressions: 0.22,
-      contactShadow: 0.26, shadowIntensity: 0.22, nightLight: 0, sensorNoise: 0.06,
+      lightingPreset: 'natural_daylight', cameraPreset: 'top_down',
+      bindingCurvatureOn: true, pageCurvature: 0.30, paperThicknessOn: true, paperThickness: 0.50,
+      showNotebookCover: true, cornerFoldOn: false, foldedCorner: 0,
+      inkBleedThroughOn: false, inkBleedThrough: 0, penPressureImpressionsOn: true, penPressureImpressions: 0.20,
+      contactShadow: 0.26, shadowIntensity: 0.20, nightLight: 0, sensorNoise: 0.05,
     },
   },
   {
     id: 'slightly_used_notebook',
-    name: 'Slightly Used Notebook',
-    paperId: 'slightly_used_photo',
+    name: 'Soft Shaded Sheet',
+    paperId: 'real_sheet_3',
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
       lightingPreset: 'natural_daylight', cameraPreset: 'casual_handheld',
-      minorFoldOn: true, minorFold: 0.28, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'bottom-right',
-      wrinklesOn: true, wrinkles: 0.26, edgeCurlOn: true, edgeCurl: 0.18,
-      edgeImperfectionsOn: true, edgeImperfections: 0.22, penPressureImpressionsOn: true, penPressureImpressions: 0.28,
-      discolorationOn: true, discoloration: 0.14, shadowIntensity: 0.22,
+      cornerFoldOn: false, foldedCorner: 0, minorFoldOn: false, minorFold: 0, wrinklesOn: false, wrinkles: 0,
+      penPressureImpressionsOn: true, penPressureImpressions: 0.20, shadowIntensity: 0.18,
     },
   },
   {
     id: 'engineering_math_notebook',
-    name: 'Engineering Math Notebook',
+    name: 'Engineering Math Paper',
     paperId: 'math_graph_photo',
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
       lightingPreset: 'natural_daylight', cameraPreset: 'clean_phone',
-      minorFoldOn: true, minorFold: 0.08, wrinklesOn: true, wrinkles: 0.04,
-      bindingCurvatureOn: true, pageCurvature: 0.14, penPressureImpressionsOn: true, penPressureImpressions: 0.16,
-      contactShadow: 0.22, shadowIntensity: 0.14, cameraPerspective: 0.02, sensorNoise: 0.03,
+      cornerFoldOn: false, foldedCorner: 0, bindingCurvatureOn: true, pageCurvature: 0.12,
+      penPressureImpressionsOn: true, penPressureImpressions: 0.14, contactShadow: 0.22, shadowIntensity: 0.14,
+      cameraPerspective: 0.02, sensorNoise: 0.02,
     },
   },
   {
     id: 'casual_smartphone_capture',
-    name: 'Casual Smartphone Capture',
-    paperId: 'off_white_photo',
+    name: 'Wrinkled Sheet on Desk',
+    paperId: 'real_sheet_4',
     effects: {
-      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'light_wood_table', bgVisibility: 0.038,
-      lightingPreset: 'morning_sunlight', cameraPreset: 'angled_desk',
-      randomizationIntensity: 0.85, perspective: 0.24, cameraPerspective: 0.28,
-      photographerShadowOn: true, photographerShadow: 0.16, cornerFoldOn: false, foldedCorner: 0,
-      contactShadow: 0.30, shadowIntensity: 0.26, sensorNoise: 0.10, vignette: 0.14,
+      mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'light_wood_table', bgVisibility: 0.036,
+      lightingPreset: 'warm_household', cameraPreset: 'angled_desk',
+      randomizationIntensity: 0.85, cameraPerspective: 0.24, cornerFoldOn: false, foldedCorner: 0,
+      photographerShadowOn: true, photographerShadow: 0.14, contactShadow: 0.30, shadowIntensity: 0.24,
+      sensorNoise: 0.09, vignette: 0.14,
     },
   },
   {
     id: 'ultra_realistic_random',
     name: 'Ultra Realistic Random',
-    paperId: 'classic_white_photo',
+    paperId: 'real_sheet_1',
     isRandomizer: true,
     effects: { mode: 'realistic' },
   },
 ];
 
-/**
- * Computes exact pixel dimensions for an export given physical mm and DPI.
- * Guarantees exact 2480 × 3508 px at 300 DPI and 4961 × 7016 px at 600 DPI for A4!
- */
 export function computeExportPixels(widthMm, heightMm, dpi = 300) {
   const safeDpi = Math.max(72, Math.min(600, Number(dpi) || 300));
   const widthPx = Math.round((Number(widthMm) / 25.4) * safeDpi);
@@ -384,18 +368,13 @@ export function computeExportPixels(widthMm, heightMm, dpi = 300) {
 }
 
 /**
- * 7 Photorealistic A4 300-DPI Paper Presets + 34 Procedural Presets (41 total).
- * Default preset is `classic_white_photo` (Classic White Notebook).
+ * 7 Photorealistic A4 Papers (4 real uploaded white sheets + ruled/register/graph)
+ * + EXACTLY 1 plain clean blank white page (`blank_a4`)
+ * + non-white ruled, grid, academic, textured & tinted papers.
  */
 export const PAPER_PRESETS = [
   ...PHOTO_PAPER_PRESETS,
-  { id: 'real_notebook_white', name: 'Real Notebook White (Proc.)', category: 'plain', bg: '#f8f6f0', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false, realNotebook: true },
-  { id: 'real_bright_copy', name: 'Bright A4 Camera Sheet', category: 'plain', bg: '#f9f9f6', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false, realNotebook: true },
-  { id: 'real_cotton_white', name: 'Cotton Notebook White', category: 'plain', bg: '#f4f1e8', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false, realNotebook: true, heavyGrain: true },
-  { id: 'real_sheet_shadowed', name: 'Desk Photo Blank White', category: 'plain', bg: '#f6f4ed', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false, realNotebook: true },
-  { id: 'blank_a4', name: 'Pure Flat White', category: 'plain', bg: '#ffffff', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false },
-  { id: 'warm_white', name: 'Warm White', category: 'plain', bg: '#fcfaf2', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false },
-  { id: 'cream_paper', name: 'Cream Paper', category: 'plain', bg: '#f7f1e1', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false },
+  { id: 'blank_a4', name: 'Clean Blank White', category: 'plain', bg: '#ffffff', lineColor: 'transparent', marginColor: 'transparent', pattern: 'plain', lineSpacing: 34, gridSpacing: 20, marginLeft: 76, marginRight: 44, marginTop: 84, marginBottom: 56, lineWidth: 0, holes: false, header: false },
   { id: 'standard_ruled', name: 'Standard Ruled', category: 'ruled', bg: '#fcfaf2', lineColor: 'rgba(116, 169, 216, 0.54)', marginColor: 'transparent', pattern: 'ruled', lineSpacing: 34, gridSpacing: 20, marginLeft: 72, marginRight: 42, marginTop: 86, marginBottom: 50, lineWidth: 1.05, holes: false, header: true },
   { id: 'wide_ruled', name: 'Wide Ruled', category: 'ruled', bg: '#fcfaf2', lineColor: 'rgba(116, 169, 216, 0.56)', marginColor: 'rgba(219, 105, 118, 0.55)', pattern: 'ruled', lineSpacing: 40, gridSpacing: 20, marginLeft: 88, marginRight: 42, marginTop: 94, marginBottom: 54, lineWidth: 1.1, holes: true, header: true, singleMargin: true },
   { id: 'narrow_ruled', name: 'Narrow Ruled', category: 'ruled', bg: '#fcfbf7', lineColor: 'rgba(120, 160, 200, 0.48)', marginColor: 'rgba(205, 110, 120, 0.48)', pattern: 'ruled', lineSpacing: 28, gridSpacing: 14, marginLeft: 76, marginRight: 38, marginTop: 78, marginBottom: 46, lineWidth: 0.9, holes: false, header: true, singleMargin: true },
@@ -432,15 +411,13 @@ export const DEFAULT_PAPER_EFFECTS = {
   mode: 'realistic',
   realismPreset: 'clean_white_a4',
 
-  // Environmental Background (DISABLED by default — A4 stays EXACTLY 210 × 297 mm!)
   bgFrameEnabled: false,
   bgFrameType: 'indian_bed',
-  bgVisibility: 0.03, // ~3% border per side → ~94% notebook width coverage
-  bgFrameSize: 32, // legacy compatibility
+  bgVisibility: 0.03,
+  bgFrameSize: 32,
 
-  // Notebook Placement (Mode B)
-  notebookScale: 0, // 0 = auto safe fit from bgVisibility & rotation
-  rotationDeg: 0, // manual override added to subtle random rotation
+  notebookScale: 0,
+  rotationDeg: 0,
   offsetX: 0,
   offsetY: 0,
   randomizationIntensity: 0.65,
@@ -448,55 +425,52 @@ export const DEFAULT_PAPER_EFFECTS = {
   placementSeed: 4219,
   lockSceneAcrossPages: false,
 
-  // Physical Paper Effects (Spec Section 7 & Section 14 defaults)
-  grainOn: true,
-  grain: 0.12,
-  minorFoldOn: true,
-  minorFold: 0.10,
+  // Natural real sheets already carry authentic fibers & creases
+  grainOn: false,
+  grain: 0,
+  minorFoldOn: false,
+  minorFold: 0,
   cornerFoldOn: false,
   foldedCorner: 0,
-  cornerFoldPosition: 'top-right', // disabled — corner fold removed
+  cornerFoldPosition: 'top-right',
   paperCreaseOn: false,
   paperCrease: 0,
-  wrinklesOn: true,
-  wrinkles: 0.06,
-  edgeCurlOn: true,
-  edgeCurl: 0.08,
+  wrinklesOn: false,
+  wrinkles: 0,
+  edgeCurlOn: false,
+  edgeCurl: 0,
   bindingCurvatureOn: true,
-  pageCurvature: 0.12,
+  pageCurvature: 0.06,
   paperThicknessOn: true,
-  paperThickness: 0.20,
+  paperThickness: 0.16,
   showNotebookCover: false,
-  paperBendingOn: true,
-  paperBending: 0.08,
-  edgeImperfectionsOn: true,
-  edgeImperfections: 0.06,
-  inkBleedThroughOn: false, // DISABLED by default (uses actual previous-page content when enabled!)
+  paperBendingOn: false,
+  paperBending: 0,
+  edgeImperfectionsOn: false,
+  edgeImperfections: 0,
+  inkBleedThroughOn: false,
   inkBleedThrough: 0,
   penPressureImpressionsOn: true,
-  penPressureImpressions: 0.14,
+  penPressureImpressions: 0.12,
   discolorationOn: false,
   discoloration: 0,
 
-  // Ink-Paper absorption integration
   inkAbsorptionOn: true,
   inkAbsorption: 0.85,
 
-  // Legacy & specialty paper effects
   horizontalFold: 0,
   verticalFold: 0,
   diagonalCrease: 0,
   dogEar: 0,
-  surfaceTexture: 0.06,
-  edgeShadow: 0.12,
+  surfaceTexture: 0,
+  edgeShadow: 0,
   notebookBinding: 0,
   spiralBinding: 0,
   punchedHoles: 0,
   tornEdge: 0,
-  illuminationVar: 0.10,
+  illuminationVar: 0,
   scannerLook: 0,
 
-  // Realistic Shadow Engine (geometry-derived, pure Canvas)
   contactShadowOn: true,
   contactShadow: 0.25,
   ambientOcclusionOn: true,
@@ -511,24 +485,15 @@ export const DEFAULT_PAPER_EFFECTS = {
   shadowSpread: 0.35,
   shadowIntensity: 0.15,
 
-  // Realistic Lighting System
+  // Minimal clean lighting controls (3 modes only!)
   lightingPreset: 'natural_daylight',
   nightLight: 0,
   lightBrightness: 0.0,
-  lightContrast: 0.04,
-  lightExposure: 0.0,
-  lightTemperature: 0.02,
-  whiteBalance: 0.0,
-  lightDirection: 325,
-  lightIntensity: 1.0,
-  lightFalloff: 0.12,
-  ambientBrightness: 0.0,
-  highlightIntensity: 0.18,
+  lightTemperature: 0.0,
 
-  // Real Camera Mode
   cameraEnabled: true,
   cameraPreset: 'clean_phone',
-  cameraCapture: 0.16,
+  cameraCapture: 0.14,
   cameraPerspective: 0.03,
   cameraAngle: 0.0,
   lensDistortion: 0.02,
@@ -544,5 +509,5 @@ export const DEFAULT_PAPER_EFFECTS = {
 };
 
 export function getPaperPreset(id) {
-  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.classic_white_photo;
+  return PAPER_PRESET_MAP[id] || PAPER_PRESET_MAP.real_sheet_1;
 }

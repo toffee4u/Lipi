@@ -120,10 +120,10 @@ export const PaperPanel: React.FC = () => {
     setCompareRawPaper(false);
     updateDoc((d) => ({
       ...d,
-      paper: { ...d.paper, presetId: 'classic_white_photo', sizeId: 'a4', orientation: 'portrait', bgColor: undefined },
+      paper: { ...d.paper, presetId: 'real_sheet_1', sizeId: 'a4', orientation: 'portrait', bgColor: undefined },
       paperEffects: { ...DEFAULT_PAPER_EFFECTS },
     }));
-    showToast('Reset to Clean White A4 defaults.', 'info');
+    showToast('Reset to Real White A4 defaults.', 'info');
   };
 
   const handleRandomizePlacement = () => {
@@ -134,7 +134,7 @@ export const PaperPanel: React.FC = () => {
 
   const handleRandomizeScene = () => {
     const papers = PHOTO_PAPER_PRESETS;
-    const lights = LIGHTING_PRESETS.filter((l) => l.id !== 'custom_lighting');
+    const lights = LIGHTING_PRESETS;
     const cams = CAMERA_PRESETS;
     const bgs = BACKGROUND_FRAME_PRESETS.filter((b) => b.id !== 'custom_bg');
     const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
@@ -159,15 +159,7 @@ export const PaperPanel: React.FC = () => {
         pageCurvature: Number((0.06 + Math.random() * 0.22).toFixed(2)),
         lightingPreset: rl.id,
         lightBrightness: rl.brightness,
-        lightContrast: rl.contrast,
-        lightExposure: rl.exposure,
         lightTemperature: rl.temp,
-        whiteBalance: rl.wb,
-        lightDirection: rl.dir,
-        lightIntensity: rl.intensity,
-        lightFalloff: rl.falloff,
-        ambientBrightness: rl.ambient,
-        highlightIntensity: rl.highlight,
         shadowIntensity: rl.shadow,
         nightLight: rl.night,
         cameraPreset: rc.id,
@@ -628,14 +620,14 @@ export const PaperPanel: React.FC = () => {
         </div>
       </details>
 
-      {/* 9. Lighting (10) — Visual A4 Lighting Preview Cards */}
+      {/* 9. Lighting (3 Essential Modes Only) */}
       <details className="realism-accordion">
         <summary>
-          <span>Lighting (10)</span>
+          <span>Lighting (3)</span>
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
-          <div className="paper-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 6 }}>
             {LIGHTING_PRESETS.map((lp) => (
               <button
                 key={lp.id}
@@ -645,46 +637,25 @@ export const PaperPanel: React.FC = () => {
                   setEff({
                     lightingPreset: lp.id,
                     lightBrightness: lp.brightness,
-                    lightContrast: lp.contrast,
-                    lightExposure: lp.exposure,
                     lightTemperature: lp.temp,
-                    whiteBalance: lp.wb,
-                    lightDirection: lp.dir,
-                    lightIntensity: lp.intensity,
-                    lightFalloff: lp.falloff,
-                    ambientBrightness: lp.ambient,
-                    highlightIntensity: lp.highlight,
                     shadowIntensity: lp.shadow,
                     nightLight: lp.night,
                   })
                 }
               >
-                <img src={`/textures/previews/light-${lp.id}.jpg`} alt={lp.name} className="paper-thumb-swatch" style={{ height: 58 }} loading="lazy" />
-                <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{lp.name}</span>
+                <img src={`/textures/previews/light-${lp.id}.jpg`} alt={lp.name} className="paper-thumb-swatch" style={{ height: 48 }} loading="lazy" />
+                <span style={{ fontSize: 10, fontWeight: 500, color: 'var(--text-primary)' }}>{lp.name}</span>
               </button>
             ))}
           </div>
-          {[
-            { key: 'lightBrightness', label: 'Brightness', min: -0.3, max: 0.3, step: 0.02 },
-            { key: 'lightContrast', label: 'Contrast', min: -0.1, max: 0.3, step: 0.02 },
-            { key: 'lightExposure', label: 'Exposure', min: -0.3, max: 0.3, step: 0.02 },
-            { key: 'lightTemperature', label: 'Color temperature', min: -0.6, max: 0.6, step: 0.02 },
-            { key: 'whiteBalance', label: 'White balance', min: -0.3, max: 0.3, step: 0.02 },
-            { key: 'lightDirection', label: 'Light direction', min: 0, max: 360, step: 5 },
-            { key: 'lightIntensity', label: 'Light intensity', min: 0.5, max: 1.4, step: 0.02 },
-            { key: 'lightFalloff', label: 'Light falloff', min: 0, max: 1, step: 0.02 },
-            { key: 'ambientBrightness', label: 'Ambient brightness', min: -0.3, max: 0.3, step: 0.02 },
-            { key: 'highlightIntensity', label: 'Highlight intensity', min: 0, max: 0.6, step: 0.02 },
-            { key: 'nightLight', label: 'Night desk lamp', min: 0, max: 1, step: 0.02 },
-          ].map((s) => {
-            const v = Number(eff[s.key] ?? 0);
-            return (
-              <div className="field" key={s.key}>
-                <div className="field-row"><span className="field-label">{s.label}</span><span className="field-value">{s.max === 360 ? `${Math.round(v)}°` : v.toFixed(2)}</span></div>
-                <input type="range" min={s.min} max={s.max} step={s.step} value={v} onChange={(e) => setEff({ [s.key]: Number(e.target.value), lightingPreset: 'custom_lighting' }, true)} />
-              </div>
-            );
-          })}
+          <div className="field">
+            <div className="field-row"><span className="field-label">Brightness</span><span className="field-value">{Number(eff.lightBrightness ?? 0).toFixed(2)}</span></div>
+            <input type="range" min={-0.3} max={0.3} step={0.02} value={Number(eff.lightBrightness ?? 0)} onChange={(e) => setEff({ lightBrightness: Number(e.target.value) }, true)} />
+          </div>
+          <div className="field">
+            <div className="field-row"><span className="field-label">Night desk lamp</span><span className="field-value">{Math.round(Number(eff.nightLight ?? 0) * 100)}%</span></div>
+            <input type="range" min={0} max={1} step={0.02} value={Number(eff.nightLight ?? 0)} onChange={(e) => setEff({ nightLight: Number(e.target.value) }, true)} />
+          </div>
         </div>
       </details>
 
