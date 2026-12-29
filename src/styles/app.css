@@ -898,6 +898,120 @@ textarea:focus-visible,
   background: transparent;
 }
 
+.lipi-writing-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lipi-mobile-tools-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 12px 10px;
+}
+
+.lipi-mobile-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lipi-pad-actions {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.lipi-pad-left,
+.lipi-pad-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lipi-pad-count {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.lipi-pad-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--glass-btn-shadow);
+  transition: background var(--transition-fast), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lipi-pad-icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lipi-pad-icon-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.lipi-pad-icon-btn:active:not(:disabled) {
+  transform: scale(0.93);
+  background: var(--glass-bg-pressed);
+}
+
+.lipi-pad-icon-btn.primary {
+  width: 40px;
+  height: 40px;
+  background: var(--glass-primary-bg);
+  color: #1d1a24;
+  box-shadow: var(--glass-primary-shadow);
+}
+
+[data-theme="light"] .lipi-pad-icon-btn.primary {
+  color: #f7f5f2;
+}
+
+.lipi-pad-icon-btn.primary::after {
+  background: var(--glass-rim-primary);
+}
+
+.lipi-pad-icon-btn.primary:hover:not(:disabled) {
+  background: var(--glass-primary-hover);
+}
+
+.lipi-customize-btn.active {
+  background: var(--selection-bg);
+  color: var(--primary);
+}
+
 .lipi-editor-well {
   flex: 1;
   min-height: 150px;
@@ -2690,6 +2804,8 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
 
   .lipi-write-shell {
     gap: 10px;
+    flex: 1;
+    min-height: 0;
   }
 
   .lipi-card {
@@ -2698,7 +2814,9 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   }
 
   .lipi-editor-card {
-    padding-bottom: 10px;
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 12px;
   }
 
   .lipi-writing-head {
@@ -2727,8 +2845,13 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   }
 
   .lipi-action-pill-mobile {
-    height: 40px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 12px;
+    color: var(--text-primary);
     border-radius: 9999px;
     border: none;
     background: var(--glass-bg);
@@ -2737,6 +2860,7 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
     font-size: 12.5px;
     font-weight: 550;
     letter-spacing: -0.008em;
+    cursor: pointer;
     position: relative;
     isolation: isolate;
     box-shadow: var(--glass-btn-shadow);
@@ -2760,17 +2884,36 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
     transform: scale(0.965);
   }
 
+  .lipi-customize-btn.show-mobile {
+    display: inline-flex !important;
+  }
+
+  .lipi-mobile-tools-drawer.show-mobile {
+    display: flex !important;
+  }
+
+  .lipi-mobile-tools-drawer .lipi-mobile-fmt-strip {
+    display: flex !important;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .lipi-pad-actions.show-mobile {
+    display: flex !important;
+  }
+
   .lipi-editor-well {
-    min-height: 220px;
-    margin: 0 12px;
-    border-radius: 16px;
+    flex: 1;
+    min-height: 280px;
+    margin: 2px 12px 0;
+    border-radius: 18px;
   }
 
   .lipi-textarea {
-    min-height: 210px;
+    min-height: 220px;
     font-size: 16px;
     line-height: 1.65;
-    padding: 14px 15px;
+    padding: 14px 15px 10px;
     -webkit-overflow-scrolling: touch;
   }
 

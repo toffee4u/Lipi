@@ -78,10 +78,25 @@ test('verify botanical leaf backdrop, seamless curved bottom nav, and mobile wri
   expect(navStyle.radius).toBe('9999px');
   expect(navStyle.blur).toContain('blur');
 
+  // Verify clean mobile Write pad: Customize icon opens tools, AI Guide & Generate Preview icon buttons live inside the pad
+  await expect(page.getByRole('button', { name: 'Customize writing tools' })).toBeVisible();
+  await expect(page.locator('.lipi-editor-well').getByRole('button', { name: 'AI Guide' })).toBeVisible();
+  await expect(page.locator('.lipi-editor-well').getByRole('button', { name: 'Generate preview' })).toBeVisible();
+  await expect(page.locator('.lipi-mobile-tools-drawer')).toHaveCount(0);
+
   // Confirm no horizontal overflow at 390px
   const overflow390 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow390).toBeLessThanOrEqual(1);
   await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-tripo-write-dark.png') });
+
+  // Open Customize tools drawer & verify tools appear cleanly
+  await page.getByRole('button', { name: 'Customize writing tools' }).click();
+  await page.waitForTimeout(200);
+  await expect(page.locator('.lipi-mobile-tools-drawer')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Import document' })).toBeVisible();
+  await page.screenshot({ path: resolve(SHOT_DIR, 'mobile-write-tools-open.png') });
+  await page.getByRole('button', { name: 'Customize writing tools' }).click();
+  await page.waitForTimeout(150);
 
   // Switch to Light theme via Settings sheet
   await page.getByRole('button', { name: 'Open settings' }).click();

@@ -53,6 +53,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [symDismissed, setSymDismissed] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
 
   const stats = useMemo(() => {
     const text = doc.source || '';
@@ -174,15 +175,27 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
             <h2 className="lipi-card-title lipi-writing-title">Your writing</h2>
           </div>
 
-          <button
-            type="button"
-            className="btn btn-ghost btn-icon btn-sm"
-            onClick={() => setExpanded((v) => !v)}
-            title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-            aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
-          >
-            {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-          </button>
+          <div className="lipi-writing-head-actions">
+            <button
+              type="button"
+              className={`lipi-icon-pill lipi-customize-btn show-mobile ${mobileToolsOpen ? 'active' : ''}`}
+              onClick={() => setMobileToolsOpen((v) => !v)}
+              title="Customize & writing tools"
+              aria-label="Customize writing tools"
+              aria-expanded={mobileToolsOpen}
+            >
+              <ListFilter size={16} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon btn-sm"
+              onClick={() => setExpanded((v) => !v)}
+              title={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
+              aria-label={expanded ? 'Exit fullscreen editor' : 'Expand editor'}
+            >
+              {expanded ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+            </button>
+          </div>
         </div>
 
         {/* Subtle organic wave divider under Your writing heading */}
@@ -190,11 +203,11 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           <path d="M0 7 C52 2, 108 11, 178 6 C248 1, 306 10, 360 5" stroke="var(--border-subtle)" strokeWidth="1.1" />
         </svg>
 
-        {/* Clean mobile-ergonomic editorial actions row */}
-        <div className="lipi-editorial-actions" role="toolbar" aria-label="Writing actions">
+        {/* Desktop always-visible editorial actions row */}
+        <div className="lipi-editorial-actions hide-mobile" role="toolbar" aria-label="Writing actions">
           <button
             type="button"
-            className="lipi-text-action lipi-action-pill-mobile"
+            className="lipi-text-action"
             onClick={() => fileRef.current?.click()}
             title="Import TXT, MD, DOCX, PDF, JSON, SVG, PNG, or JPG"
           >
@@ -203,7 +216,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </button>
           <button
             type="button"
-            className="lipi-text-action lipi-action-pill-mobile"
+            className="lipi-text-action"
             onClick={() => setActiveModal('find')}
             title="Find and replace"
           >
@@ -212,25 +225,64 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </button>
         </div>
 
-        {/* Mobile quick-insert formatting strip (single scrollable thumb-friendly row) */}
-        <div className="lipi-mobile-fmt-strip show-mobile" role="toolbar" aria-label="Quick formatting">
-          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n# Heading\n')}>
-            <Heading size={13} />
-            <span>Heading</span>
-          </button>
-          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n$$ x = y $$\n')}>
-            <Sigma size={13} />
-            <span>Math</span>
-          </button>
-          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret(' ~~wrong~~ ')}>
-            <Strikethrough size={13} />
-            <span>Cut</span>
-          </button>
-          <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n---PAGE---\n')}>
-            <SplitSquareHorizontal size={13} />
-            <span>Break</span>
-          </button>
-        </div>
+        {/* Mobile collapsible tools drawer — opened via the Customize icon button */}
+        {mobileToolsOpen && (
+          <div className="lipi-mobile-tools-drawer show-mobile" role="toolbar" aria-label="Mobile writing tools">
+            <div className="lipi-mobile-tools-grid">
+              <button
+                type="button"
+                className="lipi-action-pill-mobile"
+                onClick={() => {
+                  setMobileToolsOpen(false);
+                  fileRef.current?.click();
+                }}
+              >
+                <FileUp size={14} strokeWidth={1.7} />
+                <span>Import document</span>
+              </button>
+              <button
+                type="button"
+                className="lipi-action-pill-mobile"
+                onClick={() => {
+                  setMobileToolsOpen(false);
+                  setActiveModal('find');
+                }}
+              >
+                <ListFilter size={14} strokeWidth={1.7} />
+                <span>Editing tools</span>
+              </button>
+            </div>
+            <div className="lipi-mobile-fmt-strip">
+              <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n# Heading\n')}>
+                <Heading size={13} />
+                <span>Heading</span>
+              </button>
+              <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n$$ x = y $$\n')}>
+                <Sigma size={13} />
+                <span>Math</span>
+              </button>
+              <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret(' ~~wrong~~ ')}>
+                <Strikethrough size={13} />
+                <span>Cut</span>
+              </button>
+              <button type="button" className="lipi-fmt-pill" onClick={() => insertAtCaret('\n---PAGE---\n')}>
+                <SplitSquareHorizontal size={13} />
+                <span>Break</span>
+              </button>
+              <button
+                type="button"
+                className="lipi-fmt-pill"
+                onClick={() => {
+                  setMobileToolsOpen(false);
+                  openPanel('diagrams');
+                }}
+              >
+                <Sigma size={13} />
+                <span>Diagrams</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Desktop formatting micro-bar */}
         <div className="lipi-editor-toolbar hide-mobile" role="toolbar" aria-label="Text formatting">
@@ -261,6 +313,58 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
             enterKeyHint="enter"
             aria-label="Document source text"
           />
+
+          {/* Compact mobile action bar INSIDE writing pad: Undo/Redo + AI Guide & Generate Preview icon buttons */}
+          <div className="lipi-pad-actions show-mobile">
+            <div className="lipi-pad-left">
+              <button
+                type="button"
+                className="lipi-pad-icon-btn"
+                onClick={undo}
+                disabled={past.length === 0}
+                aria-label="Undo edit"
+                title="Undo"
+              >
+                <Undo2 size={15} />
+              </button>
+              <button
+                type="button"
+                className="lipi-pad-icon-btn"
+                onClick={redo}
+                disabled={future.length === 0}
+                aria-label="Redo edit"
+                title="Redo"
+              >
+                <Redo2 size={15} />
+              </button>
+              <span className="lipi-pad-count">{stats.words}w · {stats.chars}c</span>
+            </div>
+
+            <div className="lipi-pad-right">
+              <button
+                type="button"
+                className="lipi-pad-icon-btn"
+                onClick={() => setActiveModal('aiguide')}
+                data-action="downloadSkill"
+                aria-label="AI Guide"
+                title="AI Guide"
+              >
+                <Sparkles size={16} />
+              </button>
+              <button
+                type="button"
+                className="lipi-pad-icon-btn primary"
+                onClick={() => {
+                  onGeneratePreview();
+                  setMobileTab('preview');
+                }}
+                aria-label="Generate preview"
+                title="Generate preview"
+              >
+                <Eye size={17} strokeWidth={1.9} />
+              </button>
+            </div>
+          </div>
         </div>
 
         {stats.unsupported.length > 0 && (
@@ -327,8 +431,8 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </div>
         )}
 
-        {/* Quiet status & undo/redo line */}
-        <div className="lipi-editor-meta-row">
+        {/* Quiet status & undo/redo line (desktop) */}
+        <div className="lipi-editor-meta-row hide-mobile">
           <span className="lipi-char-count">
             <span className="lipi-mobile-words">{stats.words} words · </span>
             {stats.chars} chars
@@ -345,13 +449,8 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </div>
         </div>
 
-        {/* Calm writing tip */}
-        <p className="lipi-editor-tip show-mobile">
-          Tip: <code>---PAGE---</code> breaks page · <code>~~word~~</code> cuts text
-        </p>
-
-        {/* Refined supporting module strip */}
-        <div className="lipi-support-box">
+        {/* Refined supporting module strip (desktop) */}
+        <div className="lipi-support-box hide-mobile">
           <div className="lipi-support-links">
             <button type="button" className="lipi-text-action" onClick={() => openPanel('diagrams')}>
               <Sigma size={14} />
@@ -368,7 +467,7 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
             </button>
             <button
               type="button"
-              className="btn btn-primary btn-sm hide-mobile"
+              className="btn btn-primary btn-sm"
               style={{ marginLeft: 'auto' }}
               onClick={onGeneratePreview}
             >
@@ -378,21 +477,6 @@ export const SourceEditor: React.FC<SourceEditorProps> = ({ onGeneratePreview, s
           </div>
         </div>
       </section>
-
-      {/* Mobile Centered Pastel Lavender Primary CTA — breathing room above botanical divider */}
-      <div className="lipi-mobile-cta-wrap show-mobile">
-        <button
-          type="button"
-          className="lipi-generate-cta"
-          onClick={() => {
-            onGeneratePreview();
-            setMobileTab('preview');
-          }}
-        >
-          <Eye size={17} strokeWidth={1.8} />
-          <span>Generate preview</span>
-        </button>
-      </div>
     </div>
   );
 };
