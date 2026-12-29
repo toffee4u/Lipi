@@ -317,8 +317,18 @@ describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
     expect(DIAGRAM_JSON_AI_PROMPT.toLowerCase()).not.toContain('lipi');
     expect(existsSync(resolve(ROOT, 'public/examples/diagram-example.png'))).toBe(true);
     expect(existsSync(resolve(ROOT, 'public/examples/sketch-example.png'))).toBe(true);
-    expect(DEFAULT_SOURCE).not.toContain('[sketch:');
-    expect(DEFAULT_SOURCE).not.toContain('$$');
+    expect(DEFAULT_SOURCE).toContain('[sketch:');
+    expect(DEFAULT_SOURCE).toContain('[DIAGRAM:');
+    expect(DEFAULT_PAPER_EFFECTS.cornerFoldOn).toBe(false);
+    expect(DEFAULT_PAPER_EFFECTS.foldedCorner).toBe(0);
+    expect(existsSync(resolve(ROOT, 'public/favicon.svg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/favicon.ico'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/branding/lipi-logo.svg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/textures/previews/realism-clean_white_a4.jpg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/textures/previews/sh-contact.jpg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/textures/previews/light-night_study_lamp.jpg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/textures/previews/cam-clean_phone.jpg'))).toBe(true);
+    expect(existsSync(resolve(ROOT, 'public/textures/previews/fx-minorFold.jpg'))).toBe(true);
     for (const entry of BTECH_DIAGRAMS) {
       if (entry.kind === 'json' && entry.diagram) {
         const v = validateDiagramJson(entry.diagram);

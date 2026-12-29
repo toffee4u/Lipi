@@ -526,22 +526,7 @@ export function applyLocalNotebookSurfaceEffects(ctx, width, height, opts = {}, 
     ctx.restore();
   }
 
-  // Realistic triangular cutout folded corner (transparent cutout reveals real bed/table underneath!)
-  const earAmt = effVal(effects, 'foldedCorner', 'cornerFoldOn') || Number(effects.dogEar || 0);
-  if (earAmt > 0.04) {
-    const corner = resolveCornerKey(effects.cornerFoldPosition, pageSeed);
-    const foldPx = Math.round(18 + earAmt * 42);
-    drawCutoutCornerFold(
-      ctx,
-      width,
-      height,
-      corner,
-      foldPx,
-      preset.bg || '#f5f4ef',
-      Boolean(opts.transparentEdges),
-      opts.uiTheme === 'light' ? '#e7e2d9' : '#26262a'
-    );
-  }
+  // Corner fold effect removed cleanly (no top/bottom page corner cutout).
 }
 
 /**

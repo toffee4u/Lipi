@@ -247,7 +247,7 @@ export const REALISM_PRESETS = [
       mode: 'realistic', bgFrameEnabled: false, bgVisibility: 0.03,
       lightingPreset: 'natural_daylight', cameraPreset: 'clean_phone',
       grainOn: true, grain: 0.12, minorFoldOn: true, minorFold: 0.10,
-      cornerFoldOn: true, foldedCorner: 0.08, cornerFoldPosition: 'top-right',
+      cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'top-right',
       wrinklesOn: true, wrinkles: 0.06, edgeCurlOn: true, edgeCurl: 0.08,
       bindingCurvatureOn: true, pageCurvature: 0.12, paperThicknessOn: true, paperThickness: 0.20,
       paperBendingOn: true, paperBending: 0.08, edgeImperfectionsOn: true, edgeImperfections: 0.06,
@@ -263,7 +263,7 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'indian_bed', bgVisibility: 0.032,
       lightingPreset: 'warm_household', cameraPreset: 'casual_handheld',
-      randomizationIntensity: 0.72, cornerFoldOn: true, foldedCorner: 0.18, cornerFoldPosition: 'bottom-right',
+      randomizationIntensity: 0.72, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'bottom-right',
       minorFoldOn: true, minorFold: 0.20, wrinklesOn: true, wrinkles: 0.14,
       paperBendingOn: true, paperBending: 0.22, contactShadow: 0.34, shadowIntensity: 0.24,
       lightTemperature: 0.22, nightLight: 0.06, cameraPerspective: 0.12, sensorNoise: 0.08, vignette: 0.12,
@@ -302,7 +302,7 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'laptop_table', bgVisibility: 0.032,
       lightingPreset: 'indoor_led', cameraPreset: 'top_down',
-      edgeCurlOn: true, edgeCurl: 0.22, cornerFoldOn: true, foldedCorner: 0.14, cornerFoldPosition: 'top-right',
+      edgeCurlOn: true, edgeCurl: 0.22, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'top-right',
       contactShadow: 0.28, shadowIntensity: 0.22, nightLight: 0, lightTemperature: -0.04,
       cameraPerspective: 0.06, sensorNoise: 0.05, vignette: 0.08,
     },
@@ -327,7 +327,7 @@ export const REALISM_PRESETS = [
     effects: {
       mode: 'realistic', bgFrameEnabled: false,
       lightingPreset: 'natural_daylight', cameraPreset: 'casual_handheld',
-      minorFoldOn: true, minorFold: 0.28, cornerFoldOn: true, foldedCorner: 0.24, cornerFoldPosition: 'bottom-right',
+      minorFoldOn: true, minorFold: 0.28, cornerFoldOn: false, foldedCorner: 0, cornerFoldPosition: 'bottom-right',
       wrinklesOn: true, wrinkles: 0.26, edgeCurlOn: true, edgeCurl: 0.18,
       edgeImperfectionsOn: true, edgeImperfections: 0.22, penPressureImpressionsOn: true, penPressureImpressions: 0.28,
       discolorationOn: true, discoloration: 0.14, shadowIntensity: 0.22,
@@ -353,7 +353,7 @@ export const REALISM_PRESETS = [
       mode: 'realistic', bgFrameEnabled: true, bgFrameType: 'light_wood_table', bgVisibility: 0.038,
       lightingPreset: 'morning_sunlight', cameraPreset: 'angled_desk',
       randomizationIntensity: 0.85, perspective: 0.24, cameraPerspective: 0.28,
-      photographerShadowOn: true, photographerShadow: 0.16, cornerFoldOn: true, foldedCorner: 0.14,
+      photographerShadowOn: true, photographerShadow: 0.16, cornerFoldOn: false, foldedCorner: 0,
       contactShadow: 0.30, shadowIntensity: 0.26, sensorNoise: 0.10, vignette: 0.14,
     },
   },
@@ -453,9 +453,9 @@ export const DEFAULT_PAPER_EFFECTS = {
   grain: 0.12,
   minorFoldOn: true,
   minorFold: 0.10,
-  cornerFoldOn: true,
-  foldedCorner: 0.08,
-  cornerFoldPosition: 'top-right', // 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'random'
+  cornerFoldOn: false,
+  foldedCorner: 0,
+  cornerFoldPosition: 'top-right', // disabled — corner fold removed
   paperCreaseOn: false,
   paperCrease: 0,
   wrinklesOn: true,

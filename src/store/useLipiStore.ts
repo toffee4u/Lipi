@@ -42,14 +42,19 @@ export type CanvasTool =
 
 export const DEFAULT_SOURCE = `# Welcome to Lipi — Study Notes
 
-Transform typed prose and everyday notes into natural handwritten pages. Everything renders locally with deterministic variation.
+Transform typed prose, equations, sketches, and diagrams into natural handwritten A4 notebook pages. Everything renders locally with deterministic variation.
 
 ## Kinematics & Energy
-When an object accelerates uniformly along a smooth slope, net force changes its velocity over distance and produces steady motion.
+When an object slides with net force down a smooth slope, ~~uniform speed~~ steady acceleration increases velocity over time:
 
-Notice how ~~uniform speed~~ net force produces acceleration along the slope.
+$$ v^2 = u^2 + 2as $$
 
-- Switch fonts, ink, and paper in the right studio panel.`;
+[sketch:
+  title "Block on an Inclined Plane"
+  incline at=(0, 0) angle=30 mass="$m$" friction="$f_k$" components=true
+]
+
+[DIAGRAM: canvas2d | fn=0.18*x^2 | domain=-2.5,2.5 | xlabel=t | ylabel=s | label=Displacement vs Time]`;
 
 export function createInitialDocument(): LipiDocument {
   const now = new Date().toISOString();

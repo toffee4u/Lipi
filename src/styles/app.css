@@ -1122,6 +1122,26 @@ input[type="checkbox"]:not(.lipi-switch):checked::before {
   border-bottom: none;
 }
 
+.realism-fx-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+}
+
+.realism-fx-thumb {
+  width: 60px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
 .chip-grid {
   display: flex;
   flex-wrap: wrap;

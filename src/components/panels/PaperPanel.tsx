@@ -41,23 +41,22 @@ function paperPreviewBackground(p: (typeof PAPER_PRESETS)[number]): React.CSSPro
   return base;
 }
 
-const FOLD_WRINKLE_EFFECTS: Array<{ toggle: string; key: string; label: string }> = [
-  { toggle: 'minorFoldOn', key: 'minorFold', label: 'Minor Fold Effect' },
-  { toggle: 'cornerFoldOn', key: 'foldedCorner', label: 'Corner Fold' },
-  { toggle: 'paperCreaseOn', key: 'paperCrease', label: 'Paper Crease' },
-  { toggle: 'wrinklesOn', key: 'wrinkles', label: 'Paper Wrinkles' },
-  { toggle: 'penPressureImpressionsOn', key: 'penPressureImpressions', label: 'Pen Pressure Impressions' },
-  { toggle: 'inkBleedThroughOn', key: 'inkBleedThrough', label: 'Ink Bleed-Through (prev. page)' },
+const FOLD_WRINKLE_EFFECTS: Array<{ toggle: string; key: string; label: string; thumb: string }> = [
+  { toggle: 'minorFoldOn', key: 'minorFold', label: 'Minor Fold Effect', thumb: '/textures/previews/fx-minorFold.jpg' },
+  { toggle: 'paperCreaseOn', key: 'paperCrease', label: 'Paper Crease', thumb: '/textures/previews/fx-paperCrease.jpg' },
+  { toggle: 'wrinklesOn', key: 'wrinkles', label: 'Paper Wrinkles', thumb: '/textures/previews/fx-wrinkles.jpg' },
+  { toggle: 'penPressureImpressionsOn', key: 'penPressureImpressions', label: 'Pen Pressure', thumb: '/textures/previews/fx-penPressureImpressions.jpg' },
+  { toggle: 'inkBleedThroughOn', key: 'inkBleedThrough', label: 'Ink Bleed-Through', thumb: '/textures/previews/fx-inkBleedThrough.jpg' },
 ];
 
-const THICKNESS_CURVE_EFFECTS: Array<{ toggle: string; key: string; label: string }> = [
-  { toggle: 'paperThicknessOn', key: 'paperThickness', label: 'Paper Thickness / Stacked Pages' },
-  { toggle: 'bindingCurvatureOn', key: 'pageCurvature', label: 'Binding Curvature' },
-  { toggle: 'paperBendingOn', key: 'paperBending', label: 'Natural Paper Bending' },
-  { toggle: 'edgeCurlOn', key: 'edgeCurl', label: 'Edge Curl' },
-  { toggle: 'grainOn', key: 'grain', label: 'Paper Grain & Fibers' },
-  { toggle: 'edgeImperfectionsOn', key: 'edgeImperfections', label: 'Edge Imperfections' },
-  { toggle: 'discolorationOn', key: 'discoloration', label: 'Natural Aging' },
+const THICKNESS_CURVE_EFFECTS: Array<{ toggle: string; key: string; label: string; thumb: string }> = [
+  { toggle: 'paperThicknessOn', key: 'paperThickness', label: 'Paper Thickness', thumb: '/textures/previews/fx-paperThickness.jpg' },
+  { toggle: 'bindingCurvatureOn', key: 'pageCurvature', label: 'Binding Curvature', thumb: '/textures/previews/fx-pageCurvature.jpg' },
+  { toggle: 'paperBendingOn', key: 'paperBending', label: 'Natural Bending', thumb: '/textures/previews/fx-paperBending.jpg' },
+  { toggle: 'edgeCurlOn', key: 'edgeCurl', label: 'Edge Curl', thumb: '/textures/previews/fx-edgeCurl.jpg' },
+  { toggle: 'grainOn', key: 'grain', label: 'Paper Grain', thumb: '/textures/previews/fx-grain.jpg' },
+  { toggle: 'edgeImperfectionsOn', key: 'edgeImperfections', label: 'Edge Wear', thumb: '/textures/previews/fx-edgeImperfections.jpg' },
+  { toggle: 'discolorationOn', key: 'discoloration', label: 'Natural Aging', thumb: '/textures/previews/fx-discoloration.jpg' },
 ];
 
 export const PaperPanel: React.FC = () => {
@@ -143,21 +142,18 @@ export const PaperPanel: React.FC = () => {
     const rl = pick(lights);
     const rc = pick(cams);
     const rb = pick(bgs);
-    const corners = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
     updateDoc((d) => ({
       ...d,
       paper: { ...d.paper, presetId: rp.id, bgColor: undefined },
       paperEffects: {
         ...d.paperEffects,
         realismPreset: 'ultra_realistic_random',
-        // Respect user's background ON/OFF choice while randomizing surface!
         bgFrameType: rb.id,
         placementSeed: d.paperEffects.placementLocked ? d.paperEffects.placementSeed : Math.floor(Math.random() * 900000) + 100,
         minorFoldOn: true,
         minorFold: Number((0.06 + Math.random() * 0.22).toFixed(2)),
-        cornerFoldOn: true,
-        foldedCorner: Number((0.06 + Math.random() * 0.16).toFixed(2)),
-        cornerFoldPosition: pick([...corners]),
+        cornerFoldOn: false,
+        foldedCorner: 0,
         wrinklesOn: true,
         wrinkles: Number((0.04 + Math.random() * 0.18).toFixed(2)),
         pageCurvature: Number((0.06 + Math.random() * 0.22).toFixed(2)),
@@ -212,19 +208,19 @@ export const PaperPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* 1. Realism Presets (10 A4 Presets) */}
-      <details className="realism-accordion">
+      {/* 1. Realism Presets — Visual Thumbnail Cards */}
+      <details className="realism-accordion" open>
         <summary>
           <span>Realism Presets ({REALISM_PRESETS.length})</span>
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
-          <div className="chip-grid">
+          <div className="paper-grid">
             {REALISM_PRESETS.map((rp) => (
               <button
                 key={rp.id}
                 type="button"
-                className={`chip ${eff.realismPreset === rp.id ? 'active' : ''}`}
+                className={`paper-thumb-card ${eff.realismPreset === rp.id ? 'active' : ''}`}
                 onClick={() => {
                   if ('isRandomizer' in rp && rp.isRandomizer) {
                     handleRandomizeScene();
@@ -237,38 +233,44 @@ export const PaperPanel: React.FC = () => {
                     paperEffects: {
                       ...d.paperEffects,
                       ...(rp.effects as unknown as Record<string, string | number | boolean>),
+                      cornerFoldOn: false,
+                      foldedCorner: 0,
                       realismPreset: rp.id,
                     },
                   }));
                   showToast(`Applied "${rp.name}"`, 'success');
                 }}
               >
-                {rp.name}
+                <img
+                  src={`/textures/previews/realism-${rp.id}.jpg`}
+                  alt={rp.name}
+                  className="paper-thumb-swatch"
+                  style={{ height: 68 }}
+                  loading="lazy"
+                />
+                <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{rp.name}</span>
               </button>
             ))}
           </div>
 
           {customRealismPresets.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <span className="field-label">Saved custom presets</span>
-              <div className="chip-grid">
-                {customRealismPresets.map((cp) => (
-                  <button
-                    key={cp.id}
-                    type="button"
-                    className="chip"
-                    onClick={() =>
-                      updateDoc((d) => ({
-                        ...d,
-                        paper: { ...d.paper, presetId: cp.paperId },
-                        paperEffects: { ...d.paperEffects, ...cp.effects },
-                      }))
-                    }
-                  >
-                    {cp.name}
-                  </button>
-                ))}
-              </div>
+            <div className="chip-grid">
+              {customRealismPresets.map((cp) => (
+                <button
+                  key={cp.id}
+                  type="button"
+                  className="chip"
+                  onClick={() =>
+                    updateDoc((d) => ({
+                      ...d,
+                      paper: { ...d.paper, presetId: cp.paperId },
+                      paperEffects: { ...d.paperEffects, ...cp.effects, cornerFoldOn: false, foldedCorner: 0 },
+                    }))
+                  }
+                >
+                  {cp.name}
+                </button>
+              ))}
             </div>
           )}
 
@@ -291,7 +293,7 @@ export const PaperPanel: React.FC = () => {
       </details>
 
       {/* 2. Paper & Notebook */}
-      <details className="realism-accordion" open>
+      <details className="realism-accordion">
         <summary>
           <span>Paper &amp; Notebook ({PAPER_PRESETS.length})</span>
           <ChevronDown size={14} />
@@ -402,7 +404,7 @@ export const PaperPanel: React.FC = () => {
         </div>
       </details>
 
-      {/* 3. Environmental Background (OFF by default — keeps EXACT A4 canvas!) */}
+      {/* 3. Environmental Background — Real Miniature Scene Thumbnails */}
       <details className="realism-accordion">
         <summary>
           <span>Environmental Background · {eff.bgFrameEnabled ? 'On' : 'Off'}</span>
@@ -419,7 +421,7 @@ export const PaperPanel: React.FC = () => {
             />
           </label>
           <span style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>
-            Output remains exact <strong>210 × 297 mm (A4)</strong>. Notebook scales gently inward with all 4 corners visible.
+            Output remains exact <strong>210 × 297 mm (A4)</strong>. Notebook scales inward with all 4 corners visible.
           </span>
 
           <input ref={bgRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={handleUploadBg} style={{ display: 'none' }} />
@@ -427,6 +429,7 @@ export const PaperPanel: React.FC = () => {
           <div className="paper-grid">
             {BACKGROUND_FRAME_PRESETS.map((bg) => {
               const active = (eff.bgFrameType || 'indian_bed') === bg.id && Boolean(eff.bgFrameEnabled);
+              const previewSrc = bg.id === 'custom_bg' ? null : `/textures/previews/bg-mini-${bg.id}.jpg`;
               return (
                 <button
                   key={bg.id}
@@ -434,16 +437,13 @@ export const PaperPanel: React.FC = () => {
                   className={`paper-thumb-card ${active ? 'active' : ''}`}
                   onClick={() => (bg.id === 'custom_bg' ? bgRef.current?.click() : setEff({ bgFrameEnabled: true, bgFrameType: bg.id }))}
                 >
-                  <div
-                    className="paper-thumb-swatch"
-                    style={
-                      bg.thumbUrl
-                        ? { backgroundColor: bg.swatch, backgroundImage: `url(${bg.thumbUrl})`, height: 42 }
-                        : { backgroundColor: bg.swatch, height: 42, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 10 }
-                    }
-                  >
-                    {!bg.thumbUrl ? 'Upload' : null}
-                  </div>
+                  {previewSrc ? (
+                    <img src={previewSrc} alt={bg.name} className="paper-thumb-swatch" style={{ height: 60 }} loading="lazy" />
+                  ) : (
+                    <div className="paper-thumb-swatch" style={{ backgroundColor: bg.swatch, height: 60, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 10.5 }}>
+                      <Upload size={14} />
+                    </div>
+                  )}
                   <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{bg.name}</span>
                 </button>
               );
@@ -459,6 +459,12 @@ export const PaperPanel: React.FC = () => {
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
+          <img
+            src="/textures/previews/bg-mini-indian_bed.jpg"
+            alt="Surrounding background border example"
+            className="paper-thumb-swatch"
+            style={{ height: 74 }}
+          />
           <div className="field">
             <div className="field-row">
               <span className="field-label">Surrounding border per side</span>
@@ -497,12 +503,10 @@ export const PaperPanel: React.FC = () => {
               <RotateCcw size={12} /> Reset Place
             </button>
           </div>
-
           <label className="field-row" style={{ cursor: 'pointer' }}>
             <span className="field-label">Lock scene across multi-page PDF</span>
             <input type="checkbox" checked={Boolean(eff.lockSceneAcrossPages)} onChange={(e) => setEff({ lockSceneAcrossPages: e.target.checked })} />
           </label>
-
           {[
             { key: 'rotationDeg', label: 'Notebook rotation', min: -12, max: 12, step: 0.5, fmt: (v: number) => `${v.toFixed(1)}°` },
             { key: 'offsetX', label: 'Horizontal position', min: -0.04, max: 0.04, step: 0.002, fmt: (v: number) => `${(v * 100).toFixed(1)}%` },
@@ -522,47 +526,36 @@ export const PaperPanel: React.FC = () => {
         </div>
       </details>
 
-      {/* 6. Folds & Wrinkles */}
+      {/* 6. Folds & Wrinkles (NO corner fold) — Visual Example Mini-Cards */}
       <details className="realism-accordion">
         <summary>
           <span>Folds &amp; Wrinkles</span>
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
-          <div className="field">
-            <span className="field-label">Corner fold position</span>
-            <select
-              className="select"
-              value={String(eff.cornerFoldPosition || 'top-right')}
-              onChange={(e) => setEff({ cornerFoldPosition: e.target.value })}
-            >
-              <option value="top-right">Top-right corner</option>
-              <option value="top-left">Top-left corner</option>
-              <option value="bottom-right">Bottom-right corner</option>
-              <option value="bottom-left">Bottom-left corner</option>
-              <option value="random">Random corner</option>
-            </select>
-          </div>
           {FOLD_WRINKLE_EFFECTS.map((item) => {
             const enabled = eff[item.toggle] !== false;
             const val = Number(eff[item.key] ?? 0);
             return (
-              <div className="realism-effect-row" key={item.key}>
-                <div className="field-row">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={enabled} onChange={(e) => setEff({ [item.toggle]: e.target.checked })} />
-                    <span className="field-label">{item.label}</span>
-                  </label>
-                  <span className="field-value">{Math.round(val * 100)}%</span>
+              <div className="realism-fx-card" key={item.key}>
+                <img src={item.thumb} alt={`${item.label} example`} className="realism-fx-thumb" loading="lazy" />
+                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div className="field-row">
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', minWidth: 0 }}>
+                      <input type="checkbox" checked={enabled} onChange={(e) => setEff({ [item.toggle]: e.target.checked })} />
+                      <span className="field-label" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                    </label>
+                    <span className="field-value">{Math.round(val * 100)}%</span>
+                  </div>
+                  <input type="range" min={0} max={1} step={0.02} disabled={!enabled} value={val} onChange={(e) => setEff({ [item.key]: Number(e.target.value), [item.toggle]: true }, true)} />
                 </div>
-                <input type="range" min={0} max={1} step={0.02} disabled={!enabled} value={val} onChange={(e) => setEff({ [item.key]: Number(e.target.value), [item.toggle]: true }, true)} />
               </div>
             );
           })}
         </div>
       </details>
 
-      {/* 7. Paper Thickness & Curvature */}
+      {/* 7. Paper Thickness & Curvature — Visual Example Mini-Cards */}
       <details className="realism-accordion">
         <summary>
           <span>Paper Thickness &amp; Curvature</span>
@@ -577,40 +570,44 @@ export const PaperPanel: React.FC = () => {
             const enabled = eff[item.toggle] !== false;
             const val = Number(eff[item.key] ?? 0);
             return (
-              <div className="realism-effect-row" key={item.key}>
-                <div className="field-row">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={enabled} onChange={(e) => setEff({ [item.toggle]: e.target.checked })} />
-                    <span className="field-label">{item.label}</span>
-                  </label>
-                  <span className="field-value">{Math.round(val * 100)}%</span>
+              <div className="realism-fx-card" key={item.key}>
+                <img src={item.thumb} alt={`${item.label} example`} className="realism-fx-thumb" loading="lazy" />
+                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div className="field-row">
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', minWidth: 0 }}>
+                      <input type="checkbox" checked={enabled} onChange={(e) => setEff({ [item.toggle]: e.target.checked })} />
+                      <span className="field-label" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                    </label>
+                    <span className="field-value">{Math.round(val * 100)}%</span>
+                  </div>
+                  <input type="range" min={0} max={1} step={0.02} disabled={!enabled} value={val} onChange={(e) => setEff({ [item.key]: Number(e.target.value), [item.toggle]: true }, true)} />
                 </div>
-                <input type="range" min={0} max={1} step={0.02} disabled={!enabled} value={val} onChange={(e) => setEff({ [item.key]: Number(e.target.value), [item.toggle]: true }, true)} />
               </div>
             );
           })}
         </div>
       </details>
 
-      {/* 8. Shadows */}
+      {/* 8. Shadows — Visual Example Toggle Cards */}
       <details className="realism-accordion">
         <summary>
           <span>Shadows</span>
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
-          <label className="field-row" style={{ cursor: 'pointer' }}>
-            <span className="field-label">Contact shadow</span>
-            <input type="checkbox" checked={eff.contactShadowOn !== false} onChange={(e) => setEff({ contactShadowOn: e.target.checked })} />
-          </label>
-          <label className="field-row" style={{ cursor: 'pointer' }}>
-            <span className="field-label">Ambient occlusion</span>
-            <input type="checkbox" checked={eff.ambientOcclusionOn !== false} onChange={(e) => setEff({ ambientOcclusionOn: e.target.checked })} />
-          </label>
-          <label className="field-row" style={{ cursor: 'pointer' }}>
-            <span className="field-label">Photographer / phone shadow</span>
-            <input type="checkbox" checked={Boolean(eff.photographerShadowOn)} onChange={(e) => setEff({ photographerShadowOn: e.target.checked })} />
-          </label>
+          <div className="paper-grid">
+            {[
+              { id: 'contact', label: 'Contact Shadow', img: '/textures/previews/sh-contact.jpg', active: eff.contactShadowOn !== false, onToggle: () => setEff({ contactShadowOn: eff.contactShadowOn === false }) },
+              { id: 'directional', label: 'Directional Cast', img: '/textures/previews/sh-directional.jpg', active: Number(eff.shadowIntensity ?? 0) > 0.02, onToggle: () => setEff({ shadowIntensity: Number(eff.shadowIntensity ?? 0) > 0.02 ? 0 : 0.25 }) },
+              { id: 'ao', label: 'Ambient Occlusion', img: '/textures/previews/sh-ao.jpg', active: eff.ambientOcclusionOn !== false, onToggle: () => setEff({ ambientOcclusionOn: eff.ambientOcclusionOn === false }) },
+              { id: 'photographer', label: 'Hand / Phone Shadow', img: '/textures/previews/sh-photographer.jpg', active: Boolean(eff.photographerShadowOn), onToggle: () => setEff({ photographerShadowOn: !eff.photographerShadowOn }) },
+            ].map((sh) => (
+              <button key={sh.id} type="button" className={`paper-thumb-card ${sh.active ? 'active' : ''}`} onClick={sh.onToggle}>
+                <img src={sh.img} alt={sh.label} className="paper-thumb-swatch" style={{ height: 56 }} loading="lazy" />
+                <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{sh.label}</span>
+              </button>
+            ))}
+          </div>
           {[
             { key: 'shadowIntensity', label: 'Directional intensity', min: 0, max: 1, step: 0.02, fmt: (v: number) => `${Math.round(v * 100)}%` },
             { key: 'contactShadow', label: 'Contact shadow strength', min: 0, max: 1, step: 0.02, fmt: (v: number) => `${Math.round(v * 100)}%` },
@@ -631,19 +628,19 @@ export const PaperPanel: React.FC = () => {
         </div>
       </details>
 
-      {/* 9. Lighting (10 Modes) */}
+      {/* 9. Lighting (10) — Visual A4 Lighting Preview Cards */}
       <details className="realism-accordion">
         <summary>
           <span>Lighting (10)</span>
           <ChevronDown size={14} />
         </summary>
         <div className="realism-accordion-body">
-          <div className="lighting-grid">
+          <div className="paper-grid">
             {LIGHTING_PRESETS.map((lp) => (
               <button
                 key={lp.id}
                 type="button"
-                className={`lighting-card ${(eff.lightingPreset || 'natural_daylight') === lp.id ? 'active' : ''}`}
+                className={`paper-thumb-card ${(eff.lightingPreset || 'natural_daylight') === lp.id ? 'active' : ''}`}
                 onClick={() =>
                   setEff({
                     lightingPreset: lp.id,
@@ -662,8 +659,8 @@ export const PaperPanel: React.FC = () => {
                   })
                 }
               >
-                <span className="lighting-swatch" style={{ background: lp.swatch }} />
-                <span>{lp.name}</span>
+                <img src={`/textures/previews/light-${lp.id}.jpg`} alt={lp.name} className="paper-thumb-swatch" style={{ height: 58 }} loading="lazy" />
+                <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{lp.name}</span>
               </button>
             ))}
           </div>
@@ -691,7 +688,7 @@ export const PaperPanel: React.FC = () => {
         </div>
       </details>
 
-      {/* 10. Real Camera Mode (7 Presets) */}
+      {/* 10. Real Camera Mode (7) — Visual Camera Cards */}
       <details className="realism-accordion">
         <summary>
           <span>Camera Effects · {eff.cameraEnabled !== false ? 'On' : 'Off'}</span>
@@ -702,12 +699,12 @@ export const PaperPanel: React.FC = () => {
             <span className="field-label">Real Camera Mode</span>
             <input type="checkbox" checked={eff.cameraEnabled !== false} onChange={(e) => setEff({ cameraEnabled: e.target.checked })} />
           </label>
-          <div className="chip-grid">
+          <div className="paper-grid">
             {CAMERA_PRESETS.map((cp) => (
               <button
                 key={cp.id}
                 type="button"
-                className={`chip ${eff.cameraPreset === cp.id ? 'active' : ''}`}
+                className={`paper-thumb-card ${eff.cameraPreset === cp.id ? 'active' : ''}`}
                 onClick={() =>
                   setEff({
                     cameraEnabled: true,
@@ -726,7 +723,8 @@ export const PaperPanel: React.FC = () => {
                   })
                 }
               >
-                {cp.name}
+                <img src={`/textures/previews/cam-${cp.id}.jpg`} alt={cp.name} className="paper-thumb-swatch" style={{ height: 58 }} loading="lazy" />
+                <span style={{ fontSize: 10.5, fontWeight: 500, color: 'var(--text-primary)' }}>{cp.name}</span>
               </button>
             ))}
           </div>

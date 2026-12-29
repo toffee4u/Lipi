@@ -832,10 +832,10 @@ export function renderLipiDocument(
       drawHandwrittenWord(s.ctx, `Pg. ${idx + 1}/${totalPages}`, W - 118, 52, 17, { count: 9000 + idx * 37 }, renderOpts, false);
     }
 
-    // Layer 07 — STRICT WRITABLE-AREA CLIPPING MASK (margins + binding + folded-corner safe area!)
-    const foldOn = Boolean(!opts.cleanPrintable && !opts.compareRawPaper && eff.cornerFoldOn !== false && Number(eff.foldedCorner ?? 0) > 0.04);
-    const foldSize = foldOn ? Math.round(18 + Number(eff.foldedCorner ?? 0.08) * 42) : 0;
-    const cornerKey = resolveCornerKey(eff.cornerFoldPosition as string | undefined, pageSeed);
+    // Layer 07 — STRICT WRITABLE-AREA CLIPPING MASK (margins + binding clearance; corner fold removed)
+    const foldOn = false;
+    const foldSize = 0;
+    const cornerKey = resolveCornerKey('top-right', pageSeed);
     const clipPoly = computeWritableClipPolygon(
       W,
       H,

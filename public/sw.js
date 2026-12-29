@@ -1,14 +1,19 @@
 /* Lipi Service Worker — Offline-First App Shell + Lazy Font Caching */
 const SHELL_CACHE = 'lipi-shell-v1';
 const FONT_CACHE = 'lipi-fonts-v1';
-const CORE_ASSETS = [
+  const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/branding/lipi-logo.svg',
   '/icons/lipi-mark.svg',
   '/icons/lipi-mark-mono.svg',
+  '/icons/lipi-mark-white.svg',
   '/icons/lipi-logo-dark.svg',
   '/icons/lipi-logo-light.svg',
+  '/icons/apple-touch-icon.png',
   '/fonts/lora-400.woff2',
   '/fonts/lora-600.woff2',
   '/fonts/inter-400.woff2',
