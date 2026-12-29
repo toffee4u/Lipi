@@ -2,6 +2,7 @@
 node_modules/
 dist/
 test-results/
+.vercel/
 
 # ---- Logs & OS metadata ----
 *.log

@@ -41,7 +41,6 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules/react') || id.includes('node_modules/zustand')) return 'react-vendor';
-          if (id.includes('node_modules/lucide-react')) return 'icons';
           if (id.includes('node_modules/katex')) return 'math';
           if (id.includes('node_modules/pdf-lib') || id.includes('node_modules/fflate')) return 'pdf-export';
           return undefined;
