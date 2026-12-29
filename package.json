@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Lipi — Make Digital Feel Human. Handwriting & Scientific Document Studio.",
+  "homepage": "https://lipi4u.vercel.app/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

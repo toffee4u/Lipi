@@ -8,12 +8,15 @@
 
 Turn typed text, LaTeX equations, scientific sketches, and diagram JSON into realistic handwritten notebook pages — rendered entirely inside your browser.
 
+**[Live Demo → lipi4u.vercel.app](https://lipi4u.vercel.app/)**
+
+[![Live Demo](https://img.shields.io/badge/Live-lipi4u.vercel.app-C5B5E8?style=flat-square)](https://lipi4u.vercel.app/)
 ![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-8FBD9A?style=flat-square)
 ![A4 300/600 DPI](https://img.shields.io/badge/Output-A4%20300%20%2F%20600%20DPI-C8BBF2?style=flat-square)
 ![56 Handwriting Fonts](https://img.shields.io/badge/Fonts-56%20Handwriting-E6C79B?style=flat-square)
 ![MIT License](https://img.shields.io/badge/License-MIT-343238?style=flat-square)
 
-[Why Lipi](#why-lipi) · [How it works](#how-lipi-works) · [Desktop tour](#desktop-tour) · [Quick start](#quick-start) · [Tech stack](#tech-stack)
+[Live App](https://lipi4u.vercel.app/) · [Why Lipi](#why-lipi) · [How it works](#how-lipi-works) · [Desktop tour](#desktop-tour) · [Quick start](#quick-start) · [Tech stack](#tech-stack)
 
 </div>
 
