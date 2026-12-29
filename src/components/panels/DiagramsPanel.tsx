@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Code2, Edit3, Plus, Upload } from 'lucide-react';
+import { Code2, Edit3, Plus, Upload } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { BTECH_DIAGRAMS, BTECH_SUBJECTS } from '../../data/btechDiagrams';
 import { SNIPPETS } from '../../ui/snippets.js';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { X } from './icons';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 import { HandwritingPanel } from './panels/HandwritingPanel';
 import { PaperPanel } from './panels/PaperPanel';

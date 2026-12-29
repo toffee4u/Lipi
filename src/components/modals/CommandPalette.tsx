@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
 interface CommandPaletteProps {

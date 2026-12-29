@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { X, Copy, Upload, FileJson } from 'lucide-react';
+import { X, Copy, Upload, FileJson } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../schemas/diagramSchema';
 import { validateDocumentJson } from '../../schemas/documentSchema';

@@ -44,52 +44,48 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <div className="lipi-mobile-nav-shell">
-      {/* Curved botanical cap matching the upper header line — zero straight border seam */}
+      {/* Delicate organic botanical vine floating above the liquid glass dock — zero straight line */}
       <svg
         className="lipi-nav-wave-bg"
-        viewBox="0 0 420 26"
+        viewBox="0 0 420 20"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
-          d="M0 17 C76 9, 152 24, 232 16 C306 9, 366 22, 420 15 L420 26 L0 26 Z"
-          fill="var(--bg-nav)"
-        />
-        <path
-          d="M0 17 C76 9, 152 24, 232 16 C306 9, 366 22, 420 15"
+          d="M0 12 C76 4, 152 18, 232 11 C306 4, 366 17, 420 10"
           stroke="var(--botanical-line)"
           strokeWidth="1.05"
           strokeLinecap="round"
         />
       </svg>
 
-      {/* Proportional unstretched botanical leaves & tiny litchi bud resting on the lower wave */}
+      {/* Proportional unstretched botanical leaves & tiny litchi bud resting on the vine */}
       <svg
         className="lipi-nav-vine-marks"
-        viewBox="0 0 420 26"
+        viewBox="0 0 420 20"
         fill="none"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
       >
         <path
-          d="M52 15.5 C59 8.5, 70 8.5, 77 13.5 C68 17.5, 60 17.5, 52 15.5 Z"
+          d="M52 10.5 C59 3.5, 70 3.5, 77 8.5 C68 12.5, 60 12.5, 52 10.5 Z"
+          fill="var(--leaf-fill)"
+          fillOpacity="0.44"
+          stroke="var(--leaf-stroke)"
+          strokeOpacity="0.58"
+          strokeWidth="0.7"
+        />
+        <circle cx="82" cy="10.5" r="2.2" fill="var(--leaf-berry)" fillOpacity="0.78" />
+        <path
+          d="M342 10.5 C349 16, 359 16.5, 366 11.5 C358 8, 349 7.5, 342 10.5 Z"
           fill="var(--leaf-fill)"
           fillOpacity="0.40"
           stroke="var(--leaf-stroke)"
           strokeOpacity="0.55"
           strokeWidth="0.7"
         />
-        <circle cx="82" cy="15.5" r="2.2" fill="var(--leaf-berry)" fillOpacity="0.76" />
-        <path
-          d="M342 15.5 C349 21, 359 21.5, 366 16.5 C358 13, 349 12.5, 342 15.5 Z"
-          fill="var(--leaf-fill)"
-          fillOpacity="0.36"
-          stroke="var(--leaf-stroke)"
-          strokeOpacity="0.52"
-          strokeWidth="0.7"
-        />
-        <circle cx="337" cy="16.2" r="1.7" fill="var(--leaf-berry)" fillOpacity="0.62" />
+        <circle cx="337" cy="11.2" r="1.7" fill="var(--leaf-berry)" fillOpacity="0.64" />
       </svg>
 
       <nav className="lipi-mobile-nav" aria-label="Mobile workspace navigation">

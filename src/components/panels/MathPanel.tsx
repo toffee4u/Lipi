@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import { Plus } from 'lucide-react';
+import { Plus } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
 const EQUATION_TEMPLATES = [

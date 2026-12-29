@@ -10,7 +10,7 @@ import {
   Moon,
   Monitor,
   PanelLeft,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore } from '../store/useLipiStore';
 
 interface TopBarProps {

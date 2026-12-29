@@ -10,7 +10,7 @@ import {
   Sparkles,
   ChevronRight,
   FolderOpen,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 
 const INSERT_ITEMS: Array<{

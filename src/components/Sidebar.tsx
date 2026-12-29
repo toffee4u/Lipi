@@ -13,7 +13,7 @@ import {
   Settings,
   ChevronsLeft,
   ChevronsRight,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore, type NavSection } from '../store/useLipiStore';
 
 const NAV_ITEMS: Array<{ id: NavSection; label: string; icon: React.ComponentType<{ size?: number }> }> = [

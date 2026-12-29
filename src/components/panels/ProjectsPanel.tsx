@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Save, Star, Trash2, Copy, ArrowUp, ArrowDown } from 'lucide-react';
+import { Plus, Save, Star, Trash2, Copy, ArrowUp, ArrowDown } from '../icons';
 import { useLipiStore, createInitialDocument } from '../../store/useLipiStore';
 import { listProjects, loadProject, saveProject, deleteProject, type ProjectSummary } from '../../storage/projectStore';
 

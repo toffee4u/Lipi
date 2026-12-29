@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Eye, EyeOff, Plus } from 'lucide-react';
+import { Copy, Eye, EyeOff, Plus } from './icons';
 import {
   DIAGRAM_EXAMPLE_JSON,
   DIAGRAM_JSON_AI_PROMPT,

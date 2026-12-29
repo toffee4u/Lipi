@@ -341,14 +341,19 @@ describe('Lipi Templates, Packages & Strict Matte UI Audit', () => {
     }
   });
 
-  it('enforces strict matte design rules (zero backdrop-filter, zero text-shadow, zero UI gradients)', () => {
+  it('enforces liquid glass control tokens, Hugeicons migration, and zero neon text-shadow', () => {
     const tokens = readFileSync(resolve(ROOT, 'src/styles/tokens.css'), 'utf8');
     const appCss = readFileSync(resolve(ROOT, 'src/styles/app.css'), 'utf8');
+    const iconsAdapter = readFileSync(resolve(ROOT, 'src/components/icons.tsx'), 'utf8');
     const combined = tokens + '\n' + appCss;
 
-    expect(combined).not.toMatch(/backdrop-filter\s*:/i);
+    expect(iconsAdapter).toContain('@hugeicons/react');
+    expect(iconsAdapter).toContain('@hugeicons/core-free-icons');
+    expect(tokens).toContain('--glass-nav-bg:');
+    expect(tokens).toContain('--glass-orb-bg:');
+    expect(tokens).toContain('--glass-primary-bg:');
+    expect(appCss).toMatch(/backdrop-filter\s*:\s*blur\(/i);
     expect(combined).not.toMatch(/text-shadow\s*:/i);
-    expect(combined).not.toMatch(/linear-gradient\s*\(/i);
     expect(combined).not.toMatch(/radial-gradient\s*\(/i);
     expect(combined).not.toMatch(/conic-gradient\s*\(/i);
   });

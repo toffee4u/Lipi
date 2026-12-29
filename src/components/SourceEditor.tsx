@@ -15,7 +15,7 @@ import {
   Eye,
   AlertTriangle,
   X,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore } from '../store/useLipiStore';
 import { importDocumentFile } from '../engines/import-engine';
 import {

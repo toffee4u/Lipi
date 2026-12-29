@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, Plus } from 'lucide-react';
+import { Star, Plus } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { LIPI_TEMPLATES, TEMPLATE_CATEGORIES } from '../../data/templates';
 import { ensureFontLoaded } from '../../engines/handwriting-engine/provider';

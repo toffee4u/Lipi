@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { RefreshCw, Plus, Trash2 } from 'lucide-react';
+import { RefreshCw, Plus, Trash2 } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { HUMANIZATION_PRESETS } from '../../core/config.js';
 import { CORRECTION_STYLES } from '../../engines/correction-engine/index.js';

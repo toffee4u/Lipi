@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Code2, SplitSquareHorizontal, Frame, RefreshCw } from 'lucide-react';
+import { Code2, SplitSquareHorizontal, Frame, RefreshCw } from './components/icons';
 import { useLipiStore } from './store/useLipiStore';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';

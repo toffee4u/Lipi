@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Plus, Download, Wand2 } from 'lucide-react';
+import { X, Plus, Download, Wand2 } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { DIAGRAM_JSON_EXAMPLES, validateDiagramJson } from '../../schemas/diagramSchema';
 import { renderDiagramToCanvas, exportDiagramToSvg } from '../../engines/diagram-engine/jsonRenderer';

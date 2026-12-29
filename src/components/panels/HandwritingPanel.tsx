@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Search, Sigma, Sparkles, Star, TrendingUp, Upload } from 'lucide-react';
+import { ExternalLink, Search, Sigma, Sparkles, Star, TrendingUp, Upload } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import {
   FONT_CATEGORIES,

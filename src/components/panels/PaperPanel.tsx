@@ -9,7 +9,7 @@ import {
   Download,
   Lock,
   Unlock,
-} from 'lucide-react';
+} from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import {
   BACKGROUND_FRAME_PRESETS,

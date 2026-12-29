@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { X, Download, AlertTriangle, FileText, FolderArchive, Image as ImageIcon } from 'lucide-react';
+import { X, Download, AlertTriangle, FileText, FolderArchive, Image as ImageIcon } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { checkMemoryWarning, getPhysicalMm, runExport } from '../../engines/export-engine';
 import { computeExportPixels } from '../../engines/paper-engine/presets.js';

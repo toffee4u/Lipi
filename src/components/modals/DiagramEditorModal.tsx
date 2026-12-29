@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   X, Undo2, Redo2, Copy, Trash2, Save, Download, Code2, Frame, RotateCw,
-} from 'lucide-react';
+} from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import type { DiagramElement, DiagramElementType, LipiDiagram } from '../../schemas/diagramSchema';
 import { validateDiagramJson } from '../../schemas/diagramSchema';

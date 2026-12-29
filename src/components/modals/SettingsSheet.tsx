@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Accessibility,
   ChevronRight,
-} from 'lucide-react';
+} from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
 export const SettingsSheet: React.FC = () => {
@@ -98,7 +98,7 @@ export const SettingsSheet: React.FC = () => {
                 ))}
               </div>
               <p className="lipi-settings-hint">
-                Botanical editorial matte stationery palette — zero neon, zero glow, zero glass effects.
+                Botanical editorial palette with liquid glass controls and Hugeicons rounded iconography.
               </p>
             </div>
           </div>

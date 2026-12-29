@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Eye, EyeOff, Lock, Unlock, Trash2, Copy, ArrowUp, ArrowDown, Group, Ungroup,
   Type, Heading, Square, Circle, Minus, ArrowUpRight, Highlighter, Image as ImgIcon,
-} from 'lucide-react';
+} from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
 export const ElementsPanel: React.FC = () => {

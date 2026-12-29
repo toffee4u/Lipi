@@ -1,5 +1,5 @@
 import React from 'react';
-import { Keyboard, Sparkles, ShieldCheck } from 'lucide-react';
+import { Keyboard, Sparkles, ShieldCheck } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 
 export const SettingsPanel: React.FC = () => {

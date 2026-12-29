@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Sparkles } from 'lucide-react';
+import { Plus, Sparkles } from '../icons';
 import { useLipiStore } from '../../store/useLipiStore';
 import { LIPI_PACKAGES } from '../../data/packages';
 

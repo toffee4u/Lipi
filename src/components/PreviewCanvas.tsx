@@ -23,7 +23,7 @@ import {
   Plus,
   X,
   RotateCw,
-} from 'lucide-react';
+} from './icons';
 import { useLipiStore, type CanvasTool } from '../store/useLipiStore';
 import { renderLipiDocument, clearRenderCaches } from '../engines/rendering-engine/bridge';
 import { ensureFontLoaded } from '../engines/handwriting-engine/provider';
